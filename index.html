@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>馨星映画 · XinxingStudio｜一栈式 AI 文化影音创作工坊</title>
 <style>
-html{scroll-behavior:smooth}
 :root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -52,7 +51,8 @@ main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
 @media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
 </style>
-<style>#heroCover #scene{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+<style>
+#heroCover #scene{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #heroCover #scene [tabindex]:focus{outline:none}
 #heroCover #scene .ln{fill:none;stroke:var(--line);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
 #heroCover #scene .lnT{fill:none;stroke:var(--line);stroke-width:.75;opacity:.8;stroke-linejoin:round;stroke-linecap:round}
@@ -75,9 +75,12 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:
 #heroCover #scene .night{opacity:var(--non)}
 #heroCover #scene .flow{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== XinxingStudio 黑底机车开篇 ===== */
-#heroCover{position:relative;width:100%;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#020408;color:#d8f6ff;isolation:isolate;cursor:pointer;user-select:none;-webkit-user-select:none}
-#heroCover .hero-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+/* ===== XinxingStudio 开机画面（独立视口，禁止滚轮翻页） ===== */
+body.splash-mode{overflow:hidden!important;height:100vh;background:#020408}
+body.splash-mode>header,body.splash-mode>main,body.splash-mode>footer{display:none!important}
+body:not(.splash-mode) #heroCover{display:none!important}
+#heroCover{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:#020408;color:#d8f6ff;z-index:100;user-select:none;-webkit-user-select:none}
+#heroCover .hero-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #heroCover #scene{width:100%;height:auto;max-height:100%;display:block;line-height:0}
 #heroCover #scene .fp{fill:#020408}
 #heroCover #scene text{display:none!important}
@@ -88,43 +91,56 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:#0204
 #heroCover #calls,#heroCover #bubbles,#heroCover #show,#heroCover #frameTicks,#heroCover #mottle{display:none!important}
 #heroCover #scene .ln{filter:drop-shadow(0 0 1.6px rgba(110,225,255,.38))}
 #heroCover #loco,#heroCover #tender{filter:drop-shadow(0 0 10px rgba(50,200,255,.12))}
-.hero-top{position:absolute;top:0;left:0;right:0;z-index:6;padding:34px 24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;
- background:linear-gradient(180deg,rgba(2,4,8,.96) 0%,rgba(2,4,8,.78) 58%,rgba(2,4,8,0) 100%)}
-.hero-brand{display:inline-flex;align-items:center;gap:16px;cursor:pointer;text-decoration:none}
+.hero-top{position:absolute;top:0;left:0;right:0;z-index:6;padding:34px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;
+ background:linear-gradient(180deg,rgba(2,4,8,.96) 0%,rgba(2,4,8,.78) 58%,rgba(2,4,8,0) 100%);transition:background .25s}
+.hero-top:hover .hero-line1{text-shadow:0 0 30px rgba(111,227,255,.55)}
+.hero-brand{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
 .hero-brand svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 0 12px rgba(90,220,255,.45))}
-.hero-line1{font-size:34px;font-weight:800;letter-spacing:2px;color:#f2fcff;line-height:1.2;text-shadow:0 0 24px rgba(90,220,255,.28)}
+.hero-line1{font-size:34px;font-weight:800;letter-spacing:2px;color:#f2fcff;line-height:1.2;text-shadow:0 0 24px rgba(90,220,255,.28);transition:text-shadow .25s}
 .hero-line1 b{color:#6fe3ff;font-weight:800}
 .hero-line2{font-size:17px;letter-spacing:7px;color:#9be6ff;text-indent:7px;font-weight:500}
 .hero-rule{width:min(680px,80vw);height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,rgba(120,230,255,.55),transparent)}
-.hero-bottom{position:absolute;bottom:0;left:0;right:0;z-index:6;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;
- background:linear-gradient(0deg,rgba(2,4,8,.97) 0%,rgba(2,4,8,.8) 55%,rgba(2,4,8,0) 100%)}
-.hero-domain{font-size:20px;font-weight:600;letter-spacing:2.5px;color:#d8f6ff;text-decoration:none;padding:4px 16px;border-radius:99px;cursor:pointer;transition:color .2s}
-.hero-domain:hover{color:#6fe3ff}
-.hero-qq{font-size:14px;letter-spacing:2px;color:#9cc8dc;user-select:text;-webkit-user-select:text;cursor:text}
-.hero-go{width:34px;height:34px;margin-top:4px;border:1px solid rgba(120,230,255,.32);border-radius:50%;display:flex;align-items:center;justify-content:center;
- color:#8feaff;font-size:18px;line-height:1;cursor:pointer;animation:heroBob 2.8s ease-in-out infinite;transition:border-color .2s,background .2s}
-.hero-go:hover{border-color:rgba(120,230,255,.8);background:rgba(56,216,255,.1)}
-@keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-.hero-status{position:absolute;left:26px;bottom:22px;z-index:6;display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(150,210,235,.38);letter-spacing:1px}
-.hero-status i{width:7px;height:7px;border-radius:50%;background:#ffb85c;box-shadow:0 0 8px rgba(255,184,92,.8);display:inline-block;transition:background .3s,box-shadow .3s}
-#heroCover.running .hero-status i{background:#4de8ff;box-shadow:0 0 10px rgba(77,232,255,.95)}
-.hero-credit{position:absolute;right:22px;bottom:10px;z-index:5;font-size:10px;color:rgba(140,185,210,.24);letter-spacing:.3px}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;z-index:6;padding:34px 20px 24px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;cursor:pointer;
+ background:linear-gradient(0deg,rgba(2,4,8,.97) 0%,rgba(2,4,8,.82) 55%,rgba(2,4,8,0) 100%)}
+.hero-domain{font-size:19px;font-weight:600;letter-spacing:2.5px;color:#bfefff;text-decoration:none;padding:8px 18px;border-radius:99px;cursor:pointer;transition:color .2s}
+.hero-domain:hover{color:#ffffff}
+.hero-enter-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(56,216,255,.08);border:1px solid rgba(120,230,255,.55);color:#e6fbff;
+ font:600 16px/1 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:3px;padding:13px 28px;border-radius:999px;cursor:pointer;
+ box-shadow:0 0 24px rgba(56,216,255,.16);transition:background .25s,box-shadow .25s,transform .25s}
+.hero-enter-btn:hover{background:rgba(56,216,255,.2);box-shadow:0 0 34px rgba(56,216,255,.38);transform:translateY(-1px)}
+.hero-credit{position:absolute;right:18px;bottom:8px;z-index:5;font-size:10px;color:rgba(140,185,210,.22);letter-spacing:.3px;pointer-events:none}
+/* ===== 主站新增板块卡片样式（呼应开篇冰青蓝图风） ===== */
+nav{flex-wrap:wrap}
+nav button.on{color:#e6fbff;border-color:rgba(111,227,255,.45);background:rgba(111,227,255,.09)}
+.logo b{color:#6fe3ff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.wcard{position:relative;background:linear-gradient(160deg,rgba(18,28,40,.95),rgba(12,16,24,.96));border:1px solid #232f3f;border-radius:14px;padding:24px 22px 20px;overflow:hidden;transition:border-color .2s,transform .2s}
+.wcard:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.wcard .no{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.6);margin-bottom:12px}
+.wcard h3{font-size:21px;color:#f0fbff;letter-spacing:1px;margin:0 0 8px;font-weight:700}
+.wcard .tag{display:inline-block;font-size:12px;color:#8fe3ff;border:1px solid rgba(111,227,255,.3);background:rgba(111,227,255,.07);border-radius:6px;padding:2px 9px;margin:0 6px 12px 0}
+.wcard .tag.gold{color:#ffd27a;border-color:rgba(255,210,122,.32);background:rgba(255,210,122,.06)}
+.wcard p{font-size:14px;line-height:1.8;color:#b9c7d6;margin:0}
+.wcard .eps{margin-top:12px;font-size:12px;line-height:1.8;color:#8ea4b8;border-top:1px dashed rgba(111,227,255,.18);padding-top:10px}
+.back-splash{display:inline-flex;align-items:center;gap:6px;color:#8fe3ff;text-decoration:none;font-size:13px;border:1px solid rgba(111,227,255,.28);border-radius:99px;padding:4px 14px;margin-left:14px}
+.back-splash:hover{background:rgba(111,227,255,.1)}
 @media (max-width:760px){
-  #heroCover{min-height:520px}
-  .hero-top{padding:22px 12px 14px}
-  .hero-brand{gap:9px}
-  .hero-brand svg{width:32px;height:32px}
-  .hero-line1{font-size:17px;letter-spacing:0}
+  .hero-top{padding:24px 12px 20px}
+  .hero-brand{gap:10px}
+  .hero-brand svg{width:34px;height:34px}
+  .hero-line1{font-size:19px;letter-spacing:.5px}
   .hero-line2{font-size:11px;letter-spacing:3px;text-indent:3px}
-  .hero-domain{font-size:16px;letter-spacing:1.5px}
-  .hero-qq{font-size:12px}
+  .hero-bottom{flex-direction:column;gap:12px;padding:24px 12px 20px}
+  .hero-domain{font-size:16px;letter-spacing:1.5px;padding:2px 12px}
+  .hero-enter-btn{font-size:14px;padding:11px 24px}
   .hero-credit{display:none}
-  .hero-status{left:14px;bottom:14px}
+  .wgrid{grid-template-columns:1fr}
 }
+
 </style>
 </head>
-<body>
-<section id="heroCover" aria-label="馨星映画 XinxingStudio 开篇">
+<body class="splash-mode">
+<section id="heroCover" aria-label="馨星映画 XinxingStudio 开机画面">
   <div class="hero-stage"><svg id="scene" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid meet" role="img"
        aria-label="XinxingStudio 星耀号蒸汽机车线稿">
     <defs id="defs">
@@ -224,8 +240,8 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:#0204
       <path id="frameTicks" class="lnT" opacity=".5"/>
     </g>
   </svg></div>
-  <div class="hero-top">
-    <div class="hero-brand hero-ui-link" id="heroEnter" title="进入主站">
+  <div class="hero-top" id="heroTopZone" title="进入主站">
+    <div class="hero-brand">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
   <circle cx="32" cy="32" r="28" stroke="#6fe3ff" stroke-width="1.6" stroke-dasharray="4 3"/>
   <circle cx="32" cy="32" r="21" stroke="#d8f6ff" stroke-width="1.4"/>
@@ -239,13 +255,11 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:#0204
     </div>
     <div class="hero-rule"></div>
   </div>
-  <div class="hero-bottom">
-    <a class="hero-domain hero-ui-link" href="#siteMain" id="heroDomain">www.xinxingstudio.cn</a>
-    <div class="hero-qq hero-ui-link">QQ：629314836</div>
-    <div class="hero-go hero-ui-link" id="heroDown" title="进入主站">⌄</div>
+  <div class="hero-bottom" id="heroBottomZone" title="进入主站">
+    <span class="hero-domain">www.xinxingstudio.cn</span>
+    <button type="button" class="hero-enter-btn" id="btnEnterSite">由此入站 <span style="font-size:18px;line-height:0">→</span></button>
   </div>
-  <div class="hero-status hero-ui-link"><i></i><span id="heroStatusTxt" style="opacity:0">.</span></div>
-  <div class="hero-credit">画面原型 SC-52 · svg-scene-atlas · CC BY 4.0 改作</div>
+  <div class="hero-credit">SC-52 · svg-scene-atlas · CC BY 4.0 改作</div>
   <div style="display:none!important" aria-hidden="true">
 <button id="btnExpress"></button><button id="btnTour"></button><button id="btnWeather"></button>
 <button id="btnSound"></button><button id="btnDay"></button><button id="btnNight"></button><button id="btnAuto"></button>
@@ -254,24 +268,124 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:#0204
 <header><div class="hin">
   <a class="logo" id="logoHome" href="./" style="color:inherit;cursor:pointer" title="返回主站首页">Xinxing<b>Studio</b></a>
   <nav>
-    <button data-s="gal" class="on">海报剧照库</button>
-    <button data-s="ai">AI 资讯</button>
-    <button data-s="comp">AI 赛事</button>
+    <button data-s="lit" class="on">文学著作</button>
+    <button data-s="audio">音频赏析</button>
+    <button data-s="gal">电影海报</button>
+    <button data-s="film">AI短片</button>
+    <button data-s="ai">AI资讯</button>
+    <button data-s="comp">AI赛事</button>
   </nav>
 </div></header>
-<main id="siteMain" style="scroll-margin-top:70px">
-  <section class="sec on" id="s-gal">
+<main id="siteMain">
+
+  <section class="sec on" id="s-lit">
+    <div class="shead"><h2>文学著作</h2><span class="sub">小说 · 诗词 · 剧本</span></div>
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="no">LITERATURE · 01</div>
+        <h3>荆棘鸟</h3>
+        <div><span class="tag gold">中篇小说 · 创作中</span><span class="tag">文学</span></div>
+        <p>一个没有被告的故事。在罪与罚、爱与救赎之间，写人被命运推入绝境时的尊严与微光。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">LITERATURE · 02</div>
+        <h3>馨星诗词辑录</h3>
+        <div><span class="tag">原创诗词</span><span class="tag gold">已辑录</span></div>
+        <p>浸淫儒释道传统文化与历史哲思的原创诗词辑录，于平仄声律间照见山水、古今与人心。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">LITERATURE · 03</div>
+        <h3>《玄奘西行记》剧作</h3>
+        <div><span class="tag">历史剧本</span><span class="tag">全七集＋前情</span></div>
+        <p>以史料为骨、影像为翼，真实还原玄奘万里西行求法历程的大型 AI 历史剧文学底本。</p>
+      </div>
+    </div>
+    <div class="note">文学作品全文正陆续整理上线。</div>
+  </section>
+  <section class="sec" id="s-audio">
+    <div class="shead"><h2>音频赏析</h2><span class="sub">原创歌曲 · 山歌 · 影视音乐</span></div>
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="no">AUDIO · 01</div>
+        <h3>鱼儿游</h3>
+        <div><span class="tag gold">山歌</span><span class="tag">词作定稿</span></div>
+        <p>《伟大的长征》剪辑配歌。取民间山歌的清澈气韵，唱万里征途上的信念与深情。谱曲与音频制作推进中。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">AUDIO · 02</div>
+        <h3>「鸟」三部曲音乐</h3>
+        <div><span class="tag">无脚鸟</span><span class="tag">荆棘鸟</span><span class="tag">共命鸟</span></div>
+        <p>为同名 MV 创作的系列原创音乐：《无脚鸟》《荆棘鸟》已完成，《共命鸟》接续创作中。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">AUDIO · 03</div>
+        <h3>梁山伯与祝英台</h3>
+        <div><span class="tag gold">音乐 MV 配乐</span><span class="tag">已完成</span></div>
+        <p>古典爱情绝唱的音乐化叙事，与同名 AI 电影影像互为表里。</p>
+      </div>
+    </div>
+    <div class="note">音频成品与在线试听链接持续上架中。</div>
+  </section>
+<section class="sec" id="s-gal">
     <div class="shead"><h2>电影海报 · 剧照库</h2><span class="sub" id="galCount"></span></div>
     <div class="tools"><input id="q" placeholder="搜片名 / 年份，如：肖申克 或 1994"></div>
     <div class="grid" id="grid"></div>
-    <div class="note">点击卡片查看该部海报与全部剧照大图，可逐张下载直链。图片为个人收藏展示。</div>
+    <div class="note">经典电影海报与剧照收藏 · 创作灵感参考（非本人影视作品）。点击卡片查看大图与直链下载。</div>
   </section>
-  <section class="sec" id="s-ai">
+
+  <section class="sec" id="s-film">
+    <div class="shead"><h2>AI短片 · 影视作品</h2><span class="sub">馨星映画原创 AI 影视作品</span></div>
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="no">FILM · NO.01</div>
+        <h3>玄奘西行记</h3>
+        <div><span class="tag gold">七集大型 AI 剧</span><span class="tag">已完成</span></div>
+        <p>大型 AI 历史正剧，心血之作。以 AI 影像重现大漠孤烟、雪山古道与佛门求索的壮阔史诗。</p>
+        <div class="eps">含前情《玄武移祚》及畴志远游、梵僧淹留、龟兹禅童、淝水易局、蹇步叩塞、莫贺延碛等全七集正篇。</div>
+      </div>
+      <div class="wcard">
+        <div class="no">MV · NO.02</div>
+        <h3>无脚鸟</h3>
+        <div><span class="tag">原创 MV</span><span class="tag gold">已完成 · 多赛事在投</span></div>
+        <p>「鸟」系列三部曲之首。没有脚的鸟一生不能停歇——献给所有把创作当作宿命的人。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">MV · NO.03</div>
+        <h3>荆棘鸟</h3>
+        <div><span class="tag">原创 MV · 沪语版</span><span class="tag gold">已完成</span></div>
+        <p>「鸟」系列三部曲之二。以荆棘刺喉换取生命绝唱，同名中篇小说同步创作中。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">MV · NO.04</div>
+        <h3>梁山伯与祝英台</h3>
+        <div><span class="tag">音乐 MV / AI 电影</span><span class="tag gold">已完成</span></div>
+        <p>草桥结拜、十八相送、化蝶双飞——用 AI 电影语言重述东方最凄美的爱情传说。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">MV · NO.05</div>
+        <h3>共命鸟</h3>
+        <div><span class="tag">「鸟」三部曲终章</span><span class="tag gold">待做</span></div>
+        <p>共命之鸟，一身二首，命系一线。完成「鸟」三部曲的最后一章。</p>
+      </div>
+      <div class="wcard">
+        <div class="no">BONUS · 互动作品</div>
+        <h3>番外 · 独立小游戏</h3>
+        <div><span class="tag">WorkBuddy 制作</span></div>
+        <p>创作之余做的两款牌类游戏，点开网页即玩：</p>
+        <div class="eps">
+          <a href="https://guandan-card-game-79870.app.workbuddy.host/?sharecode=73XABUAHQA" target="_blank" rel="noopener" style="color:#8fe3ff;margin-right:16px">欢乐掼蛋 ↗</a>
+          <a href="https://niuniu-game-84992.app.workbuddy.host/?sharecode=VNUJYTWF5A" target="_blank" rel="noopener" style="color:#8fe3ff">欢乐牛牛 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="sec" id="s-ai">
     <div class="shead"><h2>AI 资讯</h2><span class="sub">每日自动更新 · 点击直链查看原文/报告</span></div>
     <div class="list" id="aiList"></div>
     <div class="note">来源：全球AI动向日报（每日产出）。每条附直链，点开即看/下载。</div>
   </section>
-  <section class="sec" id="s-comp">
+<section class="sec" id="s-comp">
     <div class="shead"><h2>AI 赛事 · 活动</h2><span class="sub">每日自动更新 · 点击直链查看赛事详情</span></div>
     <div class="list" id="compList"></div>
     <div class="note">来源：赛事资讯搜集（每日产出）。每条附直链，点开即看/下载。</div>
@@ -281,14 +395,14 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:#0204
   <div class="top"><h3 id="lbTitle"></h3><button class="x" id="lbClose">关闭 ✕</button></div>
   <div class="imgs" id="lbImgs"></div>
 </div></div>
-<footer>XinxingStudio · 更新 2026-12-28 19:46 · 海报剧照库 92 部 / 367 图 · 直链托管</footer>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="#splash" id="backSplash">← 返回开机画面</a></footer>
 <script>
 const DATA = {"movies": [{"num": "001", "title": "肖申克的救赎", "year": "1994", "poster": "images/p001.jpg", "stills": [{"label": "剧照1", "url": "images/p002.jpg"}, {"label": "剧照2", "url": "images/p003.jpg"}, {"label": "剧照3", "url": "images/p004.jpg"}]}, {"num": "002", "title": "霸王别姬", "year": "1993", "poster": "images/p005.jpg", "stills": [{"label": "剧照1", "url": "images/p006.jpg"}, {"label": "剧照2", "url": "images/p007.jpg"}, {"label": "剧照3", "url": "images/p008.jpg"}]}, {"num": "003", "title": "教父", "year": "1972", "poster": "images/p009.jpg", "stills": [{"label": "剧照1", "url": "images/p010.jpg"}, {"label": "剧照2", "url": "images/p011.jpg"}, {"label": "剧照3", "url": "images/p012.jpg"}]}, {"num": "004", "title": "千与千寻", "year": "2001", "poster": "images/p013.jpg", "stills": [{"label": "剧照1", "url": "images/p014.jpg"}, {"label": "剧照2", "url": "images/p015.jpg"}, {"label": "剧照3", "url": "images/p016.jpg"}]}, {"num": "005", "title": "辛德勒的名单", "year": "1993", "poster": "images/p017.jpg", "stills": [{"label": "剧照1", "url": "images/p018.jpg"}, {"label": "剧照2", "url": "images/p019.jpg"}, {"label": "剧照3", "url": "images/p020.jpg"}]}, {"num": "007", "title": "阿甘正传", "year": "1994", "poster": "images/p021.jpg", "stills": [{"label": "剧照1", "url": "images/p022.jpg"}, {"label": "剧照2", "url": "images/p023.jpg"}, {"label": "剧照3", "url": "images/p024.jpg"}]}, {"num": "008", "title": "楚门的世界", "year": "1998", "poster": "images/p025.jpg", "stills": [{"label": "剧照1", "url": "images/p026.jpg"}, {"label": "剧照2", "url": "images/p027.jpg"}, {"label": "剧照3", "url": "images/p028.jpg"}]}, {"num": "009", "title": "星际穿越", "year": "2014", "poster": "images/p029.jpg", "stills": [{"label": "剧照1", "url": "images/p030.jpg"}, {"label": "剧照2", "url": "images/p031.jpg"}, {"label": "剧照3", "url": "images/p032.jpg"}]}, {"num": "010", "title": "十二怒汉", "year": "1957", "poster": "images/p033.jpg", "stills": [{"label": "剧照1", "url": "images/p034.jpg"}, {"label": "剧照2", "url": "images/p035.jpg"}, {"label": "剧照3", "url": "images/p036.jpg"}]}, {"num": "011", "title": "低俗小说", "year": "1994", "poster": "images/p037.jpg", "stills": [{"label": "剧照1", "url": "images/p038.jpg"}, {"label": "剧照2", "url": "images/p039.jpg"}, {"label": "剧照3", "url": "images/p040.jpg"}]}, {"num": "012", "title": "机器人总动员", "year": "2008", "poster": "images/p041.jpg", "stills": [{"label": "剧照1", "url": "images/p042.jpg"}, {"label": "剧照2", "url": "images/p043.jpg"}, {"label": "剧照3", "url": "images/p044.jpg"}]}, {"num": "013", "title": "天堂电影院", "year": "1988", "poster": "images/p045.jpg", "stills": [{"label": "剧照1", "url": "images/p046.jpg"}, {"label": "剧照2", "url": "images/p047.jpg"}, {"label": "剧照3", "url": "images/p048.jpg"}]}, {"num": "014", "title": "这个杀手不太冷", "year": "1994", "poster": "images/p049.jpg", "stills": [{"label": "剧照1", "url": "images/p050.jpg"}, {"label": "剧照2", "url": "images/p051.jpg"}, {"label": "剧照3", "url": "images/p052.jpg"}]}, {"num": "015", "title": "指环王护戒使者", "year": "2001", "poster": "images/p053.jpg", "stills": [{"label": "剧照1", "url": "images/p054.jpg"}, {"label": "剧照2", "url": "images/p055.jpg"}, {"label": "剧照3", "url": "images/p056.jpg"}]}, {"num": "016", "title": "蝙蝠侠：黑暗骑士", "year": "2008", "poster": "images/p057.jpg", "stills": [{"label": "剧照1", "url": "images/p058.jpg"}, {"label": "剧照2", "url": "images/p059.jpg"}, {"label": "剧照3", "url": "images/p060.jpg"}]}, {"num": "017", "title": "好家伙", "year": "1990", "poster": "images/p061.jpg", "stills": [{"label": "剧照1", "url": "images/p062.jpg"}, {"label": "剧照2", "url": "images/p063.jpg"}, {"label": "剧照3", "url": "images/p064.jpg"}]}, {"num": "018", "title": "搏击俱乐部", "year": "1999", "poster": "images/p065.jpg", "stills": [{"label": "剧照1", "url": "images/p066.jpg"}, {"label": "剧照2", "url": "images/p067.jpg"}, {"label": "剧照3", "url": "images/p068.jpg"}]}, {"num": "020", "title": "飞越疯人院", "year": "1975", "poster": "images/p069.jpg", "stills": [{"label": "剧照1", "url": "images/p070.jpg"}, {"label": "剧照2", "url": "images/p071.jpg"}, {"label": "剧照3", "url": "images/p072.jpg"}]}, {"num": "021", "title": "2001太空漫游", "year": "1968", "poster": "images/p073.jpg", "stills": [{"label": "剧照1", "url": "images/p074.jpg"}, {"label": "剧照2", "url": "images/p075.jpg"}, {"label": "剧照3", "url": "images/p076.jpg"}]}, {"num": "022", "title": "卡萨布兰卡", "year": "1942", "poster": "images/p077.jpg", "stills": [{"label": "剧照1", "url": "images/p078.jpg"}, {"label": "剧照2", "url": "images/p079.jpg"}, {"label": "剧照3", "url": "images/p080.jpg"}]}, {"num": "023", "title": "花样年华", "year": "2000", "poster": "images/p081.jpg", "stills": [{"label": "剧照1", "url": "images/p082.jpg"}, {"label": "剧照2", "url": "images/p083.jpg"}, {"label": "剧照3", "url": "images/p084.jpg"}]}, {"num": "024", "title": "龙猫", "year": "1988", "poster": "images/p085.jpg", "stills": [{"label": "剧照1", "url": "images/p086.jpg"}, {"label": "剧照2", "url": "images/p087.jpg"}, {"label": "剧照3", "url": "images/p088.jpg"}]}, {"num": "025", "title": "罗生门", "year": "1950", "poster": "images/p089.jpg", "stills": [{"label": "剧照1", "url": "images/p090.jpg"}, {"label": "剧照2", "url": "images/p091.jpg"}, {"label": "剧照3", "url": "images/p092.jpg"}]}, {"num": "026", "title": "后窗", "year": "1954", "poster": "images/p093.jpg", "stills": [{"label": "剧照1", "url": "images/p094.jpg"}, {"label": "剧照2", "url": "images/p095.jpg"}, {"label": "剧照3", "url": "images/p096.jpg"}]}, {"num": "028", "title": "天使爱美丽", "year": "2001", "poster": "images/p097.jpg", "stills": [{"label": "剧照1", "url": "images/p098.jpg"}, {"label": "剧照2", "url": "images/p099.jpg"}, {"label": "剧照3", "url": "images/p100.jpg"}]}, {"num": "029", "title": "无间道", "year": "2002", "poster": "images/p101.jpg", "stills": [{"label": "剧照1", "url": "images/p102.jpg"}, {"label": "剧照2", "url": "images/p103.jpg"}, {"label": "剧照3", "url": "images/p104.jpg"}]}, {"num": "030", "title": "城市之光", "year": "1931", "poster": "images/p105.jpg", "stills": [{"label": "剧照1", "url": "images/p106.jpg"}, {"label": "剧照2", "url": "images/p107.jpg"}, {"label": "剧照3", "url": "images/p108.jpg"}]}, {"num": "031", "title": "东京物语", "year": "1953", "poster": "images/p109.jpg", "stills": [{"label": "剧照1", "url": "images/p110.jpg"}, {"label": "剧照2", "url": "images/p111.jpg"}, {"label": "剧照3", "url": "images/p112.jpg"}]}, {"num": "032", "title": "阿拉伯的劳伦斯", "year": "1962", "poster": "images/p113.jpg", "stills": [{"label": "剧照1", "url": "images/p114.jpg"}, {"label": "剧照2", "url": "images/p115.jpg"}, {"label": "剧照3", "url": "images/p116.jpg"}]}, {"num": "033", "title": "窃听风暴", "year": "2006", "poster": "images/p117.jpg", "stills": [{"label": "剧照1", "url": "images/p118.jpg"}, {"label": "剧照2", "url": "images/p119.jpg"}, {"label": "剧照3", "url": "images/p120.jpg"}]}, {"num": "034", "title": "偷自行车的人", "year": "1948", "poster": "images/p121.jpg", "stills": [{"label": "剧照1", "url": "images/p122.jpg"}, {"label": "剧照2", "url": "images/p123.jpg"}, {"label": "剧照3", "url": "images/p124.jpg"}]}, {"num": "035", "title": "寄生虫", "year": "2019", "poster": "images/p125.jpg", "stills": [{"label": "剧照1", "url": "images/p126.jpg"}, {"label": "剧照2", "url": "images/p127.jpg"}, {"label": "剧照3", "url": "images/p128.jpg"}]}, {"num": "036", "title": "三傻大闹宝莱坞", "year": "2009", "poster": "images/p129.jpg", "stills": [{"label": "剧照1", "url": "images/p130.jpg"}, {"label": "剧照2", "url": "images/p131.jpg"}, {"label": "剧照3", "url": "images/p132.jpg"}]}, {"num": "037", "title": "触不可及", "year": "2011", "poster": "images/p133.jpg", "stills": [{"label": "剧照1", "url": "images/p134.jpg"}, {"label": "剧照2", "url": "images/p135.jpg"}, {"label": "剧照3", "url": "images/p136.jpg"}]}, {"num": "038", "title": "看不见的客人", "year": "2016", "poster": "images/p137.jpg", "stills": [{"label": "剧照1", "url": "images/p138.jpg"}, {"label": "剧照2", "url": "images/p139.jpg"}, {"label": "剧照3", "url": "images/p140.jpg"}]}, {"num": "039", "title": "小偷家族", "year": "2018", "poster": "images/p141.jpg", "stills": [{"label": "剧照1", "url": "images/p142.jpg"}, {"label": "剧照2", "url": "images/p143.jpg"}, {"label": "剧照3", "url": "images/p144.jpg"}]}, {"num": "040", "title": "七宗罪", "year": "1995", "poster": "images/p145.jpg", "stills": [{"label": "剧照1", "url": "images/p146.jpg"}, {"label": "剧照2", "url": "images/p147.jpg"}, {"label": "剧照3", "url": "images/p148.jpg"}]}, {"num": "041", "title": "猜火车", "year": "1996", "poster": "images/p149.jpg", "stills": [{"label": "剧照1", "url": "images/p150.jpg"}, {"label": "剧照2", "url": "images/p151.jpg"}, {"label": "剧照3", "url": "images/p152.jpg"}]}, {"num": "042", "title": "入殓师", "year": "2008", "poster": "images/p153.jpg", "stills": [{"label": "剧照1", "url": "images/p154.jpg"}, {"label": "剧照2", "url": "images/p155.jpg"}, {"label": "剧照3", "url": "images/p156.jpg"}]}, {"num": "043", "title": "潘神的迷宫", "year": "2006", "poster": "images/p157.jpg", "stills": [{"label": "剧照1", "url": "images/p158.jpg"}, {"label": "剧照2", "url": "images/p159.jpg"}, {"label": "剧照3", "url": "images/p160.jpg"}]}, {"num": "044", "title": "摔跤吧爸爸", "year": "2016", "poster": "images/p161.jpg", "stills": [{"label": "剧照1", "url": "images/p162.jpg"}, {"label": "剧照2", "url": "images/p163.jpg"}, {"label": "剧照3", "url": "images/p164.jpg"}]}, {"num": "045", "title": "银翼杀手2049", "year": "2017", "poster": "images/p165.jpg", "stills": [{"label": "剧照1", "url": "images/p166.jpg"}, {"label": "剧照2", "url": "images/p167.jpg"}, {"label": "剧照3", "url": "images/p168.jpg"}]}, {"num": "046", "title": "杀人回忆", "year": "2003", "poster": "images/p169.jpg", "stills": [{"label": "剧照1", "url": "images/p170.jpg"}, {"label": "剧照2", "url": "images/p171.jpg"}, {"label": "剧照3", "url": "images/p172.jpg"}]}, {"num": "047", "title": "燃烧女子的肖像", "year": "2019", "poster": "images/p173.jpg", "stills": [{"label": "剧照1", "url": "images/p174.jpg"}, {"label": "剧照2", "url": "images/p175.jpg"}, {"label": "剧照3", "url": "images/p176.jpg"}]}, {"num": "048", "title": "痛苦与荣耀", "year": "2019", "poster": "images/p177.jpg", "stills": [{"label": "剧照1", "url": "images/p178.jpg"}, {"label": "剧照2", "url": "images/p179.jpg"}, {"label": "剧照3", "url": "images/p180.jpg"}]}, {"num": "049", "title": "美丽心灵的永恒阳光", "year": "2004", "poster": "images/p181.jpg", "stills": [{"label": "剧照1", "url": "images/p182.jpg"}, {"label": "剧照2", "url": "images/p183.jpg"}, {"label": "剧照3", "url": "images/p184.jpg"}]}, {"num": "050", "title": "小姐", "year": "2016", "poster": "images/p185.jpg", "stills": [{"label": "剧照1", "url": "images/p186.jpg"}, {"label": "剧照2", "url": "images/p187.jpg"}, {"label": "剧照3", "url": "images/p188.jpg"}]}, {"num": "051", "title": "爆裂鼓手", "year": "2014", "poster": "images/p189.jpg", "stills": [{"label": "剧照1", "url": "images/p190.jpg"}, {"label": "剧照2", "url": "images/p191.jpg"}, {"label": "剧照3", "url": "images/p192.jpg"}]}, {"num": "052", "title": "情书", "year": "1995", "poster": "images/p193.jpg", "stills": [{"label": "剧照1", "url": "images/p194.jpg"}, {"label": "剧照2", "url": "images/p195.jpg"}, {"label": "剧照3", "url": "images/p196.jpg"}]}, {"num": "053", "title": "1917", "year": "2019", "poster": "images/p197.jpg", "stills": [{"label": "剧照1", "url": "images/p198.jpg"}, {"label": "剧照2", "url": "images/p199.jpg"}, {"label": "剧照3", "url": "images/p200.jpg"}]}, {"num": "054", "title": "阿黛尔的生活", "year": "2013", "poster": "images/p201.jpg", "stills": [{"label": "剧照1", "url": "images/p202.jpg"}, {"label": "剧照2", "url": "images/p203.jpg"}, {"label": "剧照3", "url": "images/p204.jpg"}]}, {"num": "055", "title": "绿里奇迹", "year": "1999", "poster": "images/p205.jpg", "stills": [{"label": "剧照1", "url": "images/p206.jpg"}, {"label": "剧照2", "url": "images/p207.jpg"}, {"label": "剧照3", "url": "images/p208.jpg"}]}, {"num": "056", "title": "放牛班的春天", "year": "2004", "poster": "images/p209.jpg", "stills": [{"label": "剧照1", "url": "images/p210.jpg"}, {"label": "剧照2", "url": "images/p211.jpg"}, {"label": "剧照3", "url": "images/p212.jpg"}]}, {"num": "057", "title": "两杆大烟枪", "year": "1998", "poster": "images/p213.jpg", "stills": [{"label": "剧照1", "url": "images/p214.jpg"}, {"label": "剧照2", "url": "images/p215.jpg"}, {"label": "剧照3", "url": "images/p216.jpg"}]}, {"num": "058", "title": "大地惊雷", "year": "2010", "poster": "images/p217.jpg", "stills": [{"label": "剧照1", "url": "images/p218.jpg"}, {"label": "剧照2", "url": "images/p219.jpg"}, {"label": "剧照3", "url": "images/p220.jpg"}]}, {"num": "060", "title": "7号房的礼物", "year": "2013", "poster": "images/p221.jpg", "stills": [{"label": "剧照1", "url": "images/p222.jpg"}, {"label": "剧照2", "url": "images/p223.jpg"}, {"label": "剧照3", "url": "images/p224.jpg"}]}, {"num": "061", "title": "奸臣", "year": "2015", "poster": "images/p225.jpg", "stills": [{"label": "剧照1", "url": "images/p226.jpg"}, {"label": "剧照2", "url": "images/p227.jpg"}, {"label": "剧照3", "url": "images/p228.jpg"}]}, {"num": "062", "title": "盗梦空间", "year": "2010", "poster": "images/p229.jpg", "stills": [{"label": "剧照1", "url": "images/p230.jpg"}, {"label": "剧照2", "url": "images/p231.jpg"}, {"label": "剧照3", "url": "images/p232.jpg"}]}, {"num": "063", "title": "指环王3王者归来", "year": "2003", "poster": "images/p233.jpg", "stills": [{"label": "剧照1", "url": "images/p234.jpg"}, {"label": "剧照2", "url": "images/p235.jpg"}, {"label": "剧照3", "url": "images/p236.jpg"}]}, {"num": "064", "title": "老男孩", "year": "2003", "poster": "images/p237.jpg", "stills": [{"label": "剧照1", "url": "images/p238.jpg"}, {"label": "剧照2", "url": "images/p239.jpg"}, {"label": "剧照3", "url": "images/p240.jpg"}]}, {"num": "065", "title": "海上钢琴师", "year": "1998", "poster": "images/p241.jpg", "stills": [{"label": "剧照1", "url": "images/p242.jpg"}, {"label": "剧照2", "url": "images/p243.jpg"}, {"label": "剧照3", "url": "images/p244.jpg"}]}, {"num": "066", "title": "调音师", "year": "2018", "poster": "images/p245.jpg", "stills": [{"label": "剧照1", "url": "images/p246.jpg"}, {"label": "剧照2", "url": "images/p247.jpg"}, {"label": "剧照3", "url": "images/p248.jpg"}]}, {"num": "067", "title": "黑客帝国", "year": "1999", "poster": "images/p249.jpg", "stills": [{"label": "剧照1", "url": "images/p250.jpg"}, {"label": "剧照2", "url": "images/p251.jpg"}, {"label": "剧照3", "url": "images/p252.jpg"}]}, {"num": "068", "title": "沉默的羔羊", "year": "1991", "poster": "images/p253.jpg", "stills": [{"label": "剧照1", "url": "images/p254.jpg"}, {"label": "剧照2", "url": "images/p255.jpg"}, {"label": "剧照3", "url": "images/p256.jpg"}]}, {"num": "069", "title": "钢琴家", "year": "2002", "poster": "images/p257.jpg", "stills": [{"label": "剧照1", "url": "images/p258.jpg"}, {"label": "剧照2", "url": "images/p259.jpg"}, {"label": "剧照3", "url": "images/p260.jpg"}]}, {"num": "070", "title": "上帝之城", "year": "2002", "poster": "images/p261.jpg", "stills": [{"label": "剧照1", "url": "images/p262.jpg"}, {"label": "剧照2", "url": "images/p263.jpg"}, {"label": "剧照3", "url": "images/p264.jpg"}]}, {"num": "071", "title": "一次别离", "year": "2011", "poster": "images/p265.jpg", "stills": [{"label": "剧照1", "url": "images/p266.jpg"}, {"label": "剧照2", "url": "images/p267.jpg"}, {"label": "剧照3", "url": "images/p268.jpg"}]}, {"num": "072", "title": "狩猎", "year": "2012", "poster": "images/p269.jpg", "stills": [{"label": "剧照1", "url": "images/p270.jpg"}, {"label": "剧照2", "url": "images/p271.jpg"}, {"label": "剧照3", "url": "images/p272.jpg"}]}, {"num": "073", "title": "狼的孩子雨和雪", "year": "2012", "poster": "images/p273.jpg", "stills": [{"label": "剧照1", "url": "images/p274.jpg"}, {"label": "剧照2", "url": "images/p275.jpg"}, {"label": "剧照3", "url": "images/p276.jpg"}]}, {"num": "074", "title": "爱在黎明破晓前", "year": "1995", "poster": "images/p277.jpg", "stills": [{"label": "剧照1", "url": "images/p278.jpg"}, {"label": "剧照2", "url": "images/p279.jpg"}, {"label": "剧照3", "url": "images/p280.jpg"}]}, {"num": "075", "title": "三块广告牌", "year": "2017", "poster": "images/p281.jpg", "stills": [{"label": "剧照1", "url": "images/p282.jpg"}, {"label": "剧照2", "url": "images/p283.jpg"}, {"label": "剧照3", "url": "images/p284.jpg"}]}, {"num": "076", "title": "寻梦环游记", "year": "2017", "poster": "images/p285.jpg", "stills": [{"label": "剧照1", "url": "images/p286.jpg"}, {"label": "剧照2", "url": "images/p287.jpg"}, {"label": "剧照3", "url": "images/p288.jpg"}]}, {"num": "077", "title": "无耻混蛋", "year": "2009", "poster": "images/p289.jpg", "stills": [{"label": "剧照1", "url": "images/p290.jpg"}, {"label": "剧照2", "url": "images/p291.jpg"}, {"label": "剧照3", "url": "images/p292.jpg"}]}, {"num": "078", "title": "布达佩斯大饭店", "year": "2014", "poster": "images/p293.jpg", "stills": [{"label": "剧照1", "url": "images/p294.jpg"}, {"label": "剧照2", "url": "images/p295.jpg"}, {"label": "剧照3", "url": "images/p296.jpg"}]}, {"num": "079", "title": "爱乐之城", "year": "2016", "poster": "images/p297.jpg", "stills": [{"label": "剧照1", "url": "images/p298.jpg"}, {"label": "剧照2", "url": "images/p299.jpg"}, {"label": "剧照3", "url": "images/p300.jpg"}]}, {"num": "080", "title": "疯狂的麦克斯4", "year": "2015", "poster": "images/p301.jpg", "stills": [{"label": "剧照1", "url": "images/p302.jpg"}, {"label": "剧照2", "url": "images/p303.jpg"}, {"label": "剧照3", "url": "images/p304.jpg"}]}, {"num": "082", "title": "告白", "year": "2010", "poster": "images/p305.jpg", "stills": [{"label": "剧照1", "url": "images/p306.jpg"}, {"label": "剧照2", "url": "images/p307.jpg"}, {"label": "剧照3", "url": "images/p308.jpg"}]}, {"num": "083", "title": "燃烧", "year": "2018", "poster": "images/p309.jpg", "stills": [{"label": "剧照1", "url": "images/p310.jpg"}, {"label": "剧照2", "url": "images/p311.jpg"}, {"label": "剧照3", "url": "images/p312.jpg"}]}, {"num": "084", "title": "完美陌生人", "year": "2016", "poster": "images/p313.jpg", "stills": [{"label": "剧照1", "url": "images/p314.jpg"}, {"label": "剧照2", "url": "images/p315.jpg"}, {"label": "剧照3", "url": "images/p316.jpg"}]}, {"num": "085", "title": "天才枪手", "year": "2017", "poster": "images/p317.jpg", "stills": [{"label": "剧照1", "url": "images/p318.jpg"}, {"label": "剧照2", "url": "images/p319.jpg"}, {"label": "剧照3", "url": "images/p320.jpg"}]}, {"num": "086", "title": "爱", "year": "2012", "poster": "images/p321.jpg", "stills": [{"label": "剧照1", "url": "images/p322.jpg"}, {"label": "剧照2", "url": "images/p323.jpg"}, {"label": "剧照3", "url": "images/p324.jpg"}]}, {"num": "088", "title": "小鞋子", "year": "1997", "poster": "images/p325.jpg", "stills": [{"label": "剧照1", "url": "images/p326.jpg"}, {"label": "剧照2", "url": "images/p327.jpg"}, {"label": "剧照3", "url": "images/p328.jpg"}]}, {"num": "089", "title": "美国丽人", "year": "1999", "poster": "images/p329.jpg", "stills": [{"label": "剧照1", "url": "images/p330.jpg"}, {"label": "剧照2", "url": "images/p331.jpg"}, {"label": "剧照3", "url": "images/p332.jpg"}]}, {"num": "090", "title": "帝国的毁灭", "year": "2004", "poster": "images/p333.jpg", "stills": [{"label": "剧照1", "url": "images/p334.jpg"}, {"label": "剧照2", "url": "images/p335.jpg"}, {"label": "剧照3", "url": "images/p336.jpg"}]}, {"num": "091", "title": "谜一样的双眼", "year": "2009", "poster": "images/p337.jpg", "stills": [{"label": "剧照1", "url": "images/p338.jpg"}, {"label": "剧照2", "url": "images/p339.jpg"}, {"label": "剧照3", "url": "images/p340.jpg"}]}, {"num": "093", "title": "艺术家", "year": "2011", "poster": "images/p341.jpg", "stills": [{"label": "剧照1", "url": "images/p342.jpg"}, {"label": "剧照2", "url": "images/p343.jpg"}, {"label": "剧照3", "url": "images/p344.jpg"}]}, {"num": "094", "title": "绝美之城", "year": "2013", "poster": "images/p345.jpg", "stills": [{"label": "剧照1", "url": "images/p346.jpg"}, {"label": "剧照2", "url": "images/p347.jpg"}, {"label": "剧照3", "url": "images/p348.jpg"}]}, {"num": "095", "title": "为奴十二年", "year": "2013", "poster": "images/p349.jpg", "stills": [{"label": "剧照1", "url": "images/p350.jpg"}, {"label": "剧照2", "url": "images/p351.jpg"}, {"label": "剧照3", "url": "images/p352.jpg"}]}, {"num": "096", "title": "小丑", "year": "2019", "poster": "images/p353.jpg", "stills": [{"label": "剧照1", "url": "images/p354.jpg"}, {"label": "剧照2", "url": "images/p355.jpg"}, {"label": "剧照3", "url": "images/p356.jpg"}]}, {"num": "097", "title": "酒精计划", "year": "2020", "poster": "images/p357.jpg", "stills": [{"label": "剧照1", "url": "images/p358.jpg"}, {"label": "剧照2", "url": "images/p359.jpg"}, {"label": "剧照3", "url": "images/p360.jpg"}]}, {"num": "098", "title": "和巴什尔跳华尔兹", "year": "2008", "poster": "images/p361.jpg", "stills": [{"label": "剧照1", "url": "images/p362.jpg"}, {"label": "剧照2", "url": "images/p363.jpg"}]}, {"num": "100", "title": "母亲", "year": "2009", "poster": "images/p364.jpg", "stills": [{"label": "剧照1", "url": "images/p365.jpg"}, {"label": "剧照2", "url": "images/p366.jpg"}, {"label": "剧照3", "url": "images/p367.jpg"}]}], "ai": [{"section": "ai", "date": "2026-12-27", "title": "全球AI形势发展及应用（各大厂）第04期", "file": "全球AI形势发展及应用（各大厂）-2026-12-27.pdf", "url": "files/%E5%85%A8%E7%90%83AI%E5%BD%A2%E5%8A%BF%E5%8F%91%E5%B1%95%E5%8F%8A%E5%BA%94%E7%94%A8%EF%BC%88%E5%90%84%E5%A4%A7%E5%8E%82%EF%BC%89-2026-12-27.pdf"}, {"section": "ai", "date": "2026-12-27", "title": "最新的AI动态 第35期", "file": "最新的ai动态-20261227-2008-第35期.pdf", "url": "files/%E6%9C%80%E6%96%B0%E7%9A%84ai%E5%8A%A8%E6%80%81-20261227-2008-%E7%AC%AC35%E6%9C%9F.pdf"}, {"section": "ai", "date": "2026-12-26", "title": "全球AI形势发展及应用（各大厂）第03期", "file": "全球AI形势发展及应用（各大厂）-2026-12-26.pdf", "url": "files/%E5%85%A8%E7%90%83AI%E5%BD%A2%E5%8A%BF%E5%8F%91%E5%B1%95%E5%8F%8A%E5%BA%94%E7%94%A8%EF%BC%88%E5%90%84%E5%A4%A7%E5%8E%82%EF%BC%89-2026-12-26.pdf"}, {"section": "ai", "date": "2026-12-26", "title": "最新的AI动态 第34期", "file": "最新的ai动态-20261226-2014-第34期.pdf", "url": "files/%E6%9C%80%E6%96%B0%E7%9A%84ai%E5%8A%A8%E6%80%81-20261226-2014-%E7%AC%AC34%E6%9C%9F.pdf"}], "comp": [{"section": "comp", "date": "2026-12-28", "title": "赛事日报 b7（内勤）", "file": "20261228-b7.pdf", "url": "files/20261228-b7.pdf"}, {"section": "comp", "date": "2026-12-28", "title": "赛事日报 b7（网页版）", "file": "20261228-b7.html", "url": "files/20261228-b7.html"}, {"section": "comp", "date": "2026-12-28", "title": "找小活日报 b3", "file": "20261228-b3.pdf", "url": "files/20261228-b3.pdf"}], "updated": "2026-12-28 19:46", "counts": {"movies": 92, "images": 367}};
 const $ = id => document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 document.getElementById('logoHome').onclick=function(e){
   e.preventDefault();
-  var gb=document.querySelector('nav button[data-s="gal"]');
+  var gb=document.querySelector('nav button[data-s="lit"]');
   if(gb) gb.click();
   var q=document.getElementById('q');
   if(q){ q.value=''; if(typeof q.oninput==='function') q.oninput(); q.dispatchEvent(new Event('input')); }
@@ -2345,7 +2459,7 @@ $('timeRange').addEventListener('input', e => {
 mq.addEventListener?.('change', e => { reduced = e.matches; if (!reduced) { T.auto = true; syncAuto(); } start(); });
 
 
-/* ================= XinxingStudio 原创改作模块（黑底透明蓝图 · 点击前进） ================= */
+/* ================= XinxingStudio 原创改作模块 ================= */
 let cruiseOn = false;
 const CRUISE_V = 235;
 function cruiseStep(dt) {
@@ -2361,31 +2475,13 @@ function applyStudioTheme() {
   T.t = 22.4 / 24; T.auto = false; T.target = null;
   applyTime(true);
   const vars = {
-    '--paper': '#020408',
-    '--face': 'rgba(4, 14, 26, 0.68)',
-    '--face-sh': 'rgba(3, 10, 20, 0.76)',
-    '--cut': 'rgba(2, 6, 14, 0.82)',
-    '--line': '#d8f6ff',
-    '--water': '#3ad8ff',
-    '--win': '#ffd27a',
-    '--glow': 'rgba(56, 214, 255, 0)',
-    '--lamp': '#ffc764',
-    '--lamp-core': '#fff3d2',
-    '--fire': '#ff7a2f',
-    '--fire-core': '#ffe08a',
-    '--ember': '#ff8a3d',
-    '--steam': '#d8f6ff',
-    '--steam-hot': '#ffb46b',
-    '--exhaust': '#a8e4ff',
-    '--hotgas': '#ff7a4a',
-    '--feed': '#8fe3ff',
-    '--sand': '#ffe08a',
-    '--signal': '#ff5a4a',
-    '--balloon': '#ff8fb1',
-    '--fog': '#9fd8ef',
-    '--rain': '#a8dcff',
-    '--snow': '#ffffff',
-    '--wx-dark': '#000000'
+    '--paper': '#020408', '--face': 'rgba(4, 14, 26, 0.68)', '--face-sh': 'rgba(3, 10, 20, 0.76)',
+    '--cut': 'rgba(2, 6, 14, 0.82)', '--line': '#d8f6ff', '--water': '#3ad8ff', '--win': '#ffd27a',
+    '--glow': 'rgba(56, 214, 255, 0)', '--lamp': '#ffc764', '--lamp-core': '#fff3d2',
+    '--fire': '#ff7a2f', '--fire-core': '#ffe08a', '--ember': '#ff8a3d', '--steam': '#d8f6ff',
+    '--steam-hot': '#ffb46b', '--exhaust': '#a8e4ff', '--hotgas': '#ff7a4a', '--feed': '#8fe3ff',
+    '--sand': '#ffe08a', '--signal': '#ff5a4a', '--balloon': '#ff8fb1', '--fog': '#9fd8ef',
+    '--rain': '#a8dcff', '--snow': '#ffffff', '--wx-dark': '#000000'
   };
   for (const k in vars) root.style.setProperty(k, vars[k]);
   root.style.setProperty('--non', '1');
@@ -2394,6 +2490,9 @@ function applyStudioTheme() {
   $('sun').style.display = 'none';
   $('wxDark').setAttribute('opacity', '0');
   $('stars').style.opacity = '0.95';
+  // 速度表移到左侧空白带（避开云层 y<110 与煤水车 y>290），且不拦截鼠标
+  $('gauge').setAttribute('transform', 'translate(-1435 118)');
+  $('gauge').style.pointerEvents = 'none';
   // 自定义涂装：馨星北极星徽章 + 胶片齿孔带 + XINXING STUDIO 铭牌
   if (!$('xxLivery')) {
     const lg = el('g', { id: 'xxLivery', 'pointer-events': 'none' }, $('tender'));
@@ -2415,8 +2514,6 @@ function applyStudioTheme() {
     const ct = el('text', { x: 583, y: 318, 'text-anchor': 'middle', class: 'keep',
       style: 'fill:#ffd27a;font:700 14px "Segoe UI",Arial,sans-serif;letter-spacing:3px' }, cg);
     ct.textContent = 'NO.01';
-    // 速度表加一枚极小的星标装饰线
-    el('path', { d: 'M1512 134H1548', class: 'lnT', opacity: .6 }, $('gauge'));
   }
 }
 function toggleCruise() {
@@ -2459,31 +2556,108 @@ ShowStop.init({
 <script>
 (function(){
   var cover = document.getElementById('heroCover');
-  var statusDot = cover.querySelector('.hero-status');
-  window.addEventListener('xinxing:cruise', function(e){
-    cover.classList.toggle('running', !!(e.detail && e.detail.on));
-  });
+  var svg = document.getElementById('scene');
+  var body = document.body;
+
+  function inSplashHash(){
+    var h = location.hash || '';
+    return h === '' || h === '#splash' || h === '#';
+  }
+  function switchTab(key){
+    if (!document.getElementById('s-' + key)) key = 'lit';
+    document.querySelectorAll('nav button[data-s]').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-s') === key);
+    });
+    document.querySelectorAll('main > .sec').forEach(function(s){
+      s.classList.toggle('on', s.id === 's-' + key);
+    });
+  }
+  function enterSite(key, push){
+    if (window.__xinxingLoco && window.__xinxingLoco.isOn()) window.__xinxingLoco.toggle();
+    body.classList.remove('splash-mode');
+    body.style.overflow = '';
+    cover.style.display = 'none';
+    switchTab(key || 'lit');
+    window.scrollTo(0, 0);
+    if (push !== false) {
+      try { history.pushState({ view: 'site', tab: key || 'lit' }, '', '#s-' + (key || 'lit')); } catch (e) {}
+    }
+  }
+  function showSplash(push){
+    body.classList.add('splash-mode');
+    body.style.overflow = '';
+    cover.style.display = '';
+    window.scrollTo(0, 0);
+    if (push !== false) {
+      try { history.pushState({ view: 'splash' }, '', '#splash'); } catch (e) {}
+    }
+  }
+  window.__xinxingSite = { enter: enterSite, splash: showSplash, isSplash: function(){ return body.classList.contains('splash-mode'); } };
+
+  // 初始进入：默认开机画面；带 #s-xxx 直链则直达对应主站板块
+  if (inSplashHash()) {
+    showSplash(false);
+  } else if (location.hash.indexOf('#s-') === 0) {
+    enterSite(location.hash.slice(3), false);
+  } else {
+    showSplash(false);
+  }
+
+  // 开机画面禁用滚轮滑动，纯视口切换
+  cover.addEventListener('wheel', function(e){ e.preventDefault(); }, { passive: false });
+
+  function trainScreenBand(){
+    try {
+      var b1 = document.getElementById('loco').getBBox();
+      var b2 = document.getElementById('tender').getBBox();
+      var y0 = Math.min(b1.y, b2.y) - 14, y1 = Math.max(b1.y + b1.height, b2.y + b2.height) + 22;
+      var m = svg.getScreenCTM();
+      if (!m) return null;
+      var p = svg.createSVGPoint();
+      p.x = 800; p.y = y0; var t = p.matrixTransform(m).y;
+      p.y = y1; var b = p.matrixTransform(m).y;
+      return { top: t, bottom: b };
+    } catch (err) { return null; }
+  }
+
   cover.addEventListener('click', function(e){
-    if (e.target.closest && e.target.closest('.hero-ui-link')) return;
     e.stopPropagation();
-    if (window.__xinxingLoco) window.__xinxingLoco.toggle();
-  }, true); // 捕获阶段拦截，屏蔽原零件点击逻辑
+    e.preventDefault();
+    // 顶部、底部区域 → 直接进主站
+    if (e.target.closest && (e.target.closest('#heroTopZone') || e.target.closest('#heroBottomZone'))) {
+      enterSite('lit');
+      return;
+    }
+    // 火车车身区域 → 发车 / 停下；上下天空与地面区域 → 进主站
+    var band = trainScreenBand();
+    if (band && e.clientY >= band.top && e.clientY <= band.bottom) {
+      if (window.__xinxingLoco) window.__xinxingLoco.toggle();
+    } else {
+      enterSite('lit');
+    }
+  }, true);
   cover.addEventListener('dblclick', function(e){ e.stopPropagation(); }, true);
 
-  function enterSite(){
-    var target = document.getElementById('siteMain');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  document.getElementById('heroEnter').addEventListener('click', function(e){ e.stopPropagation(); enterSite(); });
-  document.getElementById('heroDown').addEventListener('click', function(e){ e.stopPropagation(); enterSite(); });
-  document.getElementById('heroDomain').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); enterSite(); });
-  document.getElementById('heroDown').style.cursor = 'pointer';
+  document.querySelectorAll('nav button[data-s]').forEach(function(b){
+    var prev = b.onclick;
+    b.addEventListener('click', function(){
+      try { history.replaceState({ view: 'site', tab: b.getAttribute('data-s') }, '', '#s-' + b.getAttribute('data-s')); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  var bs = document.getElementById('backSplash');
+  if (bs) bs.onclick = function(e){ e.preventDefault(); showSplash(true); };
+
+  window.addEventListener('popstate', function(){
+    if (inSplashHash()) showSplash(false);
+    else if (location.hash.indexOf('#s-') === 0) enterSite(location.hash.slice(3), false);
+    else showSplash(false);
+  });
+
   if (location.hash === '#autotest') {
     setTimeout(function(){
-      if (window.__xinxingLoco) {
-        window.__xinxingLoco.toggle();
-        window.__xinxingLoco.settle(5);
-      }
+      if (window.__xinxingLoco) { window.__xinxingLoco.toggle(); window.__xinxingLoco.settle(5); }
     }, 300);
   }
 })();
