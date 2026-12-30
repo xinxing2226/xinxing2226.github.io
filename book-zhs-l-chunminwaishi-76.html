@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春明外史 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-zhanghenshui.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">春明外史（第76页） · 张恨水 著</span>
+  <a class="pglink" href="book-zhs-l-chunminwaishi-75.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-zhs-l-chunminwaishi-77.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-zhs-l-chunminwaishi.html">第 1 / 90 页</option><option value="book-zhs-l-chunminwaishi-2.html">第 2 / 90 页</option><option value="book-zhs-l-chunminwaishi-3.html">第 3 / 90 页</option><option value="book-zhs-l-chunminwaishi-4.html">第 4 / 90 页</option><option value="book-zhs-l-chunminwaishi-5.html">第 5 / 90 页</option><option value="book-zhs-l-chunminwaishi-6.html">第 6 / 90 页</option><option value="book-zhs-l-chunminwaishi-7.html">第 7 / 90 页</option><option value="book-zhs-l-chunminwaishi-8.html">第 8 / 90 页</option><option value="book-zhs-l-chunminwaishi-9.html">第 9 / 90 页</option><option value="book-zhs-l-chunminwaishi-10.html">第 10 / 90 页</option><option value="book-zhs-l-chunminwaishi-11.html">第 11 / 90 页</option><option value="book-zhs-l-chunminwaishi-12.html">第 12 / 90 页</option><option value="book-zhs-l-chunminwaishi-13.html">第 13 / 90 页</option><option value="book-zhs-l-chunminwaishi-14.html">第 14 / 90 页</option><option value="book-zhs-l-chunminwaishi-15.html">第 15 / 90 页</option><option value="book-zhs-l-chunminwaishi-16.html">第 16 / 90 页</option><option value="book-zhs-l-chunminwaishi-17.html">第 17 / 90 页</option><option value="book-zhs-l-chunminwaishi-18.html">第 18 / 90 页</option><option value="book-zhs-l-chunminwaishi-19.html">第 19 / 90 页</option><option value="book-zhs-l-chunminwaishi-20.html">第 20 / 90 页</option><option value="book-zhs-l-chunminwaishi-21.html">第 21 / 90 页</option><option value="book-zhs-l-chunminwaishi-22.html">第 22 / 90 页</option><option value="book-zhs-l-chunminwaishi-23.html">第 23 / 90 页</option><option value="book-zhs-l-chunminwaishi-24.html">第 24 / 90 页</option><option value="book-zhs-l-chunminwaishi-25.html">第 25 / 90 页</option><option value="book-zhs-l-chunminwaishi-26.html">第 26 / 90 页</option><option value="book-zhs-l-chunminwaishi-27.html">第 27 / 90 页</option><option value="book-zhs-l-chunminwaishi-28.html">第 28 / 90 页</option><option value="book-zhs-l-chunminwaishi-29.html">第 29 / 90 页</option><option value="book-zhs-l-chunminwaishi-30.html">第 30 / 90 页</option><option value="book-zhs-l-chunminwaishi-31.html">第 31 / 90 页</option><option value="book-zhs-l-chunminwaishi-32.html">第 32 / 90 页</option><option value="book-zhs-l-chunminwaishi-33.html">第 33 / 90 页</option><option value="book-zhs-l-chunminwaishi-34.html">第 34 / 90 页</option><option value="book-zhs-l-chunminwaishi-35.html">第 35 / 90 页</option><option value="book-zhs-l-chunminwaishi-36.html">第 36 / 90 页</option><option value="book-zhs-l-chunminwaishi-37.html">第 37 / 90 页</option><option value="book-zhs-l-chunminwaishi-38.html">第 38 / 90 页</option><option value="book-zhs-l-chunminwaishi-39.html">第 39 / 90 页</option><option value="book-zhs-l-chunminwaishi-40.html">第 40 / 90 页</option><option value="book-zhs-l-chunminwaishi-41.html">第 41 / 90 页</option><option value="book-zhs-l-chunminwaishi-42.html">第 42 / 90 页</option><option value="book-zhs-l-chunminwaishi-43.html">第 43 / 90 页</option><option value="book-zhs-l-chunminwaishi-44.html">第 44 / 90 页</option><option value="book-zhs-l-chunminwaishi-45.html">第 45 / 90 页</option><option value="book-zhs-l-chunminwaishi-46.html">第 46 / 90 页</option><option value="book-zhs-l-chunminwaishi-47.html">第 47 / 90 页</option><option value="book-zhs-l-chunminwaishi-48.html">第 48 / 90 页</option><option value="book-zhs-l-chunminwaishi-49.html">第 49 / 90 页</option><option value="book-zhs-l-chunminwaishi-50.html">第 50 / 90 页</option><option value="book-zhs-l-chunminwaishi-51.html">第 51 / 90 页</option><option value="book-zhs-l-chunminwaishi-52.html">第 52 / 90 页</option><option value="book-zhs-l-chunminwaishi-53.html">第 53 / 90 页</option><option value="book-zhs-l-chunminwaishi-54.html">第 54 / 90 页</option><option value="book-zhs-l-chunminwaishi-55.html">第 55 / 90 页</option><option value="book-zhs-l-chunminwaishi-56.html">第 56 / 90 页</option><option value="book-zhs-l-chunminwaishi-57.html">第 57 / 90 页</option><option value="book-zhs-l-chunminwaishi-58.html">第 58 / 90 页</option><option value="book-zhs-l-chunminwaishi-59.html">第 59 / 90 页</option><option value="book-zhs-l-chunminwaishi-60.html">第 60 / 90 页</option><option value="book-zhs-l-chunminwaishi-61.html">第 61 / 90 页</option><option value="book-zhs-l-chunminwaishi-62.html">第 62 / 90 页</option><option value="book-zhs-l-chunminwaishi-63.html">第 63 / 90 页</option><option value="book-zhs-l-chunminwaishi-64.html">第 64 / 90 页</option><option value="book-zhs-l-chunminwaishi-65.html">第 65 / 90 页</option><option value="book-zhs-l-chunminwaishi-66.html">第 66 / 90 页</option><option value="book-zhs-l-chunminwaishi-67.html">第 67 / 90 页</option><option value="book-zhs-l-chunminwaishi-68.html">第 68 / 90 页</option><option value="book-zhs-l-chunminwaishi-69.html">第 69 / 90 页</option><option value="book-zhs-l-chunminwaishi-70.html">第 70 / 90 页</option><option value="book-zhs-l-chunminwaishi-71.html">第 71 / 90 页</option><option value="book-zhs-l-chunminwaishi-72.html">第 72 / 90 页</option><option value="book-zhs-l-chunminwaishi-73.html">第 73 / 90 页</option><option value="book-zhs-l-chunminwaishi-74.html">第 74 / 90 页</option><option value="book-zhs-l-chunminwaishi-75.html">第 75 / 90 页</option><option value="book-zhs-l-chunminwaishi-76.html" selected>第 76 / 90 页</option><option value="book-zhs-l-chunminwaishi-77.html">第 77 / 90 页</option><option value="book-zhs-l-chunminwaishi-78.html">第 78 / 90 页</option><option value="book-zhs-l-chunminwaishi-79.html">第 79 / 90 页</option><option value="book-zhs-l-chunminwaishi-80.html">第 80 / 90 页</option><option value="book-zhs-l-chunminwaishi-81.html">第 81 / 90 页</option><option value="book-zhs-l-chunminwaishi-82.html">第 82 / 90 页</option><option value="book-zhs-l-chunminwaishi-83.html">第 83 / 90 页</option><option value="book-zhs-l-chunminwaishi-84.html">第 84 / 90 页</option><option value="book-zhs-l-chunminwaishi-85.html">第 85 / 90 页</option><option value="book-zhs-l-chunminwaishi-86.html">第 86 / 90 页</option><option value="book-zhs-l-chunminwaishi-87.html">第 87 / 90 页</option><option value="book-zhs-l-chunminwaishi-88.html">第 88 / 90 页</option><option value="book-zhs-l-chunminwaishi-89.html">第 89 / 90 页</option><option value="book-zhs-l-chunminwaishi-90.html">第 90 / 90 页</option></select>
+</div><div class="read-box"><p class="bk-p">杨杏园道：“那是富氏弟兄吃饭的碗，我却没有吃饭呢。”史科莲道：“杨先生为什么不吃饭？”杨杏园道：“我因为密斯史约了上午来，上午来，自然是没有吃饭的了。既然没有吃饭，我这里就该预备。但是请客不能让客独吃，所以我就留着肚子好来奉陪。”史科莲笑道：“这样说，我就不敢当。以后要来，我只好下午来。”</p><p class="bk-p">杨杏园道：“下午来，就不能请吃晚饭吗？”史科莲一想，这话很对，不觉一笑。当时杨杏园就叫听差把饭开到屋子里来，菜饭全放在写字台上。杨杏园让史科莲坐在自己写字的椅子上，自己却对面坐了。史科莲一看那菜，一碟叉烧肉，一碟炝蚶子，一碟油蒸马头鱼，一碟糖醋排骨。另外一碗素烧蚕豆，一碗黄瓜鸡片汤。不由笑道：“菜支配得好。这竟是预备好了请客的，怎样说是便饭呢？”杨杏园道：“我呢，自然没有这种资格，可以吃这样时新而又讲究的菜。可是我的主人翁，他们是资产阶级……”史科莲连忙笑着说道：“您错了，您错了，我不是那个意思。因为这菜里面，有好几样是广东口味，平常的人，是不大吃的，尤其是这马头鱼，简直不曾看见外省人常吃。所以我料定了杨先生特设的。“杨杏园道：”既然指出破绽来了，我也只好承认。可是这样的请客，未免太简单，我只好说是便饭。一指明，我倒不好意思了。“史科莲道：”就是这样办，已经十分客气了。再要嫌简单，二次我就不敢叨扰。而且吃东西，只要口味好，不在乎多少。从前我寄居在敝亲家里，对于他们每餐一满桌菜，我很反对。因为吃东西和逛名胜一样，逛名胜要留一两处不到，留着想想，若全逛了，结果，容易得着‘不过如此’四个字的批评。吃东西不尽兴，后来容易想到哪样东西好吃，老是惦记着。若是太吃饱，就会腻的，一点余味没有了。“杨杏园笑道：”密斯史这一番妙论，扩而充之……“史科莲笑道：”我不敢掠人之美，这是冬青姊说的话。“杨杏园道：”是，她的主张总是如此，以为无论什么都不可太满足了。许久没有来信，难道也是这个缘故吗？“史科莲道：”这却不是。她给我的信，也只一张八行。说是她的舅父方老先生，要到北京来，有话都请方先生面告。她只在信上注了一笔，问候您，没说别的话。“杨杏园道：”那位方老先生要来，那倒好了。有许多信上写不尽的话，都可面谈呢。“</p><p class="bk-p">二人说着话，就吃完了饭。坐下来，又闲谈了几句。杨杏园因看见她的新衣服新皮鞋，想起一件事，便道：“我从前曾对冬青说过，人生在世，原不能浪费，但是太刻苦了，也觉得人生无味。密斯史你以为我这话怎样？”史科莲道：“我倒是不怕刻苦。不必刻苦，自然更好。就象前些日子，我那表姐忽然光临了，送了我的皮鞋丝袜，又送我许多衣料。我不收，得罪了人，收了不用，又未免矫情。”杨杏园见她说话，针锋相对，倒又笑了。史科莲因无甚话可说，便道：“密斯李给我的信上，就是刚才那两句话。其实我不来转告，也没有什么关系，只要打一个电话就得了。可是她总再三嘱咐，叫我面达，我只得依她。杨先生这样客气招待，我倒不好意思来了。“杨杏园道：”我觉得这很随便了。密斯史既然这样说，以后我再加一层随便就是了。“史科莲笑道：”那末，过几天，我还要来一次，看看方老先生来了没有？因为密斯李信上说，他到了京，先上您这儿来。因为我的学校太远，怕他没有工夫去，让我出城来找他。“杨杏园道：”他来了，我就会打电话到贵校，决不误事。“史科莲站起来，牵了一牵衣襟，意思就要走。杨杏园道：”时间还早，何妨多坐一会儿。“史科莲道：”我还要去找两个同学，过一天会罢。“抬手一指壁上的钟道：”我和她们约好了时间，现在过了二十分钟了。“说毕，匆匆的就走了。第七十五回辛苦补情天移星替月殷勤余恨史拊掌焚琴史科莲走过之后，杨杏园见她坐的沙发椅子上，却扔下了一条白绸手绢。拿起来看时，又不是手绢，乃是一条白纺绸围脖，叠得好好的放在那儿。她进门的时候，并没有围着，就是拿在手上的。大概向来朴素，突然时髦起来，有些不好意思，走的时候，却忘了带去呢。便拿进屋去，顺手搭在床的栏干上，打算一两日之内，专人送给她。就在这天晚上，李冬青来了一封快信。杨杏园未开信之前，见那里面厚厚的，预料就有什么事，要谈判。这时，他也来不及坐，拆开信，站着在桌子边，便看起来，那信是：杏园吾兄：迭接手书，倍增思慕。偶然羁覆，不觉两旬，非不覆也，言之而碍在口，置之而疚于心，徘徊复徘徊，不知如何言之而始妥耳。最后思之，吾侪为文章性命之交，更有手足金兰之义，生死可共，热血可倾，更奚得以儿女子态，略嫌猥亵，遂误大事耶？杨杏园看到这里，不由得心潮鼓荡起来，她如今忽然回心转意了吗？更向下看是：故青乃决计暴露真相，以去兄疑。更为炼石补天之计，以减自误误人之罪。以青观之，瓜熟蒂落，水到渠成，今日言之，正其时也。青与兄所言者，非他事，乃吾侨之婚姻耳。去秋在京见屡以秦晋之好相要，青皆伪为不知。最后一书，则直使兄绝望。在兄观之，必以为青为人特忍，不知青优柔寡断，正病在不能忍。使能忍而不与兄为友，或直言我之决不能以身事兄，则兄即不以不祥人视我，亦必等于水月镜花，淡焉若忘。惟青终不忍出之，使兄两年来徒为我作画饼充饥之计，真我之大罪也。今愿一倾所言，请见细细读之；杨杏园念到这里，觉得真怪了，这是些什么话，简直不解。她既说要细细的看，倒不可忽略，于是拿了那一叠八行信纸，坐在沙发上，反手扭着电门，将墙上那电灯拧着，躺在沙发上，从从容容的往下看：去秋青致兄书，不已言乎？青自呱呱里地以来，即与人世姻缘无分，此非诈言，乃属事实。盖青得自先天，即有暗疾，百体未全，世之赘人也。青深闺弱质，原不解此，七八岁时，家慈一度求医，仿佛犹忆其事。及已成人，伯叔诸长，每以废物相呼，言侵堂上。青不能堪，辄为痛哭。而家庭多故，又戈操同室，青羞忿交集，遂一举而自立门户。此青终身隐事，虽手足有不能告者，独对兄告之。无他，以兄爱我之深，望我之切，青不直言，兄必不娶。我以一不祥之身，增父母之累，遗家庭之羞，更因兄爱我而使昆终身为鳏夫，我不忍也。古人谓身体发肤，受之父母，不可毁伤，孝之始也。此其言虽略近于腐，然为人子女者，不能以其身为父母博物质之享受，不能为父母博精神上之愉快，则仿佛我之于父母，仅有权利而无义务，今转以其遗体，使其大增痛苦，则人又何贵乎有子女？而为人子如青者，呱呱堕地，即与父母以不堪，此我之每一背人，便泪珠洗面也。夫此事既牵累父母，多一人知之，即青多增一分不快，亦青多增一分罪恶，囊之山穷水尽而不直告者，正在于此。然家慈洞烛其隐，严责以不得因小节而误人大事，此又青之卒为兄言之也。此语一出，则兄对青以前一切所为，必为涣然冰释。于是爱冬青不必娶冬青，不娶冬青，亦不虞其为人所得矣。虽然，青尤不肯以我不负兄，便认其事已毕也。更进一步，则青当为兄谋一终身伴侣，以补我此生不能追随左右之遗憾。且青宿有此心，已非一日，曾屡屡于女友中注意之。顾就我所知，其足为吾兄耦者，百不得一二。即得之矣，两不相识，又作合之无由。填海有心，移山无日，怅望前途，固不禁负负徒呼也。乃为日无多，卒得一人，而此人于兄，固不胜其钦仰，即见与彼，亦为于青而外之第一良友。青不能事见，则兄之伴耦，舍此莫属矣。然兄与被，以有青在，初未丝毫涉及爱情范围，又青所可断言。青之言此，初非有他，实以见与彼，为最可配耦之人，不应失之交臂也，其人为谁……</p><p class="bk-p">杨杏园看到这里，便将下面剩下的几张信纸，暂按住不看，心里不由跳荡起来。看到前面一段话，倒好象是事实，后面这一转，却有些可怪了。这种说法，无论如何，不能成立，我必得写一封信去，痛驳她一番，迟疑了一会，再看下面是：我言至此，即不明言，兄亦当知之也。彼史女士者，除识字略逊于青，则容貌品行以至年龄，无不胜我数倍。而其天涯沦落，伶仃孤苦，则又吾兄所每为扼腕。以彼代青，青甚安心，史女士得失如兄，夫复何求。兄得此良伴，及其少年，又正可收一闺中弟子，从容以陶镕之而成为人才。故责此谋，乃一举三得之事也。青为此谋，原不敢必吾兄之同意与否，然既不能娶青，则当无拒绝史女士之理。遂不嫌冒昧，竟为吾兄言之。同时，青以我之所以不嫁，与夫劝兄之必要，亦已尽情函告史女士，更以我之所谋，徵史同意，彼果洞悉此中曲折，决无异词。敝亲方老先生，已启程来京。来京后，当与吾兄向史老夫人道达一切，而史老夫人亦必欣然以其一线孙技之有托也。吾书至此，言已尽矣，然尚有一事，不能不郑重告兄者，则此书一字一句，皆自青之肺腑中掏出，决无丝毫之虚伪与勉强。兄能爱我，必能信我，能信我，当又无不从我之所请也。千里引领，敬候好音。冬青再拜。杨杏园将这信从头至尾，看了三四遍，信倒相信了，但对于她这种办法，却不能同意。当日晚上，就想一夜，要怎样的回她一封信？既而一想，方好古日内就要来，却等他来了，看他说些什么再作道理。自己这样想着，不料到了次日，方好古便来了，杨杏园陪着他，说了一些闲话，后来方好古摸了一摸胡子，正色说道：“杨先生，你知道我来京的意思吗？我虽然为私事要来，可是展期到明春，也无妨碍。一大半的原因，就是为了你老兄的婚事。因为我受了舍甥女的重托，不能不来。”</p><p class="bk-p">杨杏园道：“方老先生要到北京来，我是知道的。至于是为了我的事来，我的确不知道。”方好古道：“冬青来了一封快信，收到了吗？”杨杏园道：“收到了。”</p><p class="bk-p">方好古道：“既然收到了，我的来意，杨先生怎样又说不知道呢？”杨杏园道：“李小姐给晚生的信，确已提到了晚生的婚事。但是她信上，只赘了一笔说方老先生要来京。”方好古哈哈大笑道：“这话就对了。北京人所说，喝冬瓜汤，我想你老兄这一碗冬瓜汤，是非给我喝不可的了。”杨杏园很淡漠的样子微笑道：“老先生虽有这番好意，恐怕也未必能成功吧？”方好古道：“那为什么，难道那一方面不同意吗？我想决不至于。我倚老卖老，要在你们少年面前，揭出你们的心事。在杨先生一方面，是很想和敝亲结为秦晋之好。就是舍外甥女，我不是替她说一句，论性情，说模样儿，也是可相配。”说到这里他叹了一口气道：“嗐！她这人是要以处女终身的，一段好姻缘只算戏台唱戏一般，总是假的。但是这样的隐事，别人哪会知道？我那贤甥女，她真是有计划的人，她早早就暗中留意，给你另外物色了一个来代她，不但物色好了，而且给你双方，想了种种的法子，让你们接近。这一套把戏，我在去年这时，同在舍亲家里吃寿酒的时候，我已看在眼里了。”这时，只理他颏下的胡子。杨杏园一想，这话果然不错，那回行击鼓催花令，那花两次都不是由史科莲递到我手上鼓便停了吗？便道：“这却未必。”方好古笑道：“这却未必！你老哥怎样会认识那史姑娘呢？”杨杏园道：“那是李小姐介绍的。”方好古笑道：“却又来。只要在此一点，慢慢去推想便明白了。”杨杏园道：“现在男女社交公开的时代，一个女朋友又介绍一个女朋友，这也是很平常的，有什么可想？”</p><p class="bk-p">方好古道：“说是这样说，但是冬青的心事，却实在是这样。不过她起初有这番意思，也不过尽人事。至于你二位是不是能成为很好的朋友，她也未必能担保。据她对我说，也是皇天不负苦心人，你二位相处得果然不错。”杨杏园听了这话，连忙说道：“那是冬青误会了。不但那位史姑娘无可议论。就是晚生绝不会想到婚姻头上去。”说时，脸上挣得通红。方好古笑道：“老弟台，你不要性急，我的话还没有说完哩。我所说相处得不错，也不过是朋友之谊罢了。因为这样，冬青就想到移花接木的办法。”杨杏园道：“你老先生不用说了，这事我全明白。今天晚上，晚生就写一封信给冬青，把这事详细解释一番。史老夫人那里老先生千万不要去说。”</p><p class="bk-p">方好古道：“你老兄这样坚决拒绝，倒出于我的意料之外。到底是持的什么理由呢？”</p><p class="bk-p">杨杏园道：“你老先生，和我们的长辈一样，而且对这事又知道很详细，我就不必瞒了。我原和冬青有约，非她不娶，现在把她抛开，另娶史女士，不但我无面目见她，就是我一班朋友，恐怕都要说我这人负情，此其一。我的年龄，和史女士相差很远，婚配极不合宜，此其二。史女士也是不能十分自主的人，提到婚姻，恐怕有纠葛，此其三。而且还有最大一层障碍，这半年以来，我有点金钱，资助史女士，我若娶她，我以前所为，就是居心示惠，于我的人格攸关，此其四。”方好古笑道：“老弟台！你所说的几个理由，都很勉强。最后一层，也说得有几分是。但是彼此既然是朋友，朋友有通财之谊，你接济她一点款子，这也不见得就可以限制你不能和她结婚。”杨杏园道：“无沦如何，反正这事，我不能从命。至于有理由无理由，我都不必管。”方好古道：“这话也长，暂不必说。我肚子饿了，老弟能陪我去吃小馆子吗？”杨杏园道：“可以可以，就算我给方先生洗尘罢。”说毕，套了一件马褂，便和方好古一路去吃小馆子。在吃小馆子的时候，方好古偶然提到婚姻的事情，杨杏园还是坚决谢绝。方好古一想，此次在京还有一二月耽搁，有话慢慢说，何必忙在一时，因之也就放下不说。杨杏园和方好古各人存着心，静默了一会，只听隔壁雅座里，有一男一女，带说带笑的声音，闹个不歇。女子是上海口音，男子是云南口音。那男子声音，杨杏园听着很熟，一时却想不起来是谁。这雅座是木板隔开的，到处露着板缝，靠着板向那边张望一下，恰好那男子面向着这板壁。仔细一看，记起来了，在舒九成请客的时候，和这人同过一次席。虽然是一个官僚，倒也是个很洒脱的人。他叫甄大觉，正捧一个唱戏的餐霞仙子。当时他主张餐霞仙子拜在自己名下为女弟子，好跟着学诗，所以很和他敷衍了一番。那餐霞仙子正是上海人，听这个女子的声音，大概也是她了。当时杨杏园看了一下，回转头来，脸上带带着一点笑容。方好古道：“笑什么，有什么趣事呢？”杨杏园道：“隔壁是一个熟人。”杨杏园说这句话，声音略微高一点，那边的甄大觉却听见了，连忙走到门外，接着说道：“可不是杏园先生吗？我听了这声音，似乎很熟，却不便过问呢。”说着话，便闯了进来，杨杏园给方好古一介绍，甄大觉十分客气，便要给这边会账。杨杏园道：“大家都是请客，各便罢。”甄大觉笑道：“我并不请客，也是熟人呢。”便对着壁子喊道：“餐霞到这里来坐坐罢，杨先生也在这里。”餐霞听了这话，果然走过来了。方好古一看，见她有二十岁上下，瓜子脸儿，倒是一对黑溜溜的眼珠，和一口雪白的牙齿，增助了她不少的秀色。她穿了绛色印花印度绸的短旗袍，露出下面一截大腿，穿着米色丝袜，和黄色半截漏花皮鞋，十分时髦。甄大觉笑道：“我介绍她做你的门生，你怎样不肯收？”杨杏园道：“笑话了。我于戏剧一门，完全外行，怎样谈得上这句话哩？”甄大觉道：“我早就声明在先了。她是崇拜你的学问，跟着你学些文学。要说跟你学戏，把杨先生当作梨园子弟了，那怎样敢呢？“餐霞笑道：”杨先生是有学问的人，收这样无用的学生，不但没法儿教，倒要连累他的大名呢。“杨杏园道：”这样说，越发不敢当。倒是餐霞女士的戏，我还没有领教。哪一次有机会，一定要去瞻仰的。“餐霞笑道：”后天我在春明舞台唱《玉堂春》，很欢迎杨先生去，指教指教。“于是回转头对甄大觉道：”包厢留下了，你就暗杨先生去。“杨杏园道：”我听戏与人不同，愿意坐池子，不愿意坐包厢，不必费事。“甄大觉道：”反正留有两个包厢的，又何必不去呢？“杨杏园道：”既然如此，我就准来。“</p><p class="bk-p">甄大觉听说，就对杨杏园表示好感，一定抢着会了饭账，杨杏园和方好古有事，先走了。甄大觉却对餐霞道：“我们一路到廊房二条去，去买网巾抓髻珠包头那些东西罢。”餐霞道：“你带了多少钱？”甄大觉道：“钱虽带的不多，讲好了价钱，让店里派伙计到家里拿去。你现在正式上台，不象从前那样客串了。客串不好，人家可以原谅，现在你老老实实的唱大轴子，样样都得过些讲究。现在我给你算一算，象你的行头，至多只能唱十五出戏，新学的《贵妃醉酒》，就没有行头，我算这一件红缎女蟒，和一条缎裙，一件绣花宫妆，还有云肩，珠子点翠凤冠，倒要一笔大款。至少也得一百三四十元，才能制完。”餐霞道：“我倒很想唱《奇双会》，可是又没有红缎花技，和绣花斗蓬。”甄大觉道：“不要在这里算计了，先去买些小件。买一样是一样。”餐霞听了，果和他各坐一辆包车，到廊房二条去买了东西。买了东西之后，甄大觉又亲自送她回家。餐霞的母亲蒋奶奶看见又买了这些东西，喜欢了一阵。甄大觉道：“蒋奶奶，你看我可办的好。将来餐霞唱红了，有的是钱，你就要发财享福了。”蒋奶奶笑道：“这事都是甄老爷捧的。将来我家大姑娘红了，总忘不了你。”甄大觉笑道：“现在的这个时候，你说的很好。到餐霞不要人帮忙的日子，就未必记得我了。”餐霞笑道：“不要说那些废话了。你说做稿子到报上去登的，报上登出来没有？”甄大觉道：“靠着一两条戏界新闻，哪里捧的起来？我已经做了一个广告底子，送到报馆去登，明天你瞧罢，足能引人注意的了。现在你没有事，到我家里去打小牌，好不好？“餐霞道：”这一个月，我倒有二十天在你家里，今天我是不去了。“甄大觉道：”你不是要看报上的广告吗？你到我家去，明天一早，就都可以瞧见了。“餐霞道：”真是！我刚回来，又要跟着你去。“蒋奶奶道：”你就去罢。明天回来，不是一样吗？“餐霞见母亲也是这样说，只得去了。原来甄大觉在京混差事多年，太太在云南，没有接来，在北京却另外娶了一房姨太太。这姨太太虽是北里出身，过门以后，却添了两个女孩子，也就和正太太无异了。因为她向来是持开放主义的，甄大觉拚命去捧蒋餐霞，她却毫不过问。后来甄大觉索性在家里另辟开一间屋子，让餐霞下榻，姨太太叫她蒋家妹子，两个女孩子称她为小姨，差不多象一家人，简直不分彼此了。这天，餐霞跟着到了甄大觉家，次日早上起来，脸还没洗，蓬着头找了衣服，便叫老妈子拿了报到床上来看，将报一翻，就见新闻版的论前，登着酒杯来大“餐霞仙子”四个大刻字，大字下面，才是五号字的广告，那广告说：蒋静芬女士，别署餐霞仙子、为缙绅后裔，学界名媛。女士籍隶江南，幼居燕北，素爱丝竹，善操皮簧。论其貌则问月羞花，论其艺则升堂入室。前次登台客串数日，九城轰动，色艺之佳，可以想见。现本舞台再三礼聘，蒙允再现色相。逐日专演拿手好戏，以尽所长。女士既系出名门，又复学问高深，一鸣惊人，决不可与凡艳同日而语，欲一暗女士丰彩者，易兴乎来？春明舞台谨启餐霞看了这个，接连翻了几份报，每份报上，都是如此说。这才相信甄大觉替她鼓吹的话，并不是假的。当日在甄家吃过午饭，才由甄大觉亲自送回家去。又过了一天，第二日，便是餐霞登台的日子了。甄大觉总怕餐霞红不起来，自己花了两三千块钱，费了一年多的心血，那都不算，她是一个好面子的女子，受了打击，一定要大大伤心的，这却使不得。因此头一天就包了六个厢，定了三排座，专门请自己的朋友，和朋友的朋友，都来听戏。可是一般看报的人，看见广告中“缙绅后裔，学界名媛”八个字，好奇心动，来看的人，却实在不少。接连这样唱下去，餐霞的名声，大红而特红。春明舞台和她订了合同，每个月是一千二百块钱的包银。餐霞有了这样的身价，人就抖起来了，就不象以前那样，天天到甄大觉家里去。甄大觉以为她白天上台，晚上在家里学戏，实在也没有工夫，也就原谅她。可是餐霞的戏越进步，甄大觉就捧得越厉害，一面给她制行头，一面又给她请名师教戏。在餐霞唱了一个礼拜戏之后，忽然休息一天。甄大觉便雇了一辆汽车，约着餐霞一路去逛西山，到了西山饭店，对着山拣了一副座位，并排坐下。甄大觉笑道：“蒋老板，你现在是红人了。请你来逛，你还肯来，将来你一成了坤伶泰斗，再要请你那怕就不容易了。”餐霞笑道：“为什么好好的把话来损我？”甄大觉道：“人情都是这样，并不是故意这样说。”餐霞笑道：“也许有例外。”说到这里，把颜色一正，说道：“我唱戏将来若是站得住脚，无论如何，你这一番盛意，我总记得。所有你的花费，我必定双倍奉还。“甄大觉道：”你猜错了我的意思了。我和你提这话，难道是和你讨债吗？“餐霞道：”我并不是说你和我讨债，因为你提到人心不好，所以我说这句话。对你是受恩深重，你要疑心我负情，我怎样不急呢？再要说到报答你一层，我们大家心里，都也明白。谁不知我蒋某人和你甄老爷的关系呢？我想我的牺牲，也不小吧？“甄大觉笑道：”你若以为有了这一层关系，不大合适，我倒有一个解决的法子。“餐霞道：”有什么解决法子？“甄大觉笑着摆了几摆头，说道：”你就不能跟着我姓甄吗？“餐霞呼的一声，从鼻子里笑了出来，说道：”我今天老老实实告诉你罢，你要我做姨太太的姨太太，那是办不到的。“甄大觉道：”你就为的是这个吗？这不是什么难解决的事呢。“当时甄大觉不往下说，餐霞也不往下说，二人都靠在椅子背坐着，呆呆的看山。正好有两个外国人，一男一女，并肩而行，由面前走上山去。女的背着花绸伞，荷在肩膀上。走远了，看不见他俩的头，只觉在路上停了一停，两人是越发挤到一处。甄大觉笑道：”他两人好甜蜜的爱情呀。“餐霞听了，也不作声。坐谈了一会，又同坐汽车回城。这天晚上，甄大觉没有到餐霞家里去。次日整整一天，也是没有去。到了第三天下午，餐霞正要上戏园子去，甄大觉高高兴兴的跑到她家来，见了餐霞，便笑道：“好了好了，我们的事解决了。”餐霞摸不着头脑，问道：“我们什么事解决了？”</p><p class="bk-p">甄大觉道：“你不是嫌我还有一个姨太太吗？我回去和她一商量，可不可以离婚，她正埋怨我捧你捧得过分，一口气便答应愿离婚。多了也不要，少了也不肯，只要我一千块钱的离婚费。昨日我筹划妥了，就把款子交给她，现在她已走了，就搭四点钟的火车上天津去，她算不是我家人了。”餐霞很惊讶的道：“什么？你和她离婚了？你姨太太为人很好呀，你为什么和她离婚呢？你这人太忍心了。”甄大觉道：“嘿！你还不明白吗？我……”餐霞道：“我赶快要到戏园子里去了。去迟了，来不及扮戏，就要误了。”说着，匆匆的出了大门，坐上新雇的包月马车，迳自走了。甄大觉是每日一个包厢，一排椅子，专为捧餐霞而设的。他虽不去，也请得有人去听戏。但是自己有一天没有到，心里便过不去，所以餐霞去了，他也跟着去。散了戏，又先到餐霞家里来等着她。餐霞见他又在这里，便高声喊着道：“妈，我累极了，我先睡去。若是睡着了，就不必叫我吃饭罢。”甄大觉笑道：“怎么着？累着了吗？今天的戏，是吃力呢。你先别睡，我有几句话要对你说。”餐霞因为他老实的说出来了，不能不听，只好坐下听他说。甄大觉道：“先因为你要上戏园子里去，我们的话，还没有说完。你不是说我为什么和她离婚吗？我为什么呢？就为的是你一句话啊？”餐霞道：“你这话可奇怪，我几时说过这句话，要你和你姨太太离婚？”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
