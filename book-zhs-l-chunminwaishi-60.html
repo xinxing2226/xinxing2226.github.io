@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春明外史 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-zhanghenshui.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">春明外史（第60页） · 张恨水 著</span>
+  <a class="pglink" href="book-zhs-l-chunminwaishi-59.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-zhs-l-chunminwaishi-61.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-zhs-l-chunminwaishi.html">第 1 / 90 页</option><option value="book-zhs-l-chunminwaishi-2.html">第 2 / 90 页</option><option value="book-zhs-l-chunminwaishi-3.html">第 3 / 90 页</option><option value="book-zhs-l-chunminwaishi-4.html">第 4 / 90 页</option><option value="book-zhs-l-chunminwaishi-5.html">第 5 / 90 页</option><option value="book-zhs-l-chunminwaishi-6.html">第 6 / 90 页</option><option value="book-zhs-l-chunminwaishi-7.html">第 7 / 90 页</option><option value="book-zhs-l-chunminwaishi-8.html">第 8 / 90 页</option><option value="book-zhs-l-chunminwaishi-9.html">第 9 / 90 页</option><option value="book-zhs-l-chunminwaishi-10.html">第 10 / 90 页</option><option value="book-zhs-l-chunminwaishi-11.html">第 11 / 90 页</option><option value="book-zhs-l-chunminwaishi-12.html">第 12 / 90 页</option><option value="book-zhs-l-chunminwaishi-13.html">第 13 / 90 页</option><option value="book-zhs-l-chunminwaishi-14.html">第 14 / 90 页</option><option value="book-zhs-l-chunminwaishi-15.html">第 15 / 90 页</option><option value="book-zhs-l-chunminwaishi-16.html">第 16 / 90 页</option><option value="book-zhs-l-chunminwaishi-17.html">第 17 / 90 页</option><option value="book-zhs-l-chunminwaishi-18.html">第 18 / 90 页</option><option value="book-zhs-l-chunminwaishi-19.html">第 19 / 90 页</option><option value="book-zhs-l-chunminwaishi-20.html">第 20 / 90 页</option><option value="book-zhs-l-chunminwaishi-21.html">第 21 / 90 页</option><option value="book-zhs-l-chunminwaishi-22.html">第 22 / 90 页</option><option value="book-zhs-l-chunminwaishi-23.html">第 23 / 90 页</option><option value="book-zhs-l-chunminwaishi-24.html">第 24 / 90 页</option><option value="book-zhs-l-chunminwaishi-25.html">第 25 / 90 页</option><option value="book-zhs-l-chunminwaishi-26.html">第 26 / 90 页</option><option value="book-zhs-l-chunminwaishi-27.html">第 27 / 90 页</option><option value="book-zhs-l-chunminwaishi-28.html">第 28 / 90 页</option><option value="book-zhs-l-chunminwaishi-29.html">第 29 / 90 页</option><option value="book-zhs-l-chunminwaishi-30.html">第 30 / 90 页</option><option value="book-zhs-l-chunminwaishi-31.html">第 31 / 90 页</option><option value="book-zhs-l-chunminwaishi-32.html">第 32 / 90 页</option><option value="book-zhs-l-chunminwaishi-33.html">第 33 / 90 页</option><option value="book-zhs-l-chunminwaishi-34.html">第 34 / 90 页</option><option value="book-zhs-l-chunminwaishi-35.html">第 35 / 90 页</option><option value="book-zhs-l-chunminwaishi-36.html">第 36 / 90 页</option><option value="book-zhs-l-chunminwaishi-37.html">第 37 / 90 页</option><option value="book-zhs-l-chunminwaishi-38.html">第 38 / 90 页</option><option value="book-zhs-l-chunminwaishi-39.html">第 39 / 90 页</option><option value="book-zhs-l-chunminwaishi-40.html">第 40 / 90 页</option><option value="book-zhs-l-chunminwaishi-41.html">第 41 / 90 页</option><option value="book-zhs-l-chunminwaishi-42.html">第 42 / 90 页</option><option value="book-zhs-l-chunminwaishi-43.html">第 43 / 90 页</option><option value="book-zhs-l-chunminwaishi-44.html">第 44 / 90 页</option><option value="book-zhs-l-chunminwaishi-45.html">第 45 / 90 页</option><option value="book-zhs-l-chunminwaishi-46.html">第 46 / 90 页</option><option value="book-zhs-l-chunminwaishi-47.html">第 47 / 90 页</option><option value="book-zhs-l-chunminwaishi-48.html">第 48 / 90 页</option><option value="book-zhs-l-chunminwaishi-49.html">第 49 / 90 页</option><option value="book-zhs-l-chunminwaishi-50.html">第 50 / 90 页</option><option value="book-zhs-l-chunminwaishi-51.html">第 51 / 90 页</option><option value="book-zhs-l-chunminwaishi-52.html">第 52 / 90 页</option><option value="book-zhs-l-chunminwaishi-53.html">第 53 / 90 页</option><option value="book-zhs-l-chunminwaishi-54.html">第 54 / 90 页</option><option value="book-zhs-l-chunminwaishi-55.html">第 55 / 90 页</option><option value="book-zhs-l-chunminwaishi-56.html">第 56 / 90 页</option><option value="book-zhs-l-chunminwaishi-57.html">第 57 / 90 页</option><option value="book-zhs-l-chunminwaishi-58.html">第 58 / 90 页</option><option value="book-zhs-l-chunminwaishi-59.html">第 59 / 90 页</option><option value="book-zhs-l-chunminwaishi-60.html" selected>第 60 / 90 页</option><option value="book-zhs-l-chunminwaishi-61.html">第 61 / 90 页</option><option value="book-zhs-l-chunminwaishi-62.html">第 62 / 90 页</option><option value="book-zhs-l-chunminwaishi-63.html">第 63 / 90 页</option><option value="book-zhs-l-chunminwaishi-64.html">第 64 / 90 页</option><option value="book-zhs-l-chunminwaishi-65.html">第 65 / 90 页</option><option value="book-zhs-l-chunminwaishi-66.html">第 66 / 90 页</option><option value="book-zhs-l-chunminwaishi-67.html">第 67 / 90 页</option><option value="book-zhs-l-chunminwaishi-68.html">第 68 / 90 页</option><option value="book-zhs-l-chunminwaishi-69.html">第 69 / 90 页</option><option value="book-zhs-l-chunminwaishi-70.html">第 70 / 90 页</option><option value="book-zhs-l-chunminwaishi-71.html">第 71 / 90 页</option><option value="book-zhs-l-chunminwaishi-72.html">第 72 / 90 页</option><option value="book-zhs-l-chunminwaishi-73.html">第 73 / 90 页</option><option value="book-zhs-l-chunminwaishi-74.html">第 74 / 90 页</option><option value="book-zhs-l-chunminwaishi-75.html">第 75 / 90 页</option><option value="book-zhs-l-chunminwaishi-76.html">第 76 / 90 页</option><option value="book-zhs-l-chunminwaishi-77.html">第 77 / 90 页</option><option value="book-zhs-l-chunminwaishi-78.html">第 78 / 90 页</option><option value="book-zhs-l-chunminwaishi-79.html">第 79 / 90 页</option><option value="book-zhs-l-chunminwaishi-80.html">第 80 / 90 页</option><option value="book-zhs-l-chunminwaishi-81.html">第 81 / 90 页</option><option value="book-zhs-l-chunminwaishi-82.html">第 82 / 90 页</option><option value="book-zhs-l-chunminwaishi-83.html">第 83 / 90 页</option><option value="book-zhs-l-chunminwaishi-84.html">第 84 / 90 页</option><option value="book-zhs-l-chunminwaishi-85.html">第 85 / 90 页</option><option value="book-zhs-l-chunminwaishi-86.html">第 86 / 90 页</option><option value="book-zhs-l-chunminwaishi-87.html">第 87 / 90 页</option><option value="book-zhs-l-chunminwaishi-88.html">第 88 / 90 页</option><option value="book-zhs-l-chunminwaishi-89.html">第 89 / 90 页</option><option value="book-zhs-l-chunminwaishi-90.html">第 90 / 90 页</option></select>
+</div><div class="read-box"><p class="bk-p">朱鸾笙道：那可不行。我是和朱家脱离了关系的，若是还挂朱家的字号，他们家里是不会答应我的。我这要出台，只有隐姓埋名的干。“王驼子笑道：”那可难了，别说就是您啦，多少学了五六年戏的，上台吃的住吃不住，还没有准儿哩，就凭您……“</p><p class="bk-p">王驼子说到这里，顿了一顿。朱鸾笙道：“我不姓朱，就不能唱戏吗？”王驼子道：“能是能，可是什么事情，都讲究个字号儿，唱戏也是这样。这字号一是有名，别提货怎么样，就真有人说好爱买，若是不成个字号儿，哪怕货是十足挺好，先没有法引动人。您这初上台，好象卖烟卷似的。创牌子，价钱得贱，货又要好，能销不能销，还得碰运气哩。”朱鸾笙听了王驼子的话，一团高兴，就冰消瓦解。问道：“依你看怎么办呢？”王驼子道：“现在我也不能说定，先让我给您找找路子，找得了，再来回信。”朱鸾笙这时反没了主意，只好答应着。过了两天，王驼子忽然高高兴兴的，走了来就对朱鸾笙道：“这真是您的好运气，也许就这样发财。现在长辛店的妙舞台，派人到北京来邀角，讲了好几个，都没有说妥，昨天我遇见他，说了有您这样一个女票友，愿意去客串几天，问他欢迎不欢迎？他也是在旗的，很知道您府上的名声，说是您若愿意去，那就好极了。只要您乐意的话，回头我就带他来。”朱鸾笙道：“你怎么说我是票友呢？”王驼子道：“那没关系，咱们外面说是客串，好让人家看得起咱们，其实和那边承办的人说好了，还是照股拿戏份。”朱鸾笙道：“那倒使得。不过听你的口气，我还是用着真名姓上台，这个我还不敢。”王驼子道：“长辛店是个小地方，北京城里的人，没事谁到那里去，您唱三年五载，恐怕也没人知道呢。您要在北京唱的话，不上天桥，要想搭别个班子，戏码设法往后挪，戏份是更别提。这要出京去，就是矮子队里出长子，准是您的大轴子，这就是个面子，将来唱红了，上保定，上张家口，哪儿不许您去。”朱鸾笙听王驼子所说，倒也有理，便问一个月能拿多少钱？王驼子道：“少了您一定不去的。我和他去说说看，大概一两百块钱，那总有的。”这些钱，往日朱鸾笙是看得很平常的。现在慢说有一二百块钱一月，就是一二十块钱，也是好的。当时就依允了王驼子的办法。王驼子又问朱鸾笙有行头没有？日子很急要全做，那是来不及了，只有去买现成的一个法子，若是凑得出两百块钱来，六七成新的差不多很可以买一点了。朱鸾笙因为赵姨太太已经答应和她筹一笔款子，谅来一二百块钱，总是有的。便道：“那我倒是早已想好法子了，总不会误事的。”</p><p class="bk-p">王驼子见她如此说，也就不必去追问，由她去办。又过了两天，王驼子和她接洽得很有些头绪，可是赵姨太太许的那笔款子，始终没有送来。朱鸾笙实不能等了，便亲自到赵宅去见赵姨太太。偏是事不凑巧，赵姨太太又病了。朱鸾笙便借问病为由，一直到赵姨太太屋子里来，坐在她床面前和她谈话。先不过说了一些闲事，后来屋子里没有人了，赵姨太太便握着朱鸾笙的手，轻轻的问道：“你办的事，现在怎么样了？快成功了吗？”朱鸾笙道：“事是快办好了。”说到这里，眉毛一皱，又苦笑了一笑。赵姨太太将头在枕头上点了两点，若有所悟，依旧握着朱鸾笙的手，摇了两下，说道：“我对不住你，我所说的那个话，因为害了这场病，搁下来了。你等着要那个钱用吗？”这句话，正问在朱鸾笙心坎上，便点了一点头道：“不瞒你说，我并不知道你病了，正是为了这件事来的。现在……“赵姨太太道：”我的款子，并不在手边，非我自己去拿，那是不成的，怎么办呢？有是有个法子，还可以想，不过我很不愿那样办。“朱鸾笙笑道：”真是您有些为难，那就算了，您帮我的忙，还算小吗？“赵姨太太道：”也不是什么大为难。就是给我梳头的那个老妈子，她手边倒有几百块钱，出两个利钱，叫她借个十天半月，那是可以的。不过我不好向她开口。“朱鸾笙道：”那是自然，怎好叫您去和她借钱呢。说出来，她也不会信呀！这么办吧，您就老实说是我借，请您作个保人。您看怎么样。“赵姨太太道：”对了，我也是这样想。将来我的病好了，我就在银行里取出钱来，替你还她，这不就解决了吗？“赵姨太太一面说，一面就叫人把那个梳头的老妈袁妈叫来。赵姨太太告诉她说：”我原答应移挪两百块钱给这位朱少奶奶，现在我不能起床，要失信了。你有钱吗？你若是拿得出来，就给你五分利，由我作保，准没有错。“袁妈笑了一笑，说道：”我哪里有这些钱。“赵姨太太在枕头上哼着说道：”不是和你说笑话，是真的。“袁妈道：”有可是有，可不在手边，还得去拿呢。“赵姨太太道：”那倒不要紧，你今天去拿，或者今天晚上，或者明儿个早上，送到朱少奶奶公寓里去就成了。“朱鸾笙见她这样设想周到，很是感谢。和她客气了几句，告辞回公寓去。到了次日，那袁妈果然带着二百块钱，送到朱鸾笙公寓里来。她的原意，以为朱鸾笙虽然借钱，空牌子一定还在，现在一看行李很是简单，倒有些后悔起来。好在这钱是赵姨太太作保的，心想果然有什么不稳的话，可以和赵姨太太去要钱，那我倒也不怕她。因这样转念一想，所以就把钱拿出来了。却对朱鸾笙道：”朱少奶奶，您要不用了，请早点交还我，这钱是转借来的呢。“朱鸾笙说：”没有错，二十天之后，你到这里来拿钱罢。“朱鸾笙这原是随口说出来的一句话，在她心里想，二十天之内，赵姨太太还不会替她还清吗？袁妈见她说得很自然的样子，也就信了。朱鸾笙把钱到了手，留下二十块钱零用，其余的便一把交给王驼子去办行头。恰好那边妙舞台的经理，也就和王驼子订好了条件，一路来见朱鸾笙。那人穿一件宝蓝夏布长衫，手上带了一只玉镯子，又拿一把雕毛扇，竟是个二十年前的人物。看他样子，不过五十来岁年纪，一张马脸，却是胖胖的，见人一笑，露着满嘴的麻牙齿。脑袋上虽然没留辫子，可是前半截剃头，后半截蓄发，还是光复初年流行的鸭屁股式。朱鸾笙一想，就凭他这个样子，能拿出整万的本钱来开戏院子吗？当时王驼子也怕朱鸾笙瞧不起，走来就和她吹上一起。说这位赵德三先生，本来也在政界上作点事，因为他府上在长辛店，所以在那里盖了一个园子。朱鸾笙虽然不能十分相信，但是看赵德三那种正正经经的神气，又不是滑头的样子，也就和他实行开起谈判来。说来说去，约定了五块钱一出戏。唱一出，算一出。照一个月算起来，日夜合演，有三百块钱一个月。就是演日不演夜，也有一百五十块钱一个月。朱鸾笙算一算，除了开销而外，总还能落下几个钱，而且也免得流落在北京。算计一定，也就答应了。因为彼此不是按月定包银，赵德三只留下三十块钱，给朱鸾笙作为定钱，约好两天后，一路到长辛店去。那王驼子就自己承揽了朱鸾笙的场面，由他拉胡琴，荐了他把兄弟快手张做打鼓老，跟包的，也是王驼子代找，就把他的侄儿王得发，荐给朱鸾笙用，朱鸾笙本来不知道世道艰难，对于梨园规矩，越发是一窍不通。所以王驼子怎么说，怎么好。托王驼子买的行头，也是由他一人报账，价钱多少，自己也不知道。花了一百六七十块钱。买了二十多件衣服，总也不算少。可是这些衣服，只有两三件六七成新的，其余都很旧。有两件水红绸的古装衫子，背脊上还有两大块黑迹，大概是头发拖的。朱鸾笙皱着眉，手里拿着那几件行头，拨过来看看，又拨过去看看，说道：“这个样子穿得出去吗？先晓得这个样子，不如少作两件，还可以有一分很新的。”王驼子笑道：“您这还当着在家里玩儿票呢，可以花钱百十块做一种行头，那都不在乎，现在哪能够那样打比呢。”朱鸾笙道：“打比是不能打比，总要穿得出去才好。”王驼子道：“没事，那种小乡镇上，有这样的衣服，穿给他看，他就看得很好了。”朱鸾笙见木已成舟，海也是没法，只得罢了。便和王驼子商量了一阵，就着行头择定了三出打泡戏。也是王驼子的主意，说是现在演《贵妃醉酒》，有不用凤冠霞帔，改穿古装的。这里有两件古装，还算不坏，让那里人瞧个新鲜，第一天就是《醉酒》罢，朱鸾笙也觉得理由充足，决定第一天演《醉酒》。到了次日，和王驼子一班人，便到长辛店来了。</p><p class="bk-p">这种地方，虽说离北京很近，并不是商埠，在朱鸾笙看去，自然很简陋，偏是住的地方，又是一家老客店。屋子极小，里面一大半地方是土炕，上面铺着一床芦席，四周都花了边了。土炕是靠着窗户的，窗户也不过人样高，用些报纸糊着，纸都变成黄色了。那里一块玻璃也没有，屋子里阴沉沉地。靠墙摆了一张小桌子，什么颜色已经看不出来了，上面有许多刀伤，和烟卷烧的痕迹。此外就一点什么也没有了。朱鸾笙仔细闻了一闻，觉得这屋里还有一种说不出来的气味。再看一看那芦席，比北京城里人家的地席还不如，脏也就脏极了。她在公寓里虽然受了几个月的委屈，但是那公寓，还是上中等的。第一，屋子里就裱糊得雪白。现在看看这里，是生平所没有看见，所没想到的地方，早就是浑身不舒服。王驼子他们，也在前面一间屋子里住了，引着许多乱七八糟的人，在那里谈话。一会子，那个妙舞台经理赵德三也来了。说是朱老板将来上台，总得也要人配戏的，有几个人得先介绍介绍。有一个唱小丑儿的胡金宝，她在这里多年了，也上了几岁年纪。朱老板见面的时候，倒要格外客气些才好。后台那些人，都叫她大姨儿呢。他说这话，分明是告诉朱鸾笙不要姊妹相称。他约好了，明天带她到后台去先看一看，便到前面王驼子屋里去了。朱鸾笙一想，我也受过一半辈子荣华富贵，今天落到这般田地，还要叫大姨，去巴结一些不相干的人，未免不值得。听着前面屋里，有谈有笑，一个人坐在黑暗的屋子里，好不寂寞，因此在这客店里的第一夜，对着那一盏淡黄色的煤油灯，先就哭了一宿。次日下午，赵德三王驼子带她同到妙舞台后台去。她在外面看这戏院子，就全是木头板子架搭成功的，这一看，就有些不妙，才到后面，推开一扇木壁门，里面是小院子，一些大小女孩子，在那里纷闹，里面就是后台。朱鸾笙是票过一次戏的。后台不干净，她也知道。这个后台，就更糟了，香瓜皮，桃子核，和着鼻涕浓痰，铺了满地，那一大盆，众人共用的洗脸水，正放在中间，遍地透湿。别的还罢了，不晓得哪里来的一股汗臭气昧，十分难闻。因为这个缘故，那逐臭的苍蝇就成群结队的在人丛中飞舞。那些后台的人，见来了一个新台柱，都不免用视线注射在朱鸾笙一人身上。先是王驼子介绍她和后台管事见面，随后又把唱小丑的胡金宝，唱者生的杜元洪，唱小生的柳碧仙，次第给朱鸾笙介绍了。朱鸾笙一看那些人，都带着三分流像，先就不愿意，那个小丑胡金宝，有四十上下年纪，梳着一个小辫子髻，穿一件对襟水红褂子，拿着一柄大芭蕉扇，趿着鞋，挺着胸，一招一招的走来走去。朱鸾笙到了这种地方，形单影只，没法子，也只得敷衍各人几句。别人还罢了，那胡金宝口里嘿嘿的一脸假笑，令人讨厌极了。自己不愿在后台久待，马上就走了。那些人见她一来就走，脸上的色气又不好，大家就笑着说，这个人大概本事不坏，你看她搭着多么大的架子呀。胡金宝道：“别忙，咱们明儿个台上见。”大家也就存着这个心事，到明日看她的戏怎么样。可是那赵德三为着赚钱起见，和朱鸾笙也就早鼓吹了一阵，虽然海报上没有说出她的历史，可是外边早传遍了，说是这个姓朱的，乃是一个制台的少奶奶，和男伶中的德囗如一般，来头非常的大，听的人不在乎听戏不听戏，也就愿意来看这个人，究竟是怎么一个样子。所以朱鸾笙登台这一日，竟卖了一个满座。至于她的本事，在她自己看，以为很好，人家也不肯说一个不字。其实那时玩票，是把钱往外花的，不好也没关系。而且都是票友，人才总不能象内行怎样齐整，比起来，总可以对付。现在真上了台，就不能当着好玩。朱鸾笙自己一想，也不敢十分认为有把握。所以到后台化装以前，就找着配戏的胡金宝柳碧仙。对一对戏词，胡金宝说：“不用对吧？象这样的戏，还错得了吗？”朱鸾笙也是大意，料着这高裴力士的说白，也不能弄出多大的错，不对也就算了。出台之时，她在门帘里叫了一声“摆驾”。那些为着看她而来的人，早就震天也似的一声响，叫了一个门帘彩。及至门帘一掀开，杨贵妃一出台，大家一见，不是平常那种戏装，梳着高髻穿的是水红色的古装，心里还想着，她或者是很时髦的古装青衣花衫，所以穿这种衣服，也就不甚为奇。后来朱鸾笙唱了一大段，不见有好处。她初穿古装，做的身段，又不能合辙，台底下就纷纷议论起来了。所幸她的扮像，还不失为秀丽，看戏的人，为了这点，原谅她没有叫倒好。那配戏的胡金宝，见她不过如此，却凭着她小丑的地位，在台上冷嘲热讽。她借着戏为题，对朱鸾笙说：“启奏娘娘：金丝鲤鱼看见娘娘穿了美丽的新古装，朝见娘娘。”这“新古装”三个字，正是讥讽行头是旧的。后来高力士进酒，杨贵妃问什么叫做同宵酒。她又说：“改良的年头儿，这个酒是用新法子制造的。从前的规矩，同取消了，这就叫同销酒。”台下有些人，明瞭胡金宝命意的，知道她是挖苦朱鸾笙，都说这家伙真损。台口上的人所说的话，朱鸾笙都听见了。她对于这事，真是又羞又气，虽然哭不出来，脖子都变成紫色了。她勉强把这出戏唱完，心都碎了。匆匆卸装，回得客店去，往炕上一爬，两只手抱着头，伏在枕头上，痛哭了一顿。第六十回事不由人冲寒谋去路饥来驱我坠涵误前程当朱鸾笙在屋中偷哭之时，恰好王驼子在窗户外面经过，听见里面窸窸窣窣的声音，便隔着窗户问道：“朱老板，您怎么啦？”朱鸾笙说不出话来，抬头望了一望窗户，依旧伏在枕头上流泪。王驼子知道一定有事故，走进房来，就说：“您有什么事为难吗？”朱鸾笙坐起来道二“我不唱戏了，今晚上就搭夜车回北京去。”</p><p class="bk-p">王驼子不料，她会说出这句话来，一惊非小。便问道：“你这是什么意思，我不明白。今天戏园子里，上座足够十成，他们戏院子里的人，很是乐意呢。怎么着？您一见买卖好，就要……”王驼子说到这里，觉得言重一点，顿了一顿，才接着道：“就要不干。难道买卖不好，您才愿意干吗？”朱鸾笙道：“买卖好不好，我管不着，干脆，我不愿意唱戏了。”王驼子道：“怪呀！好容易，费了九牛二虎之力，才找着这一个地方上台。刚唱了一天，就说不干，这是什么缘故呢？”朱鸾笙道：“你不看见那个胡金宝，在台上和我捣乱吗？”王驼子笑道：“我说为的什么，就为的这个。那要什么紧，拖人下水，先打湿脚，她要和您配戏的话，能不按着规矩，在台上胡扯，和您为难吗？”朱鸾笙道：“怎么不能？今天我受她的气，就受够了。”</p><p class="bk-p">王驼子道：“她是个小丑，在说白上面，多说一两句笑话，随她说去。就凭她，能把咱们砸下来吗？”朱鸾笙道：“我不为这个，我就是不愿受人家的闲气。”王驼子道：“唉！朱老板，混饭吃，哪儿免得了这个呀。凑付着能带得过去，那就行了。就依着您，今晚上就走，请问您使了人家几十块钱呢，能说不还给人家吗？真还人家的话，我想也花去好些个了，未必拿得出吧？不还人家，您可以走，我可走不脱呢。“朱鸾笙一时为了气不过，所以说出要走的话，现在被王驼子几句话提醒，竟是无话可说，默默的坐在一边。王驼子又道：”您别受气，您听我说，什么地方，来了一个新人，总免不了人家欺侮的。只要咱们真有能力叫座，一走，戏园子里就没生意。那末，谁也得巴结咱们。胡金宝她若还是和咱们捣乱，咱们真有本事叫她滚蛋。要出气，咱们要那样出气。咱们因为她捣乱，就退包银不演，倒好像怕她似的，那不成了笑话吗？“王驼子带冤带劝，闹了半天，才把朱鸾笙心事说活动，将要走的话，暂时丢开。可是从第二日起，上座就一天差一天。朱鸾笙的戏既然平常，行头又不漂亮，实在振作不起来，不过因为她生得很清秀，有一班醉翁之意不在酒的观众，见她出台，还是提高着嗓子，睁着眼睛向台上叫好，台风总不算沉闷。不过唱了半个月了，朱鸾笙总没见着一个钱。王驼子先是告诉她，您既然是这里的台柱，要拿出一点身分来，别五块十块的和戏园子里要钱，到那个时候，我自然会和您去要。朱鸾笙也就信了。可是王驼子口里这样说，事实上一个钱也没讨来。其初，朱鸾笙总也没有催过。后来一日挨一日，竟没有拿钱的指望，她实在忍耐不住了，便自己找着赵德三，问他要用五十块钱。赵德三说：“朱老板，您到长辛店来，也不过十七八天，用了六七十块啦。”朱鸾笙道：“这是哪来的话？六七十块，六七十个铜子，我也没拿着。”赵德三道：“不能呀，那些钱，都是由我亲手交给王驼子的，决没有错。难道他一个钱也没给你吗？我这里有账的，不信我查给你看。“说着赵德三便捧出账簿子来，一笔一笔查给朱鸾笙看，果然不错，已经支用六七十元，朱鸾笙这一气非同小可，马上走回客店来，质问王驼子，是什么理由，吞没这些款子。王驼子见她走进门来，脚步走得很快，脸皮儿绷得铁紧，颜色是黄黄的，眼皮下垂。先是不说什么，坐在王驼子对面，目光直射在地下。停了一会儿，然后才问王驼子道：”请你问一问赵先生，他到底是给钱不给钱？若是不给钱的话，就说明了不给钱，我有我的打算。“王驼子知道她来意不善，说道：”他怎样能说不给钱呢？不过日子有点儿移动罢了。而且前几天我因为场面上他们要钱花，在赵先生那里也支动了二三十元钱。“朱鸾笙道：”二三十块钱恐怕还不止吧？“王驼子道：”另外我和赵先生借了几十元钱，那是我一个人的事。和朱老板的款子没有关系。“朱鸾笙道：”这样说，赵先生是肯给钱的了。怎样我回回问起来，你总说是不忙呢？“王驼子被她这样一问，倒逼得没有话说，用手搔了一搔头，嘴里又吸了一口气。朱鸾笙道：”别怪我当面说，你是以为我初次唱戏，就好欺侮的，是也不是？以后我的钱，我自己去拿，不劳你的驾。你用了我多少钱，咱们有账算账，照算。“王驼子道：”朱老板，你太什么了……就是为这几十块钱的话，您就生这么大的气，至于吗？“</p><p class="bk-p">朱鸾笙究竟是个大家出身的人，见王驼子并没有热烈的抵抗，坐在那里局促不安，两只手老是浑身上下的摸痒。朱鸾笙一翻身，走出门去，一面说道：“我不管那些，用我多少钱，我扣多少钱。”说毕，走回自己屋子里去了。那王驼子见她柔懦无能，越发的不放心上，好在场面上的人，都是一党，朱鸾笙一举一动，都在他们包围中。从那天决裂起，朱鸾笙天天逼着他们要钱，最后才交十块钱出来，要和他们吵吧？唱起戏来，又要场面上作一半主的，便不敢十分得罪他。要说和王驼子讲理吧？自己举目无亲，他们人多，讲他不赢。有一日是大风天，戏园子里，也不过上座百十来个人，有一小半，还是看白戏的。赵德三这天正到戏园里来，在后台一个人自言自语的道：“这一阵子总是赔，也不知道怎么回事。象今天这样子，大家别混了，裤子都要当掉啦。”胡金宝道：“赵先生，你这话，别对我们说啦。叫座不叫座，是台柱子的事，和我们什么相干？嘿！我早就说这一个月不成不是？好啦，再刮两天风，自己唱给自己听得了。长辛店的人，谁也到过北京，蒙市，那可不成。”朱鸾笙听到这话，好不后悔，若是在朱家安分守己，现在还是安然的做着少奶奶，何至于跑到长辛店来，住这样和鬼窟一样的客店，再说受苦能赚钱也罢了，自己身边，又是王驼子一党包围着，弄几个钱，也是好这几个坐地分赃的。听赵德三那种声音，对我已经不客气了，我还待在这里，看他的颜色吗？好在我的账还没有用过头，这时我走了，他也不能说我拐款，那些半新不旧的行头，也是废物，不唱戏要它也没有用。行李带来不多，丢了就丢了，算什么？朱鸾笙心里一起要走的念头，立刻就要走。马上把穿的衣服，打了一个小包袱，其余零用的东西，一齐丢了不要。一看手表，现在是八点钟，九点钟正有一班车，由这里到北京去。趁着天刮大风，大家都缩在屋子里，便提了那个包袱，轻轻悄悄的走出客店来。这时天已漆黑了，一阵一阵飞沙由拐弯的冷胡同里，随着风向人身上扑了来。人家的黄土墙上，安着一个破玻璃罩子，里面放了一盏小小的煤油灯。放出来的不是光，只是一片黄黄的颜色，映在这寂寞的空气里。人在这惨淡的境况中走，不但不看见自己的影子，仿仿佛佛，连自己都成了一个影子。这时心里也来不及害怕，只是低着头，用眼睛望着地下，极力的向前走。到了车站上，也不是平常那样拥挤，稀稀落落三四个人，坐在屋子一个犄角上打瞌睡，朱鸾笙买了票也坐在露椅上等着。一会工夫，火车到了，朱鸾笙提着那个包袱，自走上火车去，坐在窗子边，一看车站附近，倒是电灯通亮，可是灯光以外，越发是黑气沉沉的。只听那些电线，被那掀天的大风一吹，呜呜的叫着，发出一种凄惨的声音。外面这样大的风，站台上除了火车站上几个执事人员，在惨白色的灯光下，晃晃荡荡而外，不见什么生物，只是一派荒凉景象。朱鸾笙对着窗子外叹了一口气，心里想到，长辛店呀长辛店，我们再见罢。火车开了，她心里转觉又有些恋恋。心想我在长辛店，虽然不得意，究竟也是一门职业留住了我。这回到北京去，白牺牲了许多东西，依然还是飘泊无依，不见得就有好机会哩。自己不高兴，说走就走，似乎少考虑一点。但是转身一想，不走的话，在长辛店站得住脚吗？站不住，将来又往哪里跑？真和王驼子这一班人鬼混，哪一日是出头年。丢了一二百块钱东西，那算什么，当年在朱家的时候，一场小麻雀牌，还不止输这些个钱呢。想到这一层，心里又坦然起来。当晚上到了北京，已是十一点钟了，要去找人，也不方便，便在西河沿春风旅馆去投宿，身上还带有二十多块钱，一两天内，也不必急于解决生活问题。心想在长辛店也吃苦够了，索性舒服他一晚上。便叫茶房开了一个中等房间。又叫茶房彻了一壶龙井茶，买了一些南式点心，坐在铁床上，慢慢地吃。只这时候，却有一阵嬉笑之声，送入耳鼓。朱鸾笙也是住过饭店和旅馆的人，知道这种现象，很不足为奇，所以并不留意，可是那种笑语之声，自从听得以后，有两三个钟头，还没有间断过。自己睡在床上，对着一盏孤灯，未免百感交集，一夜好睡，次日醒来，已是将近十点。梳头镜盒，本来带着的，关着门梳了一个头。因为听见楼下有卖报人叫唤的声音，打开门来，打算买份小报看看，一伸头，恰好隔壁屋子里走出来一个妇人，和她打了一个照面。朱鸾笙认得她，也是从前在一处游逛的女伴，人家都叫她程四小姐，她实在的名字却是程元贞。朱鸾笙一时不留心，便失口叫了一声“程小姐”。程元贞一见她，早就想背过脸去的，现在人家已经先行招呼了，不好不理。便欣然改着笑容，抢上前一步，执着朱鸾笙的手道：“呵哟，原来是朱少奶奶，久违啦。”说时，她的一双目光，早射在朱鸾笙屋子里。一见里面，放下一个衣裳包袱，还有一个小提箱，好像是从哪里出门来，决计不是特意到此来开房间的。朱鸾笙道：“可不是好久没见，坐着谈谈罢。没事吗？”程元贞道：“没事，很愿意和你谈谈呢。”于是朱鸾笙让进来坐，一面按铃叫茶房沏茶。茶房进门，见这一位生女客，却认得程四小姐，未免出乎意料以外，对朱鸾笙浑身上下，不住打量一番。程元贞似乎知道，瞪了茶房一眼，茶房才走了。程元贞朱鸾笙谈了一阵，才知道她现在和朱家已经脱离了关系，看那样子，也是飘泊无依。心里暗算了一会，倒以为是个合作的好伴侣。便探着她的口气问道：“朱少奶奶是由天津来吗？”朱鸾笙随口答应了一个“是”字。程元贞道：“这旅馆里价钱倒是不贵，不过长住是不大合适。”朱鸾笙道：“我在这里也是暂住一两天。让我想定了以后安身度命的法子，再作打算。”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
