@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particle Life World · XinxingStudio</title>
+    <style>
+/**
+ * Particle Life 粒子生命 - 樣式表
+ * Web Toys #050
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    color: #fff;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#particleCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 控制面板 */
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(10, 10, 15, 0.9);
+    border: 1px solid rgba(255, 100, 150, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 260px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 100, 150, 0.15);
+}
+
+.controls h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #ff6496, #ffb4c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls h2 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.control-group label span {
+    color: #ff6496;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 100, 150, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6496, #ffb4c8);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 100, 150, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6496, #ffb4c8);
+    cursor: pointer;
+    border: none;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 100, 150, 0.3);
+    border-radius: 6px;
+    background: rgba(15, 10, 15, 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #ff6496;
+}
+
+select option {
+    background: #0f0a0f;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #ff6496, #d04878);
+    color: #fff;
+}
+
+#resetBtn:hover {
+    box-shadow: 0 0 20px rgba(255, 100, 150, 0.5);
+}
+
+#randomizeBtn {
+    background: linear-gradient(135deg, #64ff96, #48d078);
+    color: #000;
+}
+
+#randomizeBtn:hover {
+    box-shadow: 0 0 20px rgba(100, 255, 150, 0.5);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #666, #888);
+    color: #fff;
+}
+
+#pauseBtn:hover {
+    box-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+}
+
+#pauseBtn.paused {
+    background: linear-gradient(135deg, #ff6666, #cc4444);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.4;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 15, 0.7);
+    border: 1px solid rgba(255, 100, 150, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+}
+
+.info-panel span {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-panel span span {
+    color: #ff6496;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        top: auto;
+        bottom: 80px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 16px;
+    }
+
+    .info-panel {
+        bottom: 10px;
+    }
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1230) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="particleCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <h1>Particle Life</h1>
+            <h2>粒子生命</h2>
+
+            <div class="control-group">
+                <label for="particleCount">粒子數量: <span id="particleCountValue">500</span></label>
+                <input type="range" id="particleCount" min="100" max="1500" value="500" step="50">
+            </div>
+
+            <div class="control-group">
+                <label for="colorCount">顏色種類: <span id="colorCountValue">4</span></label>
+                <input type="range" id="colorCount" min="2" max="8" value="4" step="1">
+            </div>
+
+            <div class="control-group">
+                <label for="forceRange">力場範圍: <span id="forceRangeValue">80</span></label>
+                <input type="range" id="forceRange" min="30" max="150" value="80" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="friction">摩擦力: <span id="frictionValue">0.1</span></label>
+                <input type="range" id="friction" min="0" max="0.5" value="0.1" step="0.01">
+            </div>
+
+            <div class="control-group">
+                <label for="preset">預設配置:</label>
+                <select id="preset">
+                    <option value="random">隨機</option>
+                    <option value="symmetric">對稱</option>
+                    <option value="chains">鏈狀</option>
+                    <option value="orbits">軌道</option>
+                    <option value="chaos">混沌</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="resetBtn">重新開始</button>
+                <button id="randomizeBtn">隨機規則</button>
+            </div>
+
+            <div class="button-group">
+                <button id="pauseBtn">暫停</button>
+            </div>
+
+            <p class="hint">觀察粒子間的湧現行為</p>
+        </div>
+
+        <!-- 資訊面板 -->
+        <div class="info-panel">
+            <span>粒子: <span id="countDisplay">500</span></span>
+            <span>種類: <span id="typeDisplay">4</span></span>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Particle Life 粒子生命
+ * Web Toys #050
+ *
+ * 人工生命粒子模擬
+ *
+ * 技術重點：
+ * - 多種粒子間的吸引/排斥力
+ * - 隨機力矩陣生成
+ * - 湧現行為模擬
+ */
+
+// ==================== 畫布設定 ====================
+
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== 配置參數 ====================
+
+let config = {
+    particleCount: 500,
+    colorCount: 4,
+    forceRange: 80,
+    friction: 0.1,
+    paused: false
+};
+
+let particles = [];
+let forceMatrix = [];
+let colors = [];
+
+// ==================== 顏色定義 ====================
+
+const colorPalette = [
+    '#ff6496', // 粉紅
+    '#64ff96', // 綠
+    '#6496ff', // 藍
+    '#ffff64', // 黃
+    '#ff9664', // 橙
+    '#c864ff', // 紫
+    '#64ffff', // 青
+    '#ff6464'  // 紅
+];
+
+// ==================== 粒子類別 ====================
+
+class Particle {
+    constructor(x, y, type) {
+        this.x = x;
+        this.y = y;
+        this.vx = 0;
+        this.vy = 0;
+        this.type = type;
+    }
+
+    update() {
+        // 應用速度
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // 摩擦力
+        this.vx *= (1 - config.friction);
+        this.vy *= (1 - config.friction);
+
+        // 邊界處理（環繞）
+        if (this.x < 0) this.x += canvas.width;
+        if (this.x > canvas.width) this.x -= canvas.width;
+        if (this.y < 0) this.y += canvas.height;
+        if (this.y > canvas.height) this.y -= canvas.height;
+    }
+
+    draw() {
+        ctx.fillStyle = colors[this.type];
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+// ==================== 力矩陣生成 ====================
+
+function generateForceMatrix(preset = 'random') {
+    forceMatrix = [];
+
+    for (let i = 0; i < config.colorCount; i++) {
+        forceMatrix[i] = [];
+        for (let j = 0; j < config.colorCount; j++) {
+            switch (preset) {
+                case 'random':
+                    forceMatrix[i][j] = (Math.random() * 2 - 1);
+                    break;
+
+                case 'symmetric':
+                    if (j >= i) {
+                        forceMatrix[i][j] = (Math.random() * 2 - 1);
+                    } else {
+                        forceMatrix[i][j] = forceMatrix[j][i];
+                    }
+                    break;
+
+                case 'chains':
+                    // 每種顏色被下一種吸引
+                    if ((i + 1) % config.colorCount === j) {
+                        forceMatrix[i][j] = 0.8;
+                    } else if (i === j) {
+                        forceMatrix[i][j] = -0.3;
+                    } else {
+                        forceMatrix[i][j] = 0;
+                    }
+                    break;
+
+                case 'orbits':
+                    // 創造軌道行為
+                    if (i === j) {
+                        forceMatrix[i][j] = 0.1; // 輕微自吸引
+                    } else if (Math.abs(i - j) === 1 || Math.abs(i - j) === config.colorCount - 1) {
+                        forceMatrix[i][j] = 0.5; // 相鄰顏色吸引
+                    } else {
+                        forceMatrix[i][j] = -0.3; // 其他排斥
+                    }
+                    break;
+
+                case 'chaos':
+                    // 強烈的隨機力
+                    forceMatrix[i][j] = (Math.random() * 4 - 2);
+                    break;
+            }
+        }
+    }
+}
+
+// ==================== 計算粒子間力 ====================
+
+function calculateForces() {
+    for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        let fx = 0;
+        let fy = 0;
+
+        for (let j = 0; j < particles.length; j++) {
+            if (i === j) continue;
+
+            const p2 = particles[j];
+
+            // 計算距離（考慮環繞）
+            let dx = p2.x - p1.x;
+            let dy = p2.y - p1.y;
+
+            // 環繞距離
+            if (dx > canvas.width / 2) dx -= canvas.width;
+            if (dx < -canvas.width / 2) dx += canvas.width;
+            if (dy > canvas.height / 2) dy -= canvas.height;
+            if (dy < -canvas.height / 2) dy += canvas.height;
+
+            const d = Math.sqrt(dx * dx + dy * dy);
+
+            if (d > 0 && d < config.forceRange) {
+                // 獲取力的大小
+                const force = forceMatrix[p1.type][p2.type];
+
+                // 力的衰減（基於距離）
+                let strength;
+                if (d < config.forceRange * 0.3) {
+                    // 近距離排斥（避免重疊）
+                    strength = d / (config.forceRange * 0.3) - 1;
+                } else {
+                    // 遠距離吸引/排斥
+                    strength = force * (1 - Math.abs(d - config.forceRange * 0.5) / (config.forceRange * 0.5));
+                }
+
+                fx += (dx / d) * strength * 0.5;
+                fy += (dy / d) * strength * 0.5;
+            }
+        }
+
+        p1.vx += fx;
+        p1.vy += fy;
+
+        // 限制最大速度
+        const speed = Math.sqrt(p1.vx * p1.vx + p1.vy * p1.vy);
+        if (speed > 5) {
+            p1.vx = (p1.vx / speed) * 5;
+            p1.vy = (p1.vy / speed) * 5;
+        }
+    }
+}
+
+// ==================== 初始化 ====================
+
+function init(preset = 'random') {
+    resizeCanvas();
+
+    // 設置顏色
+    colors = colorPalette.slice(0, config.colorCount);
+
+    // 生成力矩陣
+    generateForceMatrix(preset);
+
+    // 創建粒子
+    particles = [];
+    const particlesPerType = Math.floor(config.particleCount / config.colorCount);
+
+    for (let t = 0; t < config.colorCount; t++) {
+        for (let i = 0; i < particlesPerType; i++) {
+            particles.push(new Particle(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height,
+                t
+            ));
+        }
+    }
+
+    updateDisplay();
+}
+
+// ==================== 更新顯示 ====================
+
+function updateDisplay() {
+    document.getElementById('countDisplay').textContent = particles.length;
+    document.getElementById('typeDisplay').textContent = config.colorCount;
+}
+
+// ==================== 動畫迴圈 ====================
+
+function animate() {
+    if (!config.paused) {
+        // 清除畫布（帶拖尾）
+        ctx.fillStyle = 'rgba(5, 5, 5, 0.3)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // 計算力並更新
+        calculateForces();
+
+        for (const particle of particles) {
+            particle.update();
+            particle.draw();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// ==================== 畫布大小調整 ====================
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+// ==================== 事件處理 ====================
+
+window.addEventListener('resize', () => {
+    resizeCanvas();
+});
+
+document.getElementById('particleCount').addEventListener('input', (e) => {
+    config.particleCount = parseInt(e.target.value);
+    document.getElementById('particleCountValue').textContent = config.particleCount;
+    init(document.getElementById('preset').value);
+});
+
+document.getElementById('colorCount').addEventListener('input', (e) => {
+    config.colorCount = parseInt(e.target.value);
+    document.getElementById('colorCountValue').textContent = config.colorCount;
+    init(document.getElementById('preset').value);
+});
+
+document.getElementById('forceRange').addEventListener('input', (e) => {
+    config.forceRange = parseInt(e.target.value);
+    document.getElementById('forceRangeValue').textContent = config.forceRange;
+});
+
+document.getElementById('friction').addEventListener('input', (e) => {
+    config.friction = parseFloat(e.target.value);
+    document.getElementById('frictionValue').textContent = config.friction.toFixed(2);
+});
+
+document.getElementById('preset').addEventListener('change', (e) => {
+    init(e.target.value);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    init(document.getElementById('preset').value);
+});
+
+document.getElementById('randomizeBtn').addEventListener('click', () => {
+    generateForceMatrix('random');
+});
+
+document.getElementById('pauseBtn').addEventListener('click', () => {
+    config.paused = !config.paused;
+    const btn = document.getElementById('pauseBtn');
+    btn.textContent = config.paused ? '繼續' : '暫停';
+    btn.classList.toggle('paused', config.paused);
+});
+
+// 點擊添加粒子
+canvas.addEventListener('click', (e) => {
+    const type = Math.floor(Math.random() * config.colorCount);
+    for (let i = 0; i < 10; i++) {
+        particles.push(new Particle(
+            e.clientX + (Math.random() - 0.5) * 50,
+            e.clientY + (Math.random() - 0.5) * 50,
+            type
+        ));
+    }
+    updateDisplay();
+});
+
+// ==================== 啟動 ====================
+
+init('random');
+requestAnimationFrame(animate);
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
