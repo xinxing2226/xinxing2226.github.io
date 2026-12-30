@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茶馆 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">茶馆 · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-l-chaguan-2.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-l-chaguan.html" selected>第 1 / 11 页</option><option value="book-laoshe-l-chaguan-2.html">第 2 / 11 页</option><option value="book-laoshe-l-chaguan-3.html">第 3 / 11 页</option><option value="book-laoshe-l-chaguan-4.html">第 4 / 11 页</option><option value="book-laoshe-l-chaguan-5.html">第 5 / 11 页</option><option value="book-laoshe-l-chaguan-6.html">第 6 / 11 页</option><option value="book-laoshe-l-chaguan-7.html">第 7 / 11 页</option><option value="book-laoshe-l-chaguan-8.html">第 8 / 11 页</option><option value="book-laoshe-l-chaguan-9.html">第 9 / 11 页</option><option value="book-laoshe-l-chaguan-10.html">第 10 / 11 页</option><option value="book-laoshe-l-chaguan-11.html">第 11 / 11 页</option></select>
+</div><div class="read-box"><p class="bk-p">Шэ Лао</p><p class="bk-p">Чайная</p><p class="bk-p">Шедевр драматургии Ляо Шэ "Чайная" в своих трех актах воссоздает – на крошечном пространстве пекинской чайной – три переломных этапа в истории китайского общества. Воссоздает судьбы посетителей чайной, через изменения в царящей в ней атмосфере, в манере поведения людей, в тоне и даже лексиконе их речей. Казалось бы, очень китайская и даже сугубо пекинская пьеса – разумеется в хорошем исполнении – впечатляет и зрителей в дальних странах.</p><p class="bk-p">Пьеса в трех действиях</p><p class="bk-p">ДЕЙСТВУЮЩИЕ ЛИЦА</p><p class="bk-p">Ван Лифа (Ван) – с виду двадцати с лишним лет. Добр, но себе на уме. Совсем молодым лишился отца, хозяин чайной «Юйтай».</p><p class="bk-p">Тан Тецзуй (Тан) – гадает по лицу, курит опиум, лет тридцати.</p><p class="bk-p">Сун Эрье (Сун) – труслив, любитель поговорить, лет тридцати.</p><p class="bk-p">Чан Сые (Чан) – под тридцать, хорошо сложен; прямой, честный; приятель Сун Эрье; оба – завсегдатаи чайной.</p><p class="bk-p">Ли Сань (Ли) – слуга в чайной, тридцати с лишним лет. Услужлив, добр.</p><p class="bk-p">Эр Дэцзы (Дэ) – двадцати с лишним лет, мелкий чиновник.</p><p class="bk-p">Ma Уе (Ма) – мелкий помещик, тридцати с лишним дет, Севропейским образованием.</p><p class="bk-p">Лю Mацзы (Лю) – около тридцати, сводник, характер жестокий.</p><p class="bk-p">Kaн Лю (Кан) – крестьянин, бедняк, сорока лет. Из предместья Пекина.</p><p class="bk-p">Xуан Панцзы (Хуан) – сорока с лишним лет, бродяга.</p><p class="bk-p">Цинь Чжунъи (Цинь) – владелец дома, в котором находится чайная. В первом действии ему за двадцать. Из богатой семьи, впоследствии капиталист, сторонник реформ.</p><p class="bk-p">Старик – восьмидесяти лет, одинокий, бездомный бродяга.</p><p class="bk-p">Деревенская женщина – лет за тридцать, бедная, продает дочь.</p><p class="bk-p">Ее дочь – девочка лет десяти.</p><p class="bk-p">Пан Тайцзянь (Пан) – сорок лет, разбогател, ищет невесту.</p><p class="bk-p">Сяо Нюэр (Нюэр) – одиннадцати лет, бой Пан Тайцзяня.</p><p class="bk-p">Сунь Эньцзы (Сунь) – двадцати с лишним лет, соглядатай.</p><p class="bk-p">У Сянцзы (У) – двадцати с лишним лет, соглядатай.</p><p class="bk-p">Кан Шуньцзы (Шуньцзы) – дочь Кан Лю; в первом действии ей пятнадцать, продана в жены Пан Тайцзяню.</p><p class="bk-p">Ван Шуфэнь (Шуфэнь) – жена Ван Лифа, хозяина чайной, сорока с лишним лет, честнее и справедливее мужа.</p><p class="bk-p">Полицейский – двадцати с лишним лет.</p><p class="bk-p">Баотун – продавец газет, шестнадцати лет.</p><p class="bk-p">Кан Дали (Дали) – двенадцати лет, приемный сын Пан Тайцзяня. Впоследствии связан с Кан Шуньцзы одной судьбой.</p><p class="bk-p">Лао Линь (Линь) – тридцати с лишним лет, дезертир.</p><p class="bk-p">Лао Чэнь (Чэнь) – тридцати лет, побратим Лао Линя, тоже дезертир.</p><p class="bk-p">Цуй Цзюфэнь (Цуй) – сорока с лишним лет, в прошлом – член парламента, впоследствии становится верующим, поселяется в гостинице при чайной.</p><p class="bk-p">Офицер – тридцати лет.</p><p class="bk-p">Ван Дашуань (Дашуань) – сорока лет, старший сын Ван Лифа, хозяина чайной; честный.</p><p class="bk-p">Чжоу Сюхуа (Сюхуа) – сорока лет, жена Ван Дашуаня.</p><p class="bk-p">Ван Сяохуа (Сяохуа) – тринадцати лет, дочь Дашуаня.</p><p class="bk-p">Динбао – семнадцати лет, смелая, смышленая.</p><p class="bk-p">Сяо Лю Мацзы (Сяо Лю) – сын Лю Мацзы, за тридцать. Наследовал дело отца.</p><p class="bk-p">Сборщик платы за электричество – сорока с лишним лет.</p><p class="bk-p">Сяо Тан Тецзуй (Сяо Тан) – сын Тан Тецзуя, за тридцать, наследовал дело отца, надеется стать настоятелем даосского храма.</p><p class="bk-p">Мин Шифу (Мин) – за пятьдесят, шеф-повар.</p><p class="bk-p">Цзоу Фуюань (Цзоу) – за пятьдесят, известный рассказчик старинных книг.</p><p class="bk-p">Вэй Фуси (Вэй) – рассказчик, затем певец пекинской оперы.</p><p class="bk-p">Фан Лю (Фан) – за сорок, музыкант, играет на маленьком барабане; коварный и вероломный.</p><p class="bk-p">Чэ Дандан (Дандан) – торговец серебром, тридцати лет.</p><p class="bk-p">Госпожа Пансы (Пансы) – жена четвертого племянника Пан Тайцзяня, некрасива, мечтает стать императрицей; сорока лет.</p><p class="bk-p">Чуньмэй – прислуга Пансы, девятнадцати лет.</p><p class="bk-p">Лао Ян (Ян) – мелкий торговец, тридцати с лишним лет.</p><p class="bk-p">Сяо Эр Дэцзы (Сяо Дэ) – сын Эр Дэцзы, забияка, тридцати лет.</p><p class="bk-p">Юй Хоучжай (Ю й) – преподаватель начальной школы, учит Ван Сяохуа, за сорок.</p><p class="bk-p">Се Юнжэн ь (Се) – коллега Юй Хоучжая, за тридцать.</p><p class="bk-p">Сяо Сунь Эньцзы (Сяо Сунь) – сын Сунь Эньцзы, соглядатай, за тридцать.</p><p class="bk-p">Сяо У Сянцзы (Сяо У) – мужчина около тридцати, соглядатай, как и его отец.</p><p class="bk-p">Сяо Синьянь (Синьянь) – прислуга, девятнадцати лет.</p><p class="bk-p">Шэнь – начальник управления штаба жандармерии, сорока лет.</p><p class="bk-p">Посетители чайной – мужчины.</p><p class="bk-p">Слуги чайной – мужчины.</p><p class="bk-p">Беженцы – мужчины, женщины, старые, молодые.</p><p class="bk-p">Солдаты.</p><p class="bk-p">Постояльцы гостиницы – мужчины.</p><p class="bk-p">Офицер и солдаты с высочайшим указом – семь человек, мужчины.</p><p class="bk-p">Жандармы – четверо мужчин.</p><p class="bk-p">Ша Ян (Глупый Ян или Дурачок Ян) – мужчина, пересчитывающий драгоценности.</p><p class="bk-p">ДЕЙСТВИЕ ПЕРВОЕ</p><p class="bk-p">Время действия: 1898 год, начало осени, разгром движения за реформы [1] . Место действия: Пекин, чайная «Юйтай».</p><p class="bk-p">Сейчас такие чайные почти перевелись, а еще несколько десятков лет назад в каждом городе непременно была хоть одна. Здесь можно было выпить чаю, перекусить, купить сладостей. Устав за день, сюда приходили отдохнуть и утолить жажду чашкой крепкого чая дрессировщики птиц, которые ублажали посетителей пением своих питомцев; здесь судачили, болтали, сводничали. Стоило начаться потасовке, что случалось довольно часто, как тотчас находился третейский судья и улаживал спор; кончив дело миром, пили чай, ели лапшу с тушеным мясом и расходились добрыми друзьями. Словом, чайная в те времена была излюбленным местом многих, там собирались по делу и без дела, проводили свой досуг Придешь, бывало, и чего только не услышишь! И про то, как огромный паук, приняв диковинный облик, был убит молнией; и про то, что необходимо поставить вдоль берега моря заграждения на случай вторжения иноземных войск. Толковали здесь о новых амплуа артистов Пекинской оперы, о новых способах приготовления опиума. И посмотреть было на что, когда кто-нибудь из посетителей приносил показать редкую драгоценность. Так что чайные и в самом деле играли великую роль, даже с точки зрения познавательной. Сейчас вы как раз видите такую. У самого входа – стойка и плита. Потолок в чайной высокий, места много – столы, стулья, скамейки, табуретки. Все без труда умещаются. Из окна виден двор, во дворе навес, там тоже устраиваются посетители. Во внутреннем помещении и летней пристройке висят клетки с птицами. Куда ни посмотришь – везде надписи «Болтать о государственных делах воспрещается!» В данный момент два посетителя, прикрыв глаза, тихонько поют, покачивая в такт головами. Еще несколько слушают пение сверчков, посаженных в банку. Сунь Эньцзы и У Сянцзы в длинных серых халатах сыщиков вполголоса беседуют</p><p class="bk-p">Сегодня дело чуть было не дошло до потасовки, будто бы из-за голубя. Уж тогда наверняка было бы пущено в ход оружие, ибо ссора вспыхнула между гвардейцами императора и солдатами арсенала, а и те и другие любители подраться. Хорошо, что все кончилось миром – кто-то из посетителей предотвратил драку, и сейчас недавние враги, все еще возбужденные, бросая друг на друга злобные взгляды, входят в чайную и направляются прямо во двор. Mа Уев дальнем углу пьет чай. Ван Лифа стоит у стойки. Шлепая сандалиями, входит Тан Тецзуй в длинном грязном халате.</p><p class="bk-p">Ван. Погулял бы лучше, Тан Тецзуй!</p><p class="bk-p">Тан (мрачно улыбаясь). Осчастливь Тан Тецзуя, хозяин! Пожертвуй чашечку чая, а я тебе погадаю: могу по лицу, могу по руке! И денег не возьму! (Решительно берет руку Вана.) Сейчас усюй – двадцать четвертый год Гуан-сюя [2]. Сколько вам лет, уважаемый…</p><p class="bk-p">Ван (отнимает руку). Ну-ну! Ладно! Чаем я тебя и так угощу, а гаданье свое оставь при себе. Оба мы – горемыки, что толку гадать? (Выходит из-за стойки, приглашает Тана сесть.) Если не бросишь курить опиум, бедовать тебе всю жизнь! Это мое предсказание, оно вернее твоего.</p><p class="bk-p">Входят Сун Эръе и Чан Сые. Ван Лифа их приветствует. У обоих в руках клетки с птицами. Они вешают клетки на стену и ищут свободное место. У Сун Эръе озабоченный вид. У Чан Сые – беззаботный. К ним быстро подходит Ли Сань, берет чай, который они принесли, заваривает. Сун и Чан занимают столик.</p><p class="bk-p">Сун. Прошу вас! Пейте!</p><p class="bk-p">Чан. Прошу вас, угощайтесь! (Смотрит во двор.)</p><p class="bk-p">Сун. Видно, опять что-то случилось?</p><p class="bk-p">Чан. Возможно. Хорошо еще, что до драки не дошло. Раз уж такая охота подраться, нашли бы другое место. К чему заводить ссоры в чайной?</p><p class="bk-p">Появляется Эр Дэцзы, один из драчунов, подходит к Чан Сые</p><p class="bk-p">Дэ. Ты чем то недоволен?</p><p class="bk-p">Чан (вежливо, но без робости). Вы меня спрашиваете? Я сижу и пью чай, за свои кровные. А что, кому-нибудь это мешает?</p><p class="bk-p">Сун (оглядывая Эр Дэцзы). Я вижу, вы не из простых. Присаживайтесь, выпьем чаю, мы ведь тоже не лыком шиты.</p><p class="bk-p">Дэ. Что тебе от меня нужно?</p><p class="bk-p">Чан. Силу свою хочешь показать? Так показал бы ее лучше на иностранцах! Там есть где разгуляться! Они вон императорский дворец сожгли! Но с ними вы что-то не воюете, хоть и на казенных харчах живете!</p><p class="bk-p">Дэ. Ладно! Об иностранцах потом, а пока надо бы тебя хорошенько проучить. (Собирается пустить в ход кулаки.)</p><p class="bk-p">Посетители, поглощенные своими делами, ничего не замечают. Один Ван Лифа, почуяв неладное, быстро подходит к ним.</p><p class="bk-p">Ван. Ну что вы, братцы! Все мы приятели, с одной улицы, неужели нельзя договориться по-хорошему? Дэ, дружище, шел бы ты во двор!</p><p class="bk-p">Дэ, не слушая его, смахивает со стола чашку, которая разлетается вдребезги, пытается схватить Чан Сые за горло.</p><p class="bk-p">Чан (вскакивает). Ты чего?</p><p class="bk-p">Дэ. Чего? Не удалось схватиться с иноземцами, но ты-то от меня не уйдешь!</p><p class="bk-p">Ma. Эр Дэцзы! Опять ты за свое?</p><p class="bk-p">Дэ (озирается и замечает Ma Уe). Ха, Ma Уе, ты здесь? А я тебя и не приметил. (Подходит, здоровается.)</p><p class="bk-p">Ma. Все можно уладить добром. Зачем же сразу кулаки в ход пускать?</p><p class="bk-p">Дэ. А ты, пожалуй, прав! Пойду-ка я во двор. Ли Сань! (Указывая на разбитую чашку.) Запиши на мой счет!</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
