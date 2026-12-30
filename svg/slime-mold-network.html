@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slime Mold Network · XinxingStudio</title>
+    <style>
+/**
+ * Slime Mold 黏菌模擬 - 樣式表
+ * Web Toys #051
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    color: #fff;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#slimeCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 控制面板 */
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(5, 15, 10, 0.9);
+    border: 1px solid rgba(100, 255, 150, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 260px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(100, 255, 150, 0.15);
+}
+
+.controls h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #64ff96, #96ffb4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls h2 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.control-group label span {
+    color: #64ff96;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(100, 255, 150, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64ff96, #96ffb4);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(100, 255, 150, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64ff96, #96ffb4);
+    cursor: pointer;
+    border: none;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(100, 255, 150, 0.3);
+    border-radius: 6px;
+    background: rgba(5, 15, 10, 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #64ff96;
+}
+
+select option {
+    background: #050f0a;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #64ff96, #48d078);
+    color: #000;
+}
+
+#resetBtn:hover {
+    box-shadow: 0 0 20px rgba(100, 255, 150, 0.5);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #666, #888);
+    color: #fff;
+}
+
+#pauseBtn:hover {
+    box-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+}
+
+#pauseBtn.paused {
+    background: linear-gradient(135deg, #ff6666, #cc4444);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.4;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 15, 10, 0.7);
+    border: 1px solid rgba(100, 255, 150, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+}
+
+.info-panel span {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-panel span span {
+    color: #64ff96;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        top: auto;
+        bottom: 80px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 16px;
+    }
+
+    .info-panel {
+        bottom: 10px;
+    }
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1230) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="slimeCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <h1>Slime Mold</h1>
+            <h2>黏菌模擬</h2>
+
+            <div class="control-group">
+                <label for="agentCount">代理數量: <span id="agentCountValue">5000</span></label>
+                <input type="range" id="agentCount" min="1000" max="20000" value="5000" step="500">
+            </div>
+
+            <div class="control-group">
+                <label for="sensorAngle">感測角度: <span id="sensorAngleValue">45</span>°</label>
+                <input type="range" id="sensorAngle" min="10" max="90" value="45" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="sensorDistance">感測距離: <span id="sensorDistanceValue">9</span></label>
+                <input type="range" id="sensorDistance" min="3" max="30" value="9" step="1">
+            </div>
+
+            <div class="control-group">
+                <label for="turnSpeed">轉向速度: <span id="turnSpeedValue">45</span>°</label>
+                <input type="range" id="turnSpeed" min="10" max="90" value="45" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="decayRate">衰減率: <span id="decayRateValue">0.9</span></label>
+                <input type="range" id="decayRate" min="0.8" max="0.99" value="0.9" step="0.01">
+            </div>
+
+            <div class="control-group">
+                <label for="colorMode">顏色模式:</label>
+                <select id="colorMode">
+                    <option value="green">綠色</option>
+                    <option value="blue">藍色</option>
+                    <option value="rainbow">彩虹</option>
+                    <option value="heat">熱圖</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="resetBtn">重新開始</button>
+                <button id="pauseBtn">暫停</button>
+            </div>
+
+            <p class="hint">模擬黏菌的自組織行為</p>
+        </div>
+
+        <!-- 資訊面板 -->
+        <div class="info-panel">
+            <span>代理: <span id="countDisplay">5000</span></span>
+            <span>幀率: <span id="fpsDisplay">60</span></span>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Slime Mold 黏菌模擬
+ * Web Toys #051
+ *
+ * Physarum 多頭絨泡菌模擬
+ *
+ * 技術重點：
+ * - 代理感測與移動
+ * - 費洛蒙軌跡擴散
+ * - 自組織網路形成
+ */
+
+// ==================== 畫布設定 ====================
+
+const canvas = document.getElementById('slimeCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== 配置參數 ====================
+
+let config = {
+    agentCount: 5000,
+    sensorAngle: 45,
+    sensorDistance: 9,
+    turnSpeed: 45,
+    moveSpeed: 1,
+    decayRate: 0.9,
+    depositAmount: 5,
+    colorMode: 'green',
+    paused: false
+};
+
+let agents = [];
+let trailMap = [];
+let width, height;
+
+// FPS 計算
+let lastTime = performance.now();
+let frameCount = 0;
+let fps = 60;
+
+// ==================== 代理類別 ====================
+
+class Agent {
+    constructor(x, y, angle) {
+        this.x = x;
+        this.y = y;
+        this.angle = angle;
+    }
+
+    sense(angleOffset) {
+        const sensorAngle = this.angle + angleOffset * (Math.PI / 180);
+        const sensorX = Math.floor(this.x + Math.cos(sensorAngle) * config.sensorDistance);
+        const sensorY = Math.floor(this.y + Math.sin(sensorAngle) * config.sensorDistance);
+
+        // 邊界檢查
+        if (sensorX < 0 || sensorX >= width || sensorY < 0 || sensorY >= height) {
+            return 0;
+        }
+
+        return trailMap[sensorY * width + sensorX];
+    }
+
+    update() {
+        // 感測三個方向
+        const frontSense = this.sense(0);
+        const leftSense = this.sense(-config.sensorAngle);
+        const rightSense = this.sense(config.sensorAngle);
+
+        const turnSpeedRad = config.turnSpeed * (Math.PI / 180);
+
+        // 根據感測結果轉向
+        if (frontSense > leftSense && frontSense > rightSense) {
+            // 前方最強，保持方向
+        } else if (frontSense < leftSense && frontSense < rightSense) {
+            // 前方最弱，隨機轉向
+            this.angle += (Math.random() > 0.5 ? 1 : -1) * turnSpeedRad;
+        } else if (leftSense > rightSense) {
+            // 左邊較強，左轉
+            this.angle -= turnSpeedRad;
+        } else if (rightSense > leftSense) {
+            // 右邊較強，右轉
+            this.angle += turnSpeedRad;
+        }
+
+        // 移動
+        this.x += Math.cos(this.angle) * config.moveSpeed;
+        this.y += Math.sin(this.angle) * config.moveSpeed;
+
+        // 邊界處理
+        if (this.x < 0) {
+            this.x = 0;
+            this.angle = Math.random() * Math.PI * 2;
+        }
+        if (this.x >= width) {
+            this.x = width - 1;
+            this.angle = Math.random() * Math.PI * 2;
+        }
+        if (this.y < 0) {
+            this.y = 0;
+            this.angle = Math.random() * Math.PI * 2;
+        }
+        if (this.y >= height) {
+            this.y = height - 1;
+            this.angle = Math.random() * Math.PI * 2;
+        }
+
+        // 沉積費洛蒙
+        const ix = Math.floor(this.x);
+        const iy = Math.floor(this.y);
+        if (ix >= 0 && ix < width && iy >= 0 && iy < height) {
+            trailMap[iy * width + ix] = Math.min(255, trailMap[iy * width + ix] + config.depositAmount);
+        }
+    }
+}
+
+// ==================== 初始化 ====================
+
+function init() {
+    resizeCanvas();
+    width = canvas.width;
+    height = canvas.height;
+
+    // 初始化軌跡地圖
+    trailMap = new Float32Array(width * height);
+
+    // 創建代理（從中心圓形分布）
+    agents = [];
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const radius = Math.min(width, height) * 0.3;
+
+    for (let i = 0; i < config.agentCount; i++) {
+        // 圓形分布
+        const angle = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random()) * Math.min(width, height) * 0.55;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        const heading = Math.random() * Math.PI * 2;
+
+        agents.push(new Agent(x, y, heading));
+    }
+
+    document.getElementById('countDisplay').textContent = config.agentCount;
+}
+
+// ==================== 擴散與衰減 ====================
+
+function diffuseAndDecay() {
+    const newMap = new Float32Array(width * height);
+
+    for (let y = 1; y < height - 1; y++) {
+        for (let x = 1; x < width - 1; x++) {
+            const i = y * width + x;
+
+            // 3x3 模糊
+            let sum = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                    sum += trailMap[(y + dy) * width + (x + dx)];
+                }
+            }
+
+            // 平均並衰減
+            newMap[i] = (sum / 9) * config.decayRate;
+        }
+    }
+
+    trailMap = newMap;
+}
+
+// ==================== 繪製 ====================
+
+function draw() {
+    const imageData = ctx.createImageData(width, height);
+    const data = imageData.data;
+
+    for (let i = 0; i < trailMap.length; i++) {
+        const value = Math.min(255, trailMap[i]);
+        const idx = i * 4;
+
+        switch (config.colorMode) {
+            case 'green':
+                data[idx] = value * 0.3;
+                data[idx + 1] = value;
+                data[idx + 2] = value * 0.5;
+                break;
+
+            case 'blue':
+                data[idx] = value * 0.3;
+                data[idx + 1] = value * 0.6;
+                data[idx + 2] = value;
+                break;
+
+            case 'rainbow':
+                const h = (value / 255) * 360;
+                const rgb = hslToRgb(h / 360, 0.8, value / 512);
+                data[idx] = rgb[0];
+                data[idx + 1] = rgb[1];
+                data[idx + 2] = rgb[2];
+                break;
+
+            case 'heat':
+                data[idx] = Math.min(255, value * 1.5);
+                data[idx + 1] = value * 0.5;
+                data[idx + 2] = value * 0.2;
+                break;
+        }
+
+        data[idx + 3] = 255;
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+}
+
+// ==================== HSL 轉 RGB ====================
+
+function hslToRgb(h, s, l) {
+    let r, g, b;
+
+    if (s === 0) {
+        r = g = b = l;
+    } else {
+        const hue2rgb = (p, q, t) => {
+            if (t < 0) t += 1;
+            if (t > 1) t -= 1;
+            if (t < 1/6) return p + (q - p) * 6 * t;
+            if (t < 1/2) return q;
+            if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+            return p;
+        };
+
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+    }
+
+    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+}
+
+// ==================== 動畫迴圈 ====================
+
+function animate() {
+    if (!animate._pre) { animate._pre = 1; for (let i = 0; i < 300; i++) { for (const agent of agents) agent.update(); diffuseAndDecay(); } }
+    if (!config.paused) {
+        // 更新所有代理
+        for (const agent of agents) {
+            agent.update();
+        }
+
+        // 擴散與衰減
+        diffuseAndDecay();
+
+        // 繪製
+        draw();
+    }
+
+    // 計算 FPS
+    frameCount++;
+    const now = performance.now();
+    if (now - lastTime >= 1000) {
+        fps = frameCount;
+        frameCount = 0;
+        lastTime = now;
+        document.getElementById('fpsDisplay').textContent = fps;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// ==================== 畫布大小調整 ====================
+
+function resizeCanvas() {
+    // 使用較低解析度以提高效能
+    const scale = 0.5;
+    canvas.width = Math.floor(window.innerWidth * scale);
+    canvas.height = Math.floor(window.innerHeight * scale);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+}
+
+// ==================== 事件處理 ====================
+
+window.addEventListener('resize', init);
+
+document.getElementById('agentCount').addEventListener('input', (e) => {
+    config.agentCount = parseInt(e.target.value);
+    document.getElementById('agentCountValue').textContent = config.agentCount;
+    init();
+});
+
+document.getElementById('sensorAngle').addEventListener('input', (e) => {
+    config.sensorAngle = parseInt(e.target.value);
+    document.getElementById('sensorAngleValue').textContent = config.sensorAngle;
+});
+
+document.getElementById('sensorDistance').addEventListener('input', (e) => {
+    config.sensorDistance = parseInt(e.target.value);
+    document.getElementById('sensorDistanceValue').textContent = config.sensorDistance;
+});
+
+document.getElementById('turnSpeed').addEventListener('input', (e) => {
+    config.turnSpeed = parseInt(e.target.value);
+    document.getElementById('turnSpeedValue').textContent = config.turnSpeed;
+});
+
+document.getElementById('decayRate').addEventListener('input', (e) => {
+    config.decayRate = parseFloat(e.target.value);
+    document.getElementById('decayRateValue').textContent = config.decayRate.toFixed(2);
+});
+
+document.getElementById('colorMode').addEventListener('change', (e) => {
+    config.colorMode = e.target.value;
+});
+
+document.getElementById('resetBtn').addEventListener('click', init);
+
+document.getElementById('pauseBtn').addEventListener('click', () => {
+    config.paused = !config.paused;
+    const btn = document.getElementById('pauseBtn');
+    btn.textContent = config.paused ? '繼續' : '暫停';
+    btn.classList.toggle('paused', config.paused);
+});
+
+// 點擊添加代理
+canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
+
+    for (let i = 0; i < 500; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const r = Math.random() * 30;
+        agents.push(new Agent(
+            x + Math.cos(angle) * r,
+            y + Math.sin(angle) * r,
+            Math.random() * Math.PI * 2
+        ));
+    }
+
+    document.getElementById('countDisplay').textContent = agents.length;
+});
+
+// ==================== 啟動 ====================
+
+init();
+requestAnimationFrame(animate);
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
