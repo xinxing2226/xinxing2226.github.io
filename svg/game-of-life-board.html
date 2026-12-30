@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game of Life Board · XinxingStudio</title>
+    <style>
+/**
+ * Game of Life 生命遊戲 - 樣式表
+ * Web Toys #046
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    color: #fff;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#lifeCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+/* 控制面板 */
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(10, 10, 20, 0.9);
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 260px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(100, 200, 255, 0.15);
+}
+
+.controls h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #64c8ff, #96e0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls h2 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.control-group label span {
+    color: #64c8ff;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(100, 200, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64c8ff, #96e0ff);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(100, 200, 255, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64c8ff, #96e0ff);
+    cursor: pointer;
+    border: none;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(10, 15, 25, 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #64c8ff;
+}
+
+select option {
+    background: #0a0f19;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #64c8ff, #4aa0d0);
+    color: #000;
+}
+
+#resetBtn:hover {
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #666, #888);
+    color: #fff;
+}
+
+#pauseBtn:hover {
+    box-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+}
+
+#pauseBtn.paused {
+    background: linear-gradient(135deg, #ff6666, #cc4444);
+}
+
+#clearBtn {
+    background: linear-gradient(135deg, #ff9664, #e07848);
+    color: #fff;
+}
+
+#clearBtn:hover {
+    box-shadow: 0 0 20px rgba(255, 150, 100, 0.5);
+}
+
+#stepBtn {
+    background: linear-gradient(135deg, #96ff96, #64c864);
+    color: #000;
+}
+
+#stepBtn:hover {
+    box-shadow: 0 0 20px rgba(150, 255, 150, 0.5);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.4;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 20, 0.7);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+}
+
+.info-panel span {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-panel span span {
+    color: #64c8ff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        top: auto;
+        bottom: 80px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 16px;
+    }
+
+    .info-panel {
+        bottom: 10px;
+    }
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1229) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="lifeCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <h1>Game of Life</h1>
+            <h2>生命遊戲</h2>
+
+            <div class="control-group">
+                <label for="preset">預設圖案:</label>
+                <select id="preset">
+                    <option value="random">隨機</option>
+                    <option value="glider">滑翔機</option>
+                    <option value="lwss">輕型太空船</option>
+                    <option value="pulsar">脈衝星</option>
+                    <option value="pentadecathlon">十五連環</option>
+                    <option value="gosperGun">高斯帕槍</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="cellSize">細胞大小: <span id="cellSizeValue">8</span></label>
+                <input type="range" id="cellSize" min="4" max="20" value="8" step="2">
+            </div>
+
+            <div class="control-group">
+                <label for="speed">速度: <span id="speedValue">10</span></label>
+                <input type="range" id="speed" min="1" max="60" value="10" step="1">
+            </div>
+
+            <div class="control-group">
+                <label for="colorMode">顏色模式:</label>
+                <select id="colorMode">
+                    <option value="classic">經典</option>
+                    <option value="age">年齡漸層</option>
+                    <option value="rainbow">彩虹</option>
+                    <option value="neon">霓虹</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="resetBtn">重新開始</button>
+                <button id="pauseBtn">暫停</button>
+            </div>
+
+            <div class="button-group">
+                <button id="clearBtn">清除</button>
+                <button id="stepBtn">單步</button>
+            </div>
+
+            <p class="hint">點擊/拖曳繪製細胞</p>
+        </div>
+
+        <!-- 資訊面板 -->
+        <div class="info-panel">
+            <span>世代: <span id="genDisplay">0</span></span>
+            <span>細胞: <span id="cellDisplay">0</span></span>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Game of Life 生命遊戲
+ * Web Toys #046
+ *
+ * 康威生命遊戲視覺化
+ *
+ * 技術重點：
+ * - 二維細胞自動機
+ * - 經典生命遊戲規則
+ * - 預設圖案
+ * - 互動繪製
+ */
+
+// ==================== 畫布設定 ====================
+
+const canvas = document.getElementById('lifeCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== 配置參數 ====================
+
+let config = {
+    cellSize: 8,
+    speed: 10,
+    colorMode: 'classic',
+    paused: false
+};
+
+let grid = [];
+let gridWidth, gridHeight;
+let generation = 0;
+let lastTime = 0;
+let isDrawing = false;
+
+// ==================== 預設圖案 ====================
+
+const patterns = {
+    glider: [
+        [0, 1, 0],
+        [0, 0, 1],
+        [1, 1, 1]
+    ],
+    lwss: [
+        [0, 1, 0, 0, 1],
+        [1, 0, 0, 0, 0],
+        [1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 0]
+    ],
+    pulsar: [
+        [0,0,1,1,1,0,0,0,1,1,1,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [0,0,1,1,1,0,0,0,1,1,1,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,1,1,1,0,0,0,1,1,1,0,0],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [1,0,0,0,0,1,0,1,0,0,0,0,1],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,1,1,1,0,0,0,1,1,1,0,0]
+    ],
+    pentadecathlon: [
+        [0,0,1,0,0,0,0,1,0,0],
+        [1,1,0,1,1,1,1,0,1,1],
+        [0,0,1,0,0,0,0,1,0,0]
+    ],
+    gosperGun: [
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
+        [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
+        [1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [1,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    ]
+};
+
+// ==================== 顏色模式 ====================
+
+const colorModes = {
+    classic: (age) => '#64c8ff',
+    age: (age) => {
+        const h = 200 - Math.min(age, 50) * 3;
+        const l = 50 + Math.min(age, 20) * 1;
+        return `hsl(${h}, 80%, ${l}%)`;
+    },
+    rainbow: (age) => {
+        const h = (age * 15) % 360;
+        return `hsl(${h}, 80%, 55%)`;
+    },
+    neon: (age) => {
+        const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff00aa', '#00ffaa'];
+        return colors[age % colors.length];
+    }
+};
+
+// ==================== 初始化網格 ====================
+
+function initGrid() {
+    resizeCanvas();
+    gridWidth = Math.floor(canvas.width / config.cellSize);
+    gridHeight = Math.floor(canvas.height / config.cellSize);
+
+    // 創建空網格，存儲細胞年齡（0 = 死亡，>0 = 存活代數）
+    grid = [];
+    for (let y = 0; y < gridHeight; y++) {
+        grid[y] = new Array(gridWidth).fill(0);
+    }
+
+    generation = 0;
+}
+
+// ==================== 放置圖案 ====================
+
+function placePattern(pattern, offsetX, offsetY) {
+    const patternHeight = pattern.length;
+    const patternWidth = pattern[0].length;
+
+    for (let y = 0; y < patternHeight; y++) {
+        for (let x = 0; x < patternWidth; x++) {
+            const gridX = offsetX + x;
+            const gridY = offsetY + y;
+            if (gridX >= 0 && gridX < gridWidth && gridY >= 0 && gridY < gridHeight) {
+                grid[gridY][gridX] = pattern[y][x] ? 1 : 0;
+            }
+        }
+    }
+}
+
+// ==================== 初始化 ====================
+
+function init(preset = 'random') {
+    initGrid();
+
+    if (preset === 'random') {
+        // 隨機填充
+        for (let y = 0; y < gridHeight; y++) {
+            for (let x = 0; x < gridWidth; x++) {
+                grid[y][x] = Math.random() > 0.7 ? 1 : 0;
+            }
+        }
+    } else if (patterns[preset]) {
+        // 放置預設圖案在中央
+        const pattern = patterns[preset];
+        const offsetX = Math.floor((gridWidth - pattern[0].length) / 2);
+        const offsetY = Math.floor((gridHeight - pattern.length) / 2);
+        placePattern(pattern, offsetX, offsetY);
+    }
+
+    updateDisplay();
+}
+
+// ==================== 計算下一代 ====================
+
+function nextGeneration() {
+    const newGrid = [];
+
+    for (let y = 0; y < gridHeight; y++) {
+        newGrid[y] = new Array(gridWidth).fill(0);
+        for (let x = 0; x < gridWidth; x++) {
+            const neighbors = countNeighbors(x, y);
+            const alive = grid[y][x] > 0;
+
+            if (alive) {
+                // 存活規則：2或3個鄰居則存活
+                if (neighbors === 2 || neighbors === 3) {
+                    newGrid[y][x] = grid[y][x] + 1; // 增加年齡
+                } else {
+                    newGrid[y][x] = 0; // 死亡
+                }
+            } else {
+                // 出生規則：恰好3個鄰居則出生
+                if (neighbors === 3) {
+                    newGrid[y][x] = 1;
+                }
+            }
+        }
+    }
+
+    grid = newGrid;
+    generation++;
+}
+
+// ==================== 計算鄰居數 ====================
+
+function countNeighbors(x, y) {
+    let count = 0;
+
+    for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+
+            const nx = (x + dx + gridWidth) % gridWidth;
+            const ny = (y + dy + gridHeight) % gridHeight;
+
+            if (grid[ny][nx] > 0) {
+                count++;
+            }
+        }
+    }
+
+    return count;
+}
+
+// ==================== 繪製 ====================
+
+function draw() {
+    // 清除畫布
+    ctx.fillStyle = '#0a0a0f';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 繪製網格線（可選）
+    ctx.strokeStyle = 'rgba(100, 200, 255, 0.05)';
+    ctx.lineWidth = 0.5;
+
+    const colorFn = colorModes[config.colorMode];
+    let cellCount = 0;
+
+    // 繪製細胞
+    for (let y = 0; y < gridHeight; y++) {
+        for (let x = 0; x < gridWidth; x++) {
+            if (grid[y][x] > 0) {
+                ctx.fillStyle = colorFn(grid[y][x]);
+                ctx.fillRect(
+                    x * config.cellSize + 1,
+                    y * config.cellSize + 1,
+                    config.cellSize - 2,
+                    config.cellSize - 2
+                );
+                cellCount++;
+            }
+        }
+    }
+
+    document.getElementById('cellDisplay').textContent = cellCount;
+}
+
+// ==================== 更新顯示 ====================
+
+function updateDisplay() {
+    document.getElementById('genDisplay').textContent = generation;
+}
+
+// ==================== 動畫迴圈 ====================
+
+function animate(currentTime) {
+    if (!config.paused) {
+        const interval = 1000 / config.speed;
+
+        if (currentTime - lastTime >= interval) {
+            nextGeneration();
+            updateDisplay();
+            lastTime = currentTime;
+        }
+    }
+
+    draw();
+    requestAnimationFrame(animate);
+}
+
+// ==================== 畫布大小調整 ====================
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+// ==================== 繪製細胞 ====================
+
+function toggleCell(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.floor((clientX - rect.left) / config.cellSize);
+    const y = Math.floor((clientY - rect.top) / config.cellSize);
+
+    if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
+        grid[y][x] = grid[y][x] > 0 ? 0 : 1;
+    }
+}
+
+// ==================== 事件處理 ====================
+
+window.addEventListener('resize', () => {
+    const preset = document.getElementById('preset').value;
+    init(preset);
+});
+
+// 滑鼠事件
+canvas.addEventListener('mousedown', (e) => {
+    isDrawing = true;
+    toggleCell(e.clientX, e.clientY);
+});
+
+canvas.addEventListener('mousemove', (e) => {
+    if (isDrawing) {
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.floor((e.clientX - rect.left) / config.cellSize);
+        const y = Math.floor((e.clientY - rect.top) / config.cellSize);
+
+        if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
+            grid[y][x] = 1;
+        }
+    }
+});
+
+canvas.addEventListener('mouseup', () => {
+    isDrawing = false;
+});
+
+canvas.addEventListener('mouseleave', () => {
+    isDrawing = false;
+});
+
+// 觸控事件
+canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    isDrawing = true;
+    const touch = e.touches[0];
+    toggleCell(touch.clientX, touch.clientY);
+});
+
+canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (isDrawing) {
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.floor((touch.clientX - rect.left) / config.cellSize);
+        const y = Math.floor((touch.clientY - rect.top) / config.cellSize);
+
+        if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
+            grid[y][x] = 1;
+        }
+    }
+});
+
+canvas.addEventListener('touchend', () => {
+    isDrawing = false;
+});
+
+// 控制項
+document.getElementById('preset').addEventListener('change', (e) => {
+    init(e.target.value);
+});
+
+document.getElementById('cellSize').addEventListener('input', (e) => {
+    config.cellSize = parseInt(e.target.value);
+    document.getElementById('cellSizeValue').textContent = config.cellSize;
+    const preset = document.getElementById('preset').value;
+    init(preset);
+});
+
+document.getElementById('speed').addEventListener('input', (e) => {
+    config.speed = parseInt(e.target.value);
+    document.getElementById('speedValue').textContent = config.speed;
+});
+
+document.getElementById('colorMode').addEventListener('change', (e) => {
+    config.colorMode = e.target.value;
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    const preset = document.getElementById('preset').value;
+    init(preset);
+});
+
+document.getElementById('pauseBtn').addEventListener('click', () => {
+    config.paused = !config.paused;
+    const btn = document.getElementById('pauseBtn');
+    btn.textContent = config.paused ? '繼續' : '暫停';
+    btn.classList.toggle('paused', config.paused);
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+    initGrid();
+});
+
+document.getElementById('stepBtn').addEventListener('click', () => {
+    nextGeneration();
+    updateDisplay();
+});
+
+// ==================== 啟動 ====================
+
+init('random');
+requestAnimationFrame(animate);
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
