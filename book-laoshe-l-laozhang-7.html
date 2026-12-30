@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老张的哲学 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">老张的哲学（第7页） · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-l-laozhang-6.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-laoshe-l-laozhang-8.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-l-laozhang.html">第 1 / 11 页</option><option value="book-laoshe-l-laozhang-2.html">第 2 / 11 页</option><option value="book-laoshe-l-laozhang-3.html">第 3 / 11 页</option><option value="book-laoshe-l-laozhang-4.html">第 4 / 11 页</option><option value="book-laoshe-l-laozhang-5.html">第 5 / 11 页</option><option value="book-laoshe-l-laozhang-6.html">第 6 / 11 页</option><option value="book-laoshe-l-laozhang-7.html" selected>第 7 / 11 页</option><option value="book-laoshe-l-laozhang-8.html">第 8 / 11 页</option><option value="book-laoshe-l-laozhang-9.html">第 9 / 11 页</option><option value="book-laoshe-l-laozhang-10.html">第 10 / 11 页</option><option value="book-laoshe-l-laozhang-11.html">第 11 / 11 页</option></select>
+</div><div class="read-box"><p class="bk-p">他坐下后，并听不见树那边有什么动静，只好忍耐着。看看自己的脚，又回头看看树那边的脚；看着看着，把自己的脚忽然收回来，因为他自己觉得那么破的两只鞋在这样美丽的地方陈列着，好象有些对不起谁似的。然而不甘心，看看树那边的鞋破不破。如果和我的一样破，为什么我单独害羞。他探着头先细细看那双男鞋，觉得颇有些眼熟。想起来了，那是李应的新鞋。 “真要是李应，那一个必是她——李静！”王德这样想。于是又探过头看那双女鞋，因为他可以由鞋而断定鞋的主人的。不是她，她的鞋是青的，这是蓝的。“不是静姐，谁？李应是见了女人躲出三丈多远去的。别粗心，听一听。”树那边的男子咳嗽了两声。 “确是李应！奇怪！”他想着想着不觉的嘴里喊出来：“李应！”</p><p class="bk-p">“啊！”树那边好象无意中答应了一声。 王德刚往起立，李应已经走过来，穿着刺着红字的救世军军衣。 “你干什么来了，王德？”李应的脸比西红柿还红。“我——来看‘乡人摊’！”</p><p class="bk-p">“什么？”</p><p class="bk-p">“乡人摊！”王德笑着说。 “什么意思？”</p><p class="bk-p">“你不记得《论语》上‘乡人摊，朝服立于阼阶？’你看那茶馆里的卧椅小桌，摆着那稀奇古怪的男女，还不是乡人摊？”</p><p class="bk-p">“王德，那是‘乡人傩’①，老张把字念错！”“可是改成摊，正合眼前光景，是不是？”</p><p class="bk-p">两个人说着，从右边转过来一位姑娘。王德立刻把笑话收起，李应脸上象用钝刀刮脸那么刺闹着。倒是那位姑娘坦然的问李应：“这是你的朋友？”</p><p class="bk-p">“是，这就是我常说的那个王德！”</p><p class="bk-p">“王先生！”那位姑娘笑着向王德点了点头。 王德还了那位姑娘一个半截揖，又找补了一鞠躬，然后一语不发的呆着。 “你倒是给我介绍介绍！”她向李应说。 “王德，这是龙姑娘，我们在一处作事。”</p><p class="bk-p">王德又行了一礼，又呆起来。 李应不可笑，王德也不可笑，他们和受宫刑的人们一样的不可笑。而可怜！ 龙凤的大方活泼，渐渐把两个青年的羞涩解开，于是三个人又坐在树下闲谈起来。 龙凤是中国女人吗？是！中国女人会这样吗？我“希望”有这么一个，假如事实上找不到这么一个。李应，龙凤都拿着一卷《福音报》，王德明白他们是来这里卖报而不是闲逛。 三人谈了半天话，公园的人渐形多起来，李应们到前边去卖报，王德到报馆作工去了。二十六 北京的市自治运动，越发如火如荼进行的起劲。南城自治奉成会因为开会没有摇铃，而秩序单上分明写着“振铃开会”，会长的鼻子竟被会员打破。巡警把会所封禁，并且下令解散该会。于是城内外，大小，强弱，各自治团体纷纷开会讨论对待警厅的办法。有的主张缓进，去求一求内务总长的第七房新娶十三岁的小姨太太代为缓颊。有的主张强硬，结合全城市民向政府示威，龙树古的意见也倾向于后者。 龙树古在二郎庙召集了会议，讨论的结果，是先在城北散一些宣言，以惹起市民的注意，然后再想别的方法。 散会后老张把龙会长叫到僻静的地方，磋商龙凤的身价问题。老张说：孙八已经肯出一千元。龙树古说：一千出头才肯商议。老张答应再向孙八商议。龙树古又对老张说：如果不写卖券，他情愿送老张五十块钱，老张依然皱着眉说不好办，可是没说不要五十块钱。 “婚书总得写？”老张问。 “我们信教的，不懂得什么是婚书，只知道到教堂去求牧师祝婚。孙八要是不能由着我到教堂去行婚礼，那末我为什么一定随着他写婚书？”龙树古稳健而恳切的陈说。“不写婚书，什么是凭据？别难为我，我是为你好，为你还清了债！”</p><p class="bk-p">“我明白，我不清债，谁卖女儿！不用说这宗便宜话！”</p><p class="bk-p">“我去和孙八说，成否我不敢定，五十元是准了？”“没错！”</p><p class="bk-p">“好朋友！”</p><p class="bk-p">又是五十块！老张心里高兴，脸上却愁眉不展的去找孙八。 孙八散会后已回了家，回家自然是要吃饭。那么，老张为何也回孙八的家？ 孙八才拿起饭碗，老张也跟着拿起饭碗。孙八是在孙八家里拿起饭碗。老张也在孙八家里拿起饭碗。老张的最主要的二支论法的逻辑学，于此又有了切实的证明。他的二支论法是： “你的就是我的，我的就是我的。”</p><p class="bk-p">“八爷！今天人家老龙高抬脚作主席，我的脸真不知道往那里放！”</p><p class="bk-p">“我的脸要没发烧，那叫不要脸！你多辛苦！”孙八气得象惹恼的小青蛤蟆一样，把脖子气得和肚子一般粗。“可是，不用生气。那个穷小子今天递了降书，挂了白旗。”“什么降书？”孙八以为“降书”是新出版的一本什么书。“八爷！你是贵人多忘事，你的事自己永远不记着。也好，你要作了总统，我当秘书长。不然，你把国家的事也都忘了。”孙八笑了，大概笑的是“你作总统”。 “你没看见吗？”老张接着说：“今天老龙立在台上，只把眼睛钉在你身上。散会后他对我说，凭八爷的气度面貌，决不委屈他的女儿。这就是降书！现在饭是熟了，可别等凉了！八爷你给个价钱！”</p><p class="bk-p">“我还真没买过活人，不知道行市！”孙八很慎重的说。“多少说个数目！”</p><p class="bk-p">“我看一百元就不少！”孙八算计了半天，才大胆的说。 老张把饭碗放下，掩着嘴，发出一阵尖而不近人情的怪笑。喉内格格的作响，把饭粒从鼻孔射出，直笑的孙八手足无措，好象白日遇见了红眼白牙的笑鬼！ “一百元？八爷！我一个人的八爷！不如把一百元换成铜元，坐在床上数着玩，比买姑娘还妥当！我的八爷！”跟着又是一阵狂笑，好象他的骨髓里含着从远祖遗传下来的毒质，遇到机会往外发散。 “太少？”孙八想不起说什么来。 “你想想，买匹肥骡子得几百不？何况那么可爱的大姑娘！”</p><p class="bk-p">“你也得替我想，你知道叔父的脾气，他要知道我成千论百的买人，能答应我不能？”</p><p class="bk-p">“可有一层啊，买人向来是秘密的事，你不会事前不对他说；事后只说一百元买的，这没什么难处。再说为入政界而娶妾，叔父自有喜欢的，还闹脾气？你真要给叔父买个小老婆，我准保叔父心花笑开骂你一阵。老人们的嘴和心，比北京到库伦还远，你信不信？”</p><p class="bk-p">“就是，就是！到底得用多少？”孙八明白了！象孙八这样的好人，糊涂与明白的界线是不很清楚的。 小孩子最喜欢出阁的姐姐，因为问一答十，样样有趣，而且说的是别一家的事。孙八要是个孩子，老张就是他出阁的姐姐，他能使孙八听到别一世界的事，另一种的理。 “卖古玩的不说价钱，凭买主的眼力，你反正心里有个数！”</p><p class="bk-p">“辛苦！张先生！我真不懂行！”</p><p class="bk-p">要都是懂行的，古玩铺去赚谁的钱！要都是懂行的，妓女还往谁身上散布杨梅！ “这么着，我替老龙说个数，听明白了，这可是我替老龙说，我可分文不图！据老龙的意思，得过千呢！”老张把手左右的摆，孙八随着老张的手转眼珠，好似老张是施展催眠术。“过千——”</p><p class="bk-p">“哼！要写卖券，还非过万不行呢！照着亲戚似的来往，过千就成！”</p><p class="bk-p">“自然是走亲戚好！到底得一千几？”</p><p class="bk-p">说也奇怪，老实人要是受了催眠，由慎重而变为荒唐比不老实人还快。 “一千出头，那怕是一千零五块呢。”</p><p class="bk-p">“就是一千零五罢！”孙八紧着说，惟恐落在后头。“哈哈……！八爷你太妙了！我说的是个比喻！假如你成千累万的买东西，难道一添价就是五块钱吗？”孙八低看头计算，半天没有说话。 “八爷！老张可不图一个芝麻的便宜啊！你的钱，老龙的姑娘，咱们是白跑破了一对红底青缎鞋！好朋友爱好朋友，八爷，说个痛快的！”</p><p class="bk-p">老张是没机会到美国学些实验心理学，可惜！不然，岂止于是一位哲学家呢！老张是没有功夫多写文章，可惜！不然他得写出多么美的文字！ 话虽说了不少，饭可是没吃完。因为吃几口说几句话，胃中有了休息的时候，于是越吃越饿，直到两点多钟，老张才说了一句不愿意说而不能不说的“我够了！”其实主要的原因，还是因为桌上的杯盘已经全空了。 饭后老张又振荡有致的向孙八劝诱。孙八结果认拿一千二百元作龙凤的身价。 “八爷！大喜！大喜！改日喝你的喜酒！”</p><p class="bk-p">二十七 除了李应姊弟与赵老夫妇外，王德的第一个朋友要算蓝小山。蓝先生是王德所在的报馆的主任，除去主笔，要属蓝先生地位为最优。要是为他地位高，而王德钦敬他，那还怎算的了我们的好王德！实在，蓝先生的人格，经验，学问，样样足以使王德五体投地的敬畏。 王德自入报馆所写的稿子，只能说他写过，而未经印在报纸上一次。最初他把稿子装在信封里，交与主笔，而后由主笔扔在字纸篓里；除了他自己不痛快而外，未曾告诉过旁人，甚至于李氏姊弟；因为青年是有一宗自尊而不肯示弱于人的心。后来他渐渐和蓝先生熟识，使他不自主的把稿子拿出来，请蓝先生批评；于此见出王德和别的有志少年是一样，见着真有本事的人是甘于虚心受教的。有的稿子蓝先生批评的真中肯，就是王德自己是主笔，也不肯，至于不能，收那样的稿子。有的蓝先生却十分夸奖：文笔怎样通顺，内容怎样有趣；使王德不能不感激他的赏识，而更恨主笔的瞎眼。 蓝先生的面貌并不俊俏，可是风流大雅，王德自然不是以貌取人的。 蓝先生大概有二十五六岁，一张瘦秀椭圆的脸，中间悬着一支有棱有角的尖鼻。鼻梁高处挂着一对金丝蓝光小眼镜，浅浅的蓝光遮着一双“对眼”，看东西的时候，左右眼珠向鼻部集中，一半侵入眼角，好象鼻部很有空地作眼珠的休息室；往大了说，好似被天狗吞过一半，同时并举的日月蚀，不过有蓝眼镜的遮掩，从远处看不大出来。薄薄的嘴唇，留着日本式的小胡子，显出少年老成。长长的头发，直披到项部，和西洋的诗哲有同样的丰度。现在穿着一件黑羔皮袍，外罩一件浅黄色的河南绸大衫。手里一把白马尾拂尘，风儿吹过，绸大衫在下部飘起，白拂尘遮满前胸，长头发散在项后，上中下三部迎风乱舞，真是飘然欲仙。头上一顶青缎小帽，缝着一个红丝线结，因头发过厚的原因，帽沿的垂直线前边齐眉，后边只到耳际。足下一双青缎绿皮脸厚底官靴，膝部露着驼毛织的高筒洋式运动袜。更觉得轻靴小袖，妩媚多姿！ 别的先不用说，单是关于世界上的教育问题的著作，据他告诉王德，曾念过全世界总数的四分之三。他本是个教育家，因与办教育的人们意见不合，才辞了教席而入报界服务。现在他关于“报馆组织学”和“新闻学”的书又念了全数的四分之三。论实在的，他真念过四分之四，不过天性谦虚，不愿扯满说话；加以“三”字的声音比“四”字响亮，所以永远说四分之三。 王德遭主笔的冷眼，本想辞职不干，倒是经蓝先生的感动，好似不好意思离开这样的好人。 “大生！”蓝先生送给王德的号是“大生”；本于“大德曰生”。王德后来见医生门外悬的匾额真有这么一句，心中更加悦服。而且非常骄傲的使人叫他“大生”。有的时候也觉得对他不十分恭敬似的，如果人们叫他“王德”。蓝先生说：“你的朋友叫什么来着？我说的是那个信耶稣教的。”蓝先生用右手食指弹着纸烟的烟灰，嘴中把吸进去的烟从鼻孔送出来，又用嘴唇把鼻孔送出来的烟卷进去，作一个小循环。一双对眼从眼镜框下边，往下看着烟雾的旋转，轻轻的点头，好似含着多少诗思与玄想！ “李应。”王德说。 “不错！我这几天写文章过多，脑子有些不大好。他为什么信教？”</p><p class="bk-p">“他——他本是个诚实人，经环境的压迫，他有些不能自信，又不信社会上的一切，所以引起对于宗教的热心。据我想这是他信教的原因，不敢说准是这样。”王德真长了经验，说话至于不把应当说的说圆满了！ “那是他心理的微弱！你不懂‘心理学’罢？”“‘心理学’——”</p><p class="bk-p">“我从你头一天到这里就看出你不懂‘心理学’，也就是我的‘心理学’的应用。”</p><p class="bk-p">王德真感动了！一见面就看出懂不懂‘心理学’，而且是‘心理学’的应用！太有学问了！王德把自傲的心整个的收起来，率直的说： “我不明白‘心理学’！”</p><p class="bk-p">“你自然不明白！就是我学了三年现在还不敢说全通。我只能说明白些‘宗教心理’，‘政治心理’，至于‘地理心理’，‘植物心理’，可就不大通了！好在我明白的是重要的，后几项不明白还不甚要紧。”</p><p class="bk-p">“到底‘心理学’是什么，有什么用？”王德恳切的问。“‘心理学’是观察人心的学问！”</p><p class="bk-p">王德依旧不明白，又问：“先生能给我一个比喻吗？”</p><p class="bk-p">“大生！叫我‘小山’，别天天叫先生，一处作事，就该亲兄弟一样，不要客气！至于举个例——可不容易。”蓝先生把手托住脑门，静静的想了三四分钟。“有了！你明白咱们主笔的脾气不明白？”</p><p class="bk-p">“我不明白！”王德回答。 “是啊！这就是你不明白‘心理学’的原因。假如你明白，你就能从一个人的言语，动作，看出他的心。比如说，你送稿子给咱们主笔，他看了一定先皱眉。你要是明白他的心理，就可断定这一皱眉是他有意收你稿子的表示，因为那是主笔的身分。他一皱眉，你赶快说：‘请先生删改’。你的稿子算准登出来。你要是不明白这一点，他一皱眉，你跟他辨别好歹，得，你就上字纸篓去找你的稿子罢！这浅而易懂，这就是‘心理学’！”</p><p class="bk-p">王德明白了！不是我的稿子不好，原来是缺乏‘心理学’的知识。但是人人都明‘心理学’，那么天下的事，是不是只要逢迎谄媚呢？他心中疑惑，而不敢多问，反正先生有学问，纵然不全对，也比我强得多。 “是！我明白了！”王德只能这样回答！ “大生！以后你写稿子，不必客气，先交给我，我替你看了，再送给主笔，我敢保他一定采用。我粗粗的一看，并不费神，你一月多得几块钱，岂不很好！”蓝小山把将吸尽的烟头，猛的吸了一口，又看了看，不能再吸，才照定痰盂掷去。然后伸出舌头舐了舐焦黄的嘴唇。 “谢谢你的厚意。”王德着实感激小山。 “大生，你一月拿多少钱？”</p><p class="bk-p">“从报馆？”</p><p class="bk-p">“从家里！”</p><p class="bk-p">“我只从报馆拿十块钱，不和家里要钱。”王德很得意他的独立生活。 “十块钱如何够花的！”</p><p class="bk-p">“俭省着自有剩钱的！”</p><p class="bk-p">“奇怪！我在这里一月拿五十，还得和家里要六十，有时候还不够。我父亲在东三省有五个买卖，前任总统请他作农商总长，你猜他说什么？‘就凭总统年青的时候和我一同念书那样淘气，现在叫我在他手下作事，我不能丢那个脸！’你说老人家够多么固执！所以他现在宁多给我钱，也不许我入政界，不然我也早作次长了！”</p><p class="bk-p">王德又明白了：不怪小山那样大雅，本来人家是富家子弟，富家子弟而居然肯用功读书，毫无骄慢的态度，就太可佩服了！ “大生！”小山接着说：“你要真是能省钱，为何不储蓄起来？我不储蓄钱，可是永远叫朋友们作，谁能保事情永远顺心；有些积蓄，是最保险！”蓝小山顺手从衣袋中掏出几本红皮的小本子在王德眼前摆了一摆，然后又放在衣袋里。王德仿佛看见那些小红本上印着金字象“大同银行”的字样。蓝小山接着说：“我看不起金钱，可是不反对别人储蓄钱，因为贫富不同，不可一概而论的。我父亲的五个买卖之中，一个就是银号，所以朋友们很有托我给他们办理存款的事的。大生！你要有意存钱，不拘数目多么小，我可以帮你的忙！”“是！等我过一两个月，把衣服齐整齐整，一定托你给我办。”王德心里不知怎样夸赞小山才好。有钱的人而能体谅没钱的，要不是有学问，有涵养，焉能有这样高明的见解。“干什么买衣服？你看我！”小山掀起那件河南绸的大衫，“就是这件大衫，我还嫌他华丽，要不是有时候去见重要人，就这件袍罩我全不穿！肚子里有学问，不在穿得好坏。”“那么我下月薪水下来就托你给我存在银行里两块钱！”</p><p class="bk-p">王德不敢多说，因为每句话都被小山批评得恳切刺心。“你也可以自己到银行里去！”</p><p class="bk-p">“我向来没上过银行。”</p><p class="bk-p">“交给我也好，好在存款的折子，你自己拿着，自然不至不放心！”</p><p class="bk-p">“你替我拿着，比我还可靠，那能不放心！”</p><p class="bk-p">“自然，这五本全是我朋友的存款单，一本也不是我自己的。”小山又指了指他自己的衣袋。 小山又说了些别的话，王德增长不少知识。然后小山进城去办事，王德开始作他的工作。 王德真喜欢了！自幼至今除了李应的叔父，还没遇过一个有学问象蓝小山的。就是以李应的叔父比蓝小山，那个老人还欠一些新知识。以李应比小山，李应不过是个性情相投的朋友，于学问上是得不着什么益处的，而小山，只有小山，是道德学问样样完美的真正益友！ 王德欢欢喜喜的作完工，一路唱着走进城来。风还是很大，路上还是很静寂，可是快乐是打破一切黑暗的利器；而有好朋友又是天下第一的乐事，王德的心境何独不然。二十八 赵姑母又老掉了一个牙，恰巧落牙的时候，正是旧历的除夕；她以为这是去旧迎新的吉兆，于是欢欢喜喜的预备年菜。李静也跟着忙碌。赵姑父半夜才回来，三个人说笑一阵。赵姑母告诉丈夫，她掉了一个牙。他笑着答应给她安一个金牙，假如来年财神保佑铺子多赚些钱。她恐怕吞了金，执意不肯。于是作为罢论。 王德回家去过年，给父亲买了一条活鱼，有二尺长。给李应的叔父买了一支大肥鸡。王老者笑的把眉眼都攒在一处舍不得分开，开始承认儿子有志气能挣钱。他把鱼杀了，把鱼鳞抛在门外，冻在地上，以便向邻居陈说，他儿子居然能买一条二尺见长欢蹦乱跳的活鱼。 李应也回家看叔父，买了些食物以讨叔父的欢心。可是李老人依旧不言不语，心中象有无限的烦苦。 孙八爷带着小三，小四一天进城至于五六次之多，购办一切年货。小三，小四偷着把供佛的年糕上面的枣子偷吃了五个，小三被他母亲打了一顿，小四跑到西院去搬来祖父孙守备说情，才算脱出危险。 老张算账讨债，直到天明才完事。自己居然疯了似的喝了一盅酒，吃两个值三个铜元一个的鸡卵。而且给他夫人一顿白米粥吃——一顿管饱的白米粥！老张因年岁的关系，志气是有些消沈，行为是有些颠狂！真给妻子一顿白米粥吃！ 龙树古父女也不烧香，也不迎神，只是被街上爆竹吵的不能睡。父女烤着火炉，谈了一回，又玩一回扑克牌。 南飞生新近把劝学员（学务大人）由“署理”改为“实任”。亲友送礼庆贺者，不乏其人，他把他夫人的金镯典当三十块钱，才把礼物还清，好不忙碌。快乐能使人忙碌，忙碌也生快乐，南大人自然也忙也乐，或是且忙且乐！蓝小山先生大除夕的还研究“植物心理学”，念到半夜又作了几首诗。蓝先生到底与众不同！ 每个人有他自己异于别人的生趣与事业，不能一样，也无须一样。可是对于年节好似无论谁也免不了有一番感触，正如时辰钟到了一定的时候就响一声或好几声。生命好似量时间的机器！ …………</p><p class="bk-p">“新禧！新禧！多多发财！”人们全这样说着。“大地回春，人寿年丰，福自天来，……”红纸黑字这样贴在门上。 新年！难道不是？ 快乐！为什么不？ 贺年！谁敢不去？ “！”对了！“？”自寻苦恼！ 没告诉你世界就是那么一团乱气吗？ 蜗牛负着笨重的硬壳，负着！ 傻象（其实心里不傻）插着长而粗的牙，插着！人们扛着沈而旧的社会，扛着！ 热了脱去大衫，冷了穿上棉袍，比蜗牛冬夏常青穿着灰色小盖聪明多了！ 社会变成蜗牛壳一样，生命也许更稳固。夏天露出小犄角，冬天去蛰宿，难道不舒服？ 一时半刻那能变成蜗牛，那么，等着罢！ 第一个到孙八家里贺年的，谁也猜得到是老张。孙八近来受新礼教的陶染，颇知道以“鞠躬”代“叩首”，一点也不失礼。可是老张却主持：既是贺旧历新春就不该用新礼。于是非给孙八磕头不可。他不等孙八谦让，早已恭恭敬敬的匍匐地上磕了三个头。然后又坚持非给八嫂行礼不可。幸而孙八还明白：老张是老师，万没有给学生家长内眷行礼的道理；死劝活说的，老张才不大高兴的停止。 中国是天字第一号的礼教之邦。就是那不甚识字的文明中国人也会说一句：“礼多人不怪。”</p><p class="bk-p">孙八受了老张的礼，心中好过不去；想了半天，把小三，小四叫进来，叫他们给老张行礼，作为回拜。 小三，小四还年幼，不甚明白什么揖让进退，谁也不愿意给老师磕头。孙八强迫着他们，小三磕了一个头站起就跑，小四把手扶在地上，只轻轻点了几点头。老师却不注意那个，反正有人跪在面前，就算威风不小。 两个人坐下闲谈，谈来谈去，又谈到老张日夜计划的那件事上。 “八爷，大喜！老龙已答应了你给的价钱！”</p><p class="bk-p">“是吗？”孙八仿佛听到万也想不到的事情！ “是！现在只听你选择吉期！钱自然是在吉期以前给他的！”</p><p class="bk-p">“他得给我字据，或立婚书！”孙八问。 “八爷！只有这一件事对不起你，我把嘴已说破，老龙怎么也不肯写婚书！他也有他的理由，他们信教的不供财神，和不供子孙娘娘，月下老人一样！他不要求你到教堂行婚礼，已经是让步！”老张锁着眉头，心中好象万分难过。 孙八看老张那样可怜，不好意思紧往下追，可是还不能不问： “没婚书，什么是凭证？”</p><p class="bk-p">老张低着头，没有回答。 孙八也不再往上问。 “要不这么办，”老张眼中真含着两颗人造的泪珠。“八爷。你信得及我呢，把钱交给我，等你把人抬过来，我再把钱交给老龙。他知道钱在我手里不能不放心。八爷，你看怎样？再不然呢，我把我的新媳妇给你，假如你抱了空窝，受了骗！”“你的新媳妇？张先生你可真算有心，为什么以前不告诉我？”</p><p class="bk-p">“以前跟你说过，我也有意于此，现在虽有七八成，到底还没定规准。”</p><p class="bk-p">“谁家的姑娘？”</p><p class="bk-p">“我只能告诉你，她是咱村里的，等大定规了，我再告诉你她的姓名。我很盼望和你能在同日结婚凑个热闹，只是一时不能办妥，怕你等不了我。”</p><p class="bk-p">“再有一两个月还不成？”</p><p class="bk-p">“不敢说。”</p><p class="bk-p">“快办，一块热闹！”孙八笑着说。 好人受魔鬼试探的时候，比不好人变的还快。孙八好象对于买姑娘贩人口是家常便饭似的随便说了，不但一点不以为奇，而且催着别人快办。世上不怕有蓝脸的恶鬼，只怕有黄脸的傻好人。因为他们能，也甘心，作恶鬼的奴仆，听恶鬼的指使，不自觉的给恶鬼扩充势力。社会永远不会清明，并不是因恶鬼的作祟，是那群傻好人醉生梦死的瞎捣乱。恶鬼可以用刀用枪去驱逐，而傻好人是不露形迹的在树根底下钻窟窿的。 孙八是个好人，傻好人，唯独他肯被老张骑着走。老张要是幸而有忏悔的机会，孙八还许阻止他。老张明白他自己，是可善可恶的，而孙八是一块黑炭，自己不知道自己怎么就黑了，而且想不起怎么就不黑了，因为他就没心。“快！我紧着办！大概五月节以前可以妥当了！”老张说。“好，我预备我的，你去快办你的！什么时候交钱，我听你的信。就照你的主意办！”</p><p class="bk-p">老张又给孙八出了许多主意，怎样预备一切，孙八一五一十的都刻在心上，奉为金科玉律。 老张告辞回家，孙八把他送出大门外，临别嘱咐老张：“别叫叔父和你八嫂子知道了！”</p><p class="bk-p">二十九 赵四何许人也？戏园饭店找不着他，公园文社找不着他……。他在我们面前，只在德胜桥摔破了腿，后来把李应介绍到救世军去。只知道他是赵四，他的父母，祖父母，当人们问他的时候，他只一笑的说：“他们都随着老人们死了。”至于赵夫人，我们也只能从理想上觉得，似乎应当有这么一位女人，而在事实上，赵四说：“凭咱的一副面孔，一件蓝小褂，也说娶妇生子？”</p><p class="bk-p">赵四在变成洋车夫以前，也是个有钱而自由的人。从他的邻居们的谈话，我们还可以得到一些现在赵四决不自己承认的事实。听说他少年的时候也颇体面，而且极有人缘在乡里之中。他曾在新年第二日祭财神的时候，买过八十多条小活鲤鱼，放在一个大竹篮内，挨着门分送给他的邻居，因为他们是没钱或吝啬买活鱼祭神的。他曾架着白肚鹰，拉着黄尾犬，披着长穗羊皮袍，带着烧酒牛肉干，到北山山环内去拿小白狐狸；灰色或草黄的，看见也不拿。他曾穿着白夏布大衫，青缎鞋，噗咚一声的跳在西直门外的小河里去救一个自尽的大姑娘。你看人们那个笑他！他曾招集逃学的学童们在城外会面，去到苇塘捉那黄嘴边的小苇雀，然后一同到饭馆每人三十个羊肉东瓜馅的煮饺子，吃完了一散。……常人好的事，他不好；常人不好的事，他好。常人为自己打算的事，他不打算；常人为别人不打算的事，他都张罗着。 他的高兴还没尽，而他的钱净了！平日给人家的钱，因为他不希望往回讨，现在也就要不回来；而且受过他的好处的人，现在比没受过他的钱的还不愿招呼他。有好几次，他上前向他们道辛苦，他们扭转脖项，给他看后脑瓢。于是赵四去到城外，捡了一堆砖块，在城墙上用白灰画了个圆圈，练习腕力和瞄准，预备打他们的脑瓢。 在赵四想，这不过是一种游戏：有钱的时候用饺子耍你们，没钱的时候用砖块耍你们，性质本来是一样的。谁想头部不坚固的人们，只能享受煮饺子，而受不住砖块。有一次竟打破了一个人的脑袋而咕口录咕口录的往外冒动物所应有的红而浓的血。于是赵四被巡警拿到监狱中，作了三个月的苦力。 普通人对于下过狱的人们，往往轻描淡写的加以徽号曰“土匪”，而土匪们对于下过狱的人们，瞻以嘉名曰“好汉”。那一个对？不敢说。 赵四被大铁链锁着的时候，并不觉得自己是土匪，也不自认为好汉。因为要是土匪，他的劣迹在那里？要是好汉，为什么被人家拿锁疯狗的链子拴上？ 可是他渐渐明白了：有钱便是好汉，没钱的便是土匪，由富而贫的便是由好汉而土匪。他也明白了：人们日用的一切名词并没有定而不移的标准，而是另有一些东西埋伏在名词的背后。他并没改了他旧日的态度，他只是要明白到底怎么样才算一条好汉。而身入监狱，倒象给了他得以深思默想的好机会。有钱是好汉？没钱是土匪？他又从新估量了！ 他又悟出一条笨道理来。作好汉不一定靠着钱，果然肯替别人卖命，也许比把钱给人更强。假如不买鲤鱼分送邻居，而替他们作几桩卖力气的事，或者他们不至于把我象鲤鱼似的对待，——鲤鱼是冷血动物，当然引不起热血动物的好感。 他想到这里，于是去找牢中的难友讨论这个问题。有的告诉他，帮助别人是自找无趣，金钱与心力是无分别的，因为不愿帮助人的，在受别人帮助后不会用自己不愿帮助别人的心想明白别人有爱人的心。不图便宜，谁肯白白替别人作事！有的笑着而轻慢的说，假若你把砖头打在国务总理脑袋上，你早到法国兵营，或荷兰使馆去享福了。用砖头打普通人是和给钱与他们一样不生好结果的。有的说，到底金钱是有用的，以金钱买名誉是货真价廉的；你以前的失败，是因为你的钱花的不当，而不是钱不肯叫你作好汉。在正阳门大街上给叫化子半个铜元，比在北城根舍整套的棉衣还体面；半夜出来要饭的是天然该饿死，聪明而愿作好汉的谁肯半夜黑影里施钱作好人！……赵四迷惑了，然而在夜静的时候自己还觉得自己想的对。于是他出狱之后，早晨把家里的零碎东西拿到早市去卖，下半天便设法帮助别人，以实行他作好汉的理想。 有一次他把一个清道夫的水瓢抢过来替他往街心洒水，被巡警打了几拳，而且后来听说那个清道夫也被免了职。有一次他替邻家去买东西，他赔了十几多个铜元的车钱，而结果邻舍们全听说赵四替人家买东西而赚了钱！有一次他替一位病妇半夜里去请医生，医生困眼朦胧的下错了药，而人们全瞒怨赵四时运不济至于把有名的医生连累的下错了药！……</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
