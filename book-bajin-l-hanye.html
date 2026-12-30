@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒夜 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-bajin.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">寒夜 · 巴金 著</span>
+  <a class="pglink" href="book-bajin-l-hanye-2.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-bajin-l-hanye.html" selected>第 1 / 4 页</option><option value="book-bajin-l-hanye-2.html">第 2 / 4 页</option><option value="book-bajin-l-hanye-3.html">第 3 / 4 页</option><option value="book-bajin-l-hanye-4.html">第 4 / 4 页</option></select>
+</div><div class="read-box"><p class="bk-p">寒夜，长篇小说，巴金著。全书30章，有尾声，有后记，完稿于1946年12月31日。1947年3月，上海晨光出版公司印行，列入“晨光文学丛书”。 汪文宣和曾树生是一对大学教育系毕业的夫妇。年轻时曾经编织过许多美丽的理想，希望能用自己的知识和力量办一所“乡村化、家庭化”的学堂，为国家为人民做点有益的事情。但抗战爆发后，他们逃难到重庆，汪文宣在一家半官半商的图书文具公司当校对，曾树生在大川银行当“花瓶”。 汪文宣的母亲为了减轻儿子的生活负担，赶来操持家务，但汪母与曾树生婆媳关系不和，汪文宣夹在中间两头受气，且又患上肺病，家庭经济非常拮据。最后曾树生跟随银行年轻的经理乘飞机去了兰州，汪文宣在抗战胜利的鞭炮声中病死，汪母带着孙子小宣回了昆明老家。两个月后，曾树生从兰州回到重庆，但已物是人非。 （2022/1/5，初校）第一章(1)</p><p class="bk-p">紧急警报发出后快半点钟了，天空里隐隐约约地响着飞机的声音，街上很静，没有一点亮光。他从银行铁门前石级上站起来，走到人行道上，举起头看天空。天色灰黑，象一块褪色的黑布，除了对面高耸的大楼的浓影外，他什么也看不见。他呆呆地把头抬了好一会儿，他并没有专心听什么，也没有专心看什么，他这样做，好象只是为了消磨时间。时间仿佛故意跟他作对，走得特别慢，不仅慢，他甚至觉得它已经停止进行了。夜的寒气却渐渐地透过他那件单薄的夹袍，他的身子忽然微微抖了一下。这时他才埋下他的头。他痛苦地吐了一口气。他低声对自己说：“我不能再这样做！”</p><p class="bk-p">“那么你要怎样呢？你有胆量么？你这个老好人！”马上就有一个声音在他的耳边反问道。他吃了一惊，掉头往左右一看，他立刻就知道这是他自己在讲话。他气恼地再说： “为什么没有胆量呢？难道我就永远是个老好人吗？”</p><p class="bk-p">他不由自主地向四周看了看，并没有人在他的身边，不会有谁反驳他。远远地问起一道手电的白光，象一个熟朋友眼睛的一瞬，他忽然感到一点暖意。但是亮光马上灭了。在他的周围仍然是那并不十分浓的黑暗。寒气不住地刺他的背脊。他打了一个冷噤。他搓着手在人行道上走了两步，又走了几步。一个黑影从他的身边溜过去了。他忽然警觉地回头去看，仍旧只看到那不很浓密的黑暗。他也不知道他的眼光在找寻什么。手电光又亮了，这次离他比较近，而且接连亮了几次。拿手电的人愈来愈近，终于走过他的身边不见了。那个人穿着灰色大衣，身材不高，是一个极平常的人，他在大街上随处都可以见到。这时他的眼光更不会去注意那张脸，何况又看不清楚。但是他的眼睛仍然朝那个人消失的方向望着。他在望什么呢？他自己还是不知道。但是他忽然站定了。 飞机声不知道在什么时候消失了。他这一刻才想起先前听到那种声音的事。他注意地听了听。但是他接着又想，也许今晚上根本就没有响过飞机的声音。“我在做梦罢，”他想道，他不仅想并且顺口说了出来。“那么我现在可以回去了，”他马上接下去想道。他这样想的时候，他的脚已经朝着回家的路上动了。他不知不觉地走出这一条街。他继续慢慢地走着。他的思想被一张理不清的网裹住了。 “我卖掉五封云片糕、两个蛋糕，就是这点儿生意！”一个沙哑的声音从墙角发出来。他侧过脸去，看见一团黑影蹲在那儿。 “我今晚上还没有开张。如今真不比往年间，好些洞子都不让我们进去了。在早我哪个洞子不去？”另一个比较年轻的声音接着说。 “今晚上不晓得炸哪儿，是不是又炸成都，这们（么）久还不解除警报，”前一个似乎没有听明白同伴的话，却自语似地慢慢说，好象他一边说一边在思索似的。 “昨天打三更才解除，今晚上怕要更晏些，”另一个接腔道。 这是两个小贩的极不重要的谈话。可是他忽然吃了一惊。昨天晚上……打三更！……为什么那个不认识的人要来提醒他！ 昨天晚上，打三更……究竟发生了什么事情？了解除警报，他跟着众人离开防空洞走回家去。 昨天那个时候，他不止是一个人，他的三十四岁的妻子，他的十三岁的小孩，他的五十三岁的母亲同他在一起。他们有说有笑地走回家，至少在表面上他们是有说有笑的。 可是以后呢？他问他自己。 他们回到家里，儿子刚睡下来，他和妻谈着闲话，他因为这天吃晚饭时有人给妻送来一封信，便向妻问起这件事情，想不到惹怒了她。她跟他吵起来。他发急了，嘴更不听他指挥，话说得更笨拙。他心里很想让步，但是想到他母亲就睡在隔壁，他又不得不顾全自己的面子。他们夫妇在一间较大的屋子里吵，他母亲带着他儿子睡在另一间更小的屋里。他们争吵的时候他母亲房门紧闭着，从那里面始终没有发出来什么声音。其实他们吵的时间也很短，最多不过十分钟，他妻子就冲出房去了。他以为她会回来。 起初他赌气不理睬，后来他又跑下楼去找她，他不仅走出了大门，并且还走了两三条街，可是他连一个女人的影子也没有看见，更不用说她。虽说是在战时首都的中心区，到这时候街上也只有寥寥几个行人，街两旁的商店都已关上铺门，两三家小吃店里电灯倒燃得雪亮，并且有四五成的顾客。他在什么地方去找她呢？这么大的山城他走一晚都走不完！每条街上都可以有她，每条街上都可以没有她。那么他究竟在哪里找得到她呢？ 不错，他究竟在哪里找得到她呢？他昨天晚上这样问过自己。今天晚上，就在现在他也这样问着自己。为什么还要问呢？她今天不是派人送来一封信吗？可是信上就只有短短的几句话，措辞冷淡，并且只告诉他，她现在住在朋友家里，她请他把她随身用的东西交给送情人带去。他照样做了。他回了她一封更短更冷淡的信。他没有提到他跑出去追她的事，也不说请她回家的话。他母亲站在他的身边看他写信，她始终不曾提说什么。关于他妻子“出走”的事（他在思想上用了“出走”两个字），他母亲除了在吃早饭的时候用着怜惜的语调问过他几句外，就没有再说话，她只是皱着双眉，轻轻摇着头。 这个五十三岁的女人，平素多忧虑，身体不太好，头发已经灰白了。她爱儿子，爱孙儿，却不喜欢媳妇。因此她对媳妇的“出走”，虽说替她儿子难过，可是她暗中高兴。儿子还不知道母亲的这种心理，他等着她给他出主意，只要她说一句话，他就会另外写一封热情的信，恳切地要求他妻子回来。他很想写那样的一封信，可是他并没有写。他很想求他妻子回家，可是他却在信里表示他妻子回来不回来，他并不关心。 信和箱子都被人带走了，可是他同他妻子中间的隔阂也就增加了一层。这以后，他如果不改变态度写信到他妻子服务的地方去（他不愿意到那里去找她），他们两个人就更难和解了。所以他到这时候还是问着那一句老问话，还是找不到一个满意的答复。 “说不定小宣会给我帮忙，”他忽然想道，他觉得松了一口气，但是也只有一分钟。以后他又对自己说：“没有用，她并不关心小宣，小宣也不关心她。他们中间好象没有多大的感情似的。”的确小宣一清早就回到学校去了。这个孩子临走并没有问起妈，好象知道了昨天晚上发生的事情似的。无论如何，向父亲告别的时候，小宣应该问一句关于妈的话。可是小宣并没有问！他在失望中，忍不住怨愤地叫道：“我这是一个怎样的家呵！没有人真正关心到我！各人只顾自己。谁都不肯让步！”这只是他心里的叫声。只有他一个人听见。但是他自己并没有注意到这一点，他忽然以为他嚷出什么了，连忙掉头向四周看。四周黑黑的，静静的，他已经把那两个小贩丢在后面了。 “我站在这里干什么呢？”这次他说出来了，声音也不低。这时他的思想完全集中在“自己”两个字上面，所以他会这样发问。这句问话把他自己惊醒了。他接着就在想象中回答道：“我不是在躲警报吗？——是的，我是在躲警报。——我冷，我在散步。——我在想我跟树生吵架的事。——我想找她回来——”他马上又问（仍然在思想上）：“她会回来吗？我们连面都见不到，我怎么能够叫她回家呢？”</p><p class="bk-p">没有人答话。他自己又在想象中回答：“妈说她自己会回来的。妈说她一定会回来的。”接着：“妈显得很镇静，好象一点也不关心她。妈怎么知道她一定会回来呢？为什么不劝我去找她呢？”接着：“妈现在在什么地方？是不是妈趁着我出去的时候到那里去了呢？说不定现在她们两个在一块儿躲警报。那么什么问题都解决了。我在警报解除后慢慢走回家去，就可以看见她们在家里有说有笑地等着我。——我对她先讲什么话呢？”他踌躇着。“随便讲两句她高兴听的话，以后话就会多起来了。”</p><p class="bk-p">他想到这里，脸上浮出了笑容。他觉得心上的重压一下子就完全去掉了。他感到一阵轻松。他的脚步也就加快了些。他走到街口，又转回来。 “看，两个红球了！快解除了罢？”这不是他的声音，讲话的是旁边两个小贩中的一个，他们的谈话一直没有中断，可是他早已不去注意他们了，虽然他几次走过他们的身边。他连忙抬起头去看斜对面银行顶楼上的警报台，两个灯笼红亮亮地挂在球竿上。他周围沉静的空气被一阵人声搅动了。 “我应该比她们先回去，我应该在大门口接她们！”他忽然兴奋地对自己说。他又看了球竿一眼。“我现在就回去，警报马上就会解除的。”他不再迟疑，拔步往回家的路上走了。 街道开始醒转来，连他那不注意的眼睛也看得见它的活动。虽然那一片墨黑的夜网仍然罩在街上，可是许多道手电光已经突破了这张大网。于是在一个街角，有人点燃了电石灯，那是一个卖“嘉定怪味鸡”的摊子，一个伙计正忙着收拾桌面，另一个在发火，桌子前聚集了一些人，似乎都是被明亮的灯光招引来的。他侧过头朝那里看了两眼，他也不知道自己为什么要看那个地方。他又往前面走了。 他大约又走了半条街的光景。眼前突然一亮，两旁的电灯重燃了。几个小孩拍手欢叫着。他觉得心里一阵畅快。“一个梦！一场噩梦！现在过去了1”他放心地想着。他加快了他的脚步。 不久他到了家。大门开着。圆圆的门灯发射出暗红光。住在二楼的某商店的方经理站在门前同他那个大肚皮的妻子讲话。厨子和老妈子不断地穿过弹簧门，进进出出。“今晚上一定又是炸成都，”方经理跟他打了招呼以后，应酬地说了这一句。他勉强应了一声，就匆匆地走进里面，经过狭长的过道，上了楼，他一口气奔到三楼。借着廊上昏黄的电灯光，他看见他的房门仍然锁着。“还早！”他想道，三楼的廊上只有他一个人。“他们都没有回来。”他在房门前站了一会儿。有人上来了。这是住在他隔壁的公务员张先生，手里还抱着两岁的男孩。孩子已经睡着了。 那个人温和地对他笑了笑，问了一句：“老太太还没有回来？”他不想详细回答，只说了一句：“我先回来。”那个人也不再发问，就走到自己的房门口去。接着张太太也上来了。她穿的那件褪色的黑呢大衣，不但样式旧，而且呢子也磨光了。永远是那张温顺的瘦脸，苍白色，额上还有几条皱纹，嘴唇干而泛白。五官很端正，这一个二十六七岁的女人，现在看起来，还是不难看。她一路喘着气，看见他站在那儿，向他打个招呼，就一直走到她丈夫的身边。她俯下头去开锁，她小声同她丈夫说话。门开了，两个人亲密地走了进去。他目送着他们。他用羡慕的眼光看他们。 然后他收回眼光，看看自己的房门，看看楼梯口。他并没有看出什么来。“怎么还不回来？”他想，他着急起来了。其实他忘记了他母亲往常出去躲警报，总是比别人回家晚一点，她身体不太好，走路慢，出去时匆匆忙忙，回来时从从容容，回到家里照例要倒在他房间里那把藤躺椅上休息十来分钟。他妻子有时同他母亲在一块儿。有时却同他在一块儿。可是现在呢？……</p><p class="bk-p">他决定下楼到外面去迎接他母亲，他渴望能早见到她，不，他还希望他妻子同他母亲一块儿回来。 他转身跑下楼去。他一直跑到门口。他朝街的两头一望，他看不清楚他母亲是不是在那些行人中间。有两个女人远远地走过来，其实并不远，就在那家冷酒馆前面。高的象他妻子，也是穿着青呢大衣；矮的象他母亲，穿一件黑色棉袍。一定是她们！他露出笑脸，向着她们走去。他的心跳得很厉害。 但是快要挨近了，他才发觉那两个人是一男一女，被他误认作母亲的人却是一个老头儿。不知道怎样，他竟然会把那个男人看作一个上了年纪的女人，他的眼睛会错得这样可笑！ “我不应该这样看错的，”他停住脚失望地责备自己道。“并没有一点相象的地方。”</p><p class="bk-p">“我太激动了，这不好，等会儿看见她们会不会又把话讲错。——不，我恐怕讲不出话来。不，我也许不至于在她面前讲不出话。我并没有对不起她的地方。不，我怕我会高兴得发慌。——为什么要发慌？我真没有用！”</p><p class="bk-p">他这样地在自己心里说了许多话。他跟自己争论，还是得不出一个结论。他又回到大门口。他听见有人在叫他的名字：“宣。”他抬起头。他母亲正站在他的面前。 “妈！”他忍不住惊喜地叫了一声。但是他的喜色很快地消失了。接着他又说：“怎么你一个人——”以后的话他咽在肚里去了。 “你还以为她会回来吗？”他母亲摇摇头低声答道，她用一种怜悯的眼光看他。 “那么她没有回来过？”他惊疑地问。 “她回来？我看她还是不回来的好，”她瞅了他一眼，含了一点轻蔑的意思说。“你为什么自己不去找她？”她刚说了这句责备的话，立刻就注意到他脸上痛苦的表情，她的心软了，便换了语调说：“她会回来的，你不要着急。夫妻间吵架没有什么大不了的事。还是回屋里去罢。”</p><p class="bk-p">他跟着她走进里面去。他们都埋着头，不作声。他让她提着那个相当沉重的布袋，一直走到楼梯口，他才从她的手里接过它来。 他们开了锁，进了房间，屋子里这晚上显得比往日空阔，凌乱。电灯光也比往常更带昏黄色。一股寒气扑上他的脸来，寒气中还夹杂着煤臭和别的窒息人的臭气。他忍不住呛咳了两三声。他把布袋放到小方桌上去。他母亲走进她的房里去了。他一个人站在方桌前，茫然望着白粉壁，他什么也看不见，他的思想象飞絮似地到处飘。他母亲在内房唤他，对他讲话，他也没有听见。她后来出来看他。 “怎么你还不休息？”她诧异地问道。“你今天也够累了。”她走到他的身边来。 “哦，……我不累，”他说，好象从梦里醒过来似的。他用茫然的眼光看了她一眼。 “你不睡？你明天早晨还要去办公，”她关心地说。 “是，我要去办公，”他呆呆地小声说。 “那么你应该睡了，”她又说。 “妈，你先睡罢，我就会睡的，”他说，可是他皱着眉头。 他母亲站在原处，默默地望了他一会儿，她想说话，动了动嘴，却又没有说出什么来。他还是不动。她又站了几分钟，忽然低声叹了两口气，就回到自己的房里去了。 他还是站在方桌前。他好象不知道他母亲已经去了似的。他在想，在想。他的思想跑得快。他的思想很乱。然后它们全聚在一个地方，纠缠在一起，解不开，他越是努力要解，越是解不开。他觉得脑子里好象被人塞进了一块石头一样，他支持不住了。他踉跄地走到床前，力竭地倒下去。他没有关电灯，也没有盖被，就沉沉地睡去了。 这不是酣睡。这是昏睡。第二章 他做着连续的梦。他自然不知道自己是在梦中。 他和妻住在一个平静的小城里，他们生活得并不怎么快乐，还是常常为着一些小事情争吵。他们夫妇间的感情并不坏，可是总不能互相了解。她爱发脾气，他也常常烦躁。这天他们又为着一件小事在吵架，他记得是为着他母亲的事情。这天妻的脾气特别大。他们还在吃饭，妻忽然把饭桌往上一推，饭桌翻倒在地上，碗碟全打碎了。母亲不在家，孩子躲在屋角哭。他气得说不出一句话，只是用含糊的声音咒骂自己，用力打自己的头。 正在这个时候，他忽然听见一声霹雳似的巨响。这声音不知道是从什么地方发出来的，可是他们的屋子摇动了两下，震动相当厉害。 “什么事？”他吃惊地说。他的脑子比较清醒了。 妻默默地站在房门口。孩子的哭声停止了。 “我出去看看，”他说着，就往门外走，打算到楼下去。 “你不要去，要去我们一块儿去。有什么事我们在一块儿也好些，”妻不再生气了，却改变了态度，关心地阻止他出去。 他听从她的话，就在门前廊上站住了。可是他也不说什么。他望着楼板上的碎碗剩菜，带了一点懊悔，等着她讲话。 她不作声。他仍旧在等待。忽然他听见了大炮声（他想，这应该是大炮声），一声，两声。又静下去了。孩子又哭起来。妻发出一声尖叫。 “敌人打来了！”他惊惺地自语道。接着他叫了一声：“妈！”就沿着走廊跑到楼梯口去。 “宣！”妻在后面唤他，“你到哪里去？”</p><p class="bk-p">“我找妈去！”他头也不回地答应一句，就一口气跑下了楼。 妻拖着孩子也跑下楼来。“你不能一个人走，你不能丢开我们母子。就是死，我们也要跟着你。”妻哭叫着。 “我要去找妈。我们不能丢开她。万一有事情，她一个人怎么办！”他一面说，一面打开大门。 门外人声嘈杂。马路上全是人，他只看见万头攒动。大家疯狂地背向着城奔跑。他们有的抱着小孩，有的拿着包袱，有的搀扶着老年人。小孩在哭，女人在唤她们的亲人，男人在催促他们的同伴。 南面的天空被浓烟盖满了。这烟还不断地一股一股朝上卷腾。爆炸声接连地响着，一声高过一声，一声比一声可怕。他知道危险就在面前了。他的第一个念头是“妈”！他立刻跑下石阶，他要跨过门前草地到马路上去。他要进城去找他母亲。 “你要到哪里去！你不能够丢开我们！”他妻子从后面拖住他的一只膀子，哭嚷起来。“要逃难，你不能一个人逃，不顾我们母子死活！”</p><p class="bk-p">“我不是逃难！我去接妈回来，她还在城里！”他站住分辩道。 “你还想在城里找得到她！”妻子冷笑地说。“难道她没有脚没有眼睛，自己不会走路。”</p><p class="bk-p">“你快进去收拾东西。等我去接妈回来，大家一块儿走。就说逃难，也得随身带点东西。”他着急地挣脱了她的手。 “你妈不是在那边！”妻指着马路旁沟边一丛牵牛藤说。他顺着她的手指望过去。他母亲就站在牵牛藤下面（牵牛藤是沿着一棵老树干爬上去的），头发蓬乱，脸色惨白，额上好象还有血迹。她正张大眼睛向四处看，显然她是在找寻他。他抬起头大声叫“妈！”他挥着手。可是没有用。他想跑过去。然而他得穿过面前这条人挤得水泄不通的马路。他跑到马路边。人们不给他留一个缝。他用力挤，人们总是把他推开。他似乎听见他母亲的叫声。他也在叫。可是有一只手拉住了他的左膀。那是他的妻子，她手里提着一个小皮箱，孩子跟在她后面。 “我们走罢，不要管她！”她着急地说。 “不行，我要过去接妈回来，”他生气地答道。 “这时候还要去接她？我看你发昏了，我问你性命要不要？我可不能等你！”他妻子板起脸厉声说。 “你让我去。我一定要去接她。她就在我面前，我不能丢开她，只顾自己逃命，”他说，一面抽出他的左膀。 “那么好，你去接你那位宝贝母亲，我带着小宣走我们的路。以后你不要怪我！”她赌气地说。他觉得她在竖起眼睛看他，并且她的眼睛竖得那么直，他从没有见过一个人的眼睛生得这样！他不由自主地打了一个寒颤。 她果然转过身牵着孩子走了。她没有露一点悲痛的表情，不，她还用她那高傲的眼光看他。 但是他还想她会回来，回到他的身边来；或者他以后可以追上她。然而一转眼她的影子就看不见了。人们好象从四面八方向着他挤过来，仿佛有无数只手在推他，他只觉得身子摇来晃去，似乎立在一只受着大浪颠簸的船上一样。他的脑子发热、发昏。他也用力推别人，用力挤上去。 于是他醒了，醒来的时候，他的手还在动。 这不过是他的一个梦。他这一晚却做了好几个跟这类似的荒唐的梦。第三章 他睁开眼睛，天已经亮了。屋子里没有声音。母亲的房门开着。他平安地躺在床上，心扑冬扑冬地跳着。眼前隐隐约约地现着那些可怕的影子。一种疲乏的、昏沉的感觉压住他。他没有动，也没有想。他慢慢地移动他的眼光，他努力睁大他的眼睛，可是他并没有看清楚什么。他不知道现在和先前，哪一种是梦，哪一种是真。他也不知道自己现在处在什么样的情形里面。他只觉得有什么事情不对。他头痛。痛得不厉害，但是他头痛。他在挣扎，他也弄不清楚他在跟什么挣扎。他这样迷迷糊糊地过了一会儿。 忽然什么东西刺了他的脑子一下。他一跳就下了床。他站在屋子中央（就算是中央罢，因为他不靠近一样家具），惊愕地向四处望。他又用力搔自己的头发，绝望地自语道：“我应该怎么办呢？”他记起昨天的事情了，记起前天的事情了。 “这是我的错。我昨天应该亲自去向她解释，向她道歉。事情是我闹出来的，难怪她生气，”他又说。 “为什么我昨天要写那封信？为什么我不对她讲老实话？为什么我不自己去找她。为什么？……”想到这里他下了决心：“我现在就去。”</p><p class="bk-p">他母亲回来了，手里提着菜篮。她看见他还在房里，便惊讶地问：“九点半钟了，你怎么还不去上班？”</p><p class="bk-p">九点半钟！他应该去上班！可是他忘记了。他已经迟了半点多钟了。怎么办呢？ “你还没有洗脸？你脸色不好看。你有什么不舒服吗？要不，请一天假也好。你写个字条我给你送去，”他母亲关心地说。 他吃了一惊，慌张地说：“我很好。我就去。”</p><p class="bk-p">他不愿意再听她讲话。他拿着脸盆在走廊上水缸里去舀了冷水。他捧着脸盆进屋，刚把它放在方桌上，他母亲又说：“你洗冷水？这怎么要得？快去换热水，锅里头还给你留得有热水。我给你去倒。”她说着就伸手来拿脸盆。 “妈，我已经洗好了，”他连忙说，他的脸给冷水一浸，脑子倒清醒多了。他把脸帕维于往椅背上一搭，也不倒掉盆里的水，就匆匆走出房去。他并没有刷牙，应忘记戴上他那顶旧呢帽。他走得这样急，显然他不想跟他母亲多谈话。 “真没有出息！跟自己老婆吵了架，就象失掉了魂魄一样！”母亲在屋里这样批评他，可是他已经听不见了。 他走下楼。他走到街上。街上有那么多的人，那么多的尘土。这一天是这个山城里少有的不冷不热的好天。 “我先到哪儿去？”他站在人行道上问自己。 “先去找她！”这是第一个回答。他顺从这个意见，朝她办公地方的那个方向走去。他走了几步。他站住，想了一下。他又朝前走几步。 “不对，我应该先去办公，我那个鬼地方连清两点钟假，也要扣薪水，”他最后这样决定了。他又掉转身子。 不久他到了他服务的地方。那是一个半官半商的图书文具公司的总管理处。他的办公桌在二楼的一个角落里。楼下的签到簿已经收起来了。这是他三年半以来的第一次迟到。他默默地走上楼去。编辑部主任兼代经理周××忽然在主任室里抬起 工5头来，朝外面看，看见了他，也不说什么话，却露出一种轻视的表情。他并没有注意到这个，他的整个心思都放在一个人身上。那是她，仍然是她！ 他的工作开始了。还是那单调沉闷的工作。他桌上一堆校样（他进来时就看见它们躺在那儿）并不比昨天那堆高。那些半清晰半模糊的字迹，那些似乎还带着油墨气味的字迹，今天并不比往常更叫人厌烦。他机械地移动眼光，移动手，移动笔，他在校样上写下好些字……而且他始终埋着他的头。他们的办公室里有一个旧式大挂钟。他听见钟敲了十点……十一点……十二点。他没有记住校样上面的一个字。可是钟声他却听得很清楚，特别是这坚决的十二下。他懂得它们的意义。下班了！ 他站起来，简直可以说是不知不觉地就站了起来。但是别人比他更快，他们都已经离开办公桌了。他把没有看完的校样和原稿折叠起来，放在一边。他站在桌子前面，眼光迟钝地望着那几扇临街的玻璃窗。窗户全关着，玻璃上积了不少尘土。他也没有想过要看什么。他是在思索。不，他也不能说是在思索。他的思想停滞在一点，停滞在一个字上面——就是“她”！ 铃声早已响过了。但是他没有听见。而且他根本就没有想到这时候他应该下楼去吃饭。别人好象也忘记了他的存在似的，没有人上楼来叫他。他们更没有想到他还在楼上。 但是他的脑子终于活动起来。他醒了。他离开了办公桌，走下楼去。 饭厅里碗碟狼藉的桌上还有人在吃饭。 “怎么！你在上面！”一个同事惊讶地说，同时用了类似怜悯的眼光看了看他。 他含糊地答应了一句，想了想，也不坐下吃饭，就走出饭厅，往门外去了。 他好象听见了同事们的轻蔑的笑声。 “他们一定知道我的事情，”他这样想道，他觉得脸上烧到耳根了。 他不饿，他也没有想到“饿”同“饱”的事情。他只有一个念头：去找她！ 可是走了不到十步，他忽然想：他们会跟在我后面吗？“他们”指的是他的同事们。这个念头使他放慢脚步，他感到踌躇了。不过他并没有停止脚步，或者转过身来。他开始在想象他就要同她见面的情景：她会用怎样的面孔，怎样的话对待他。 “她会原谅我的，”他对自己说了两遍。他温柔地微微一笑。他觉得他是在对着她笑。他的勇气又增加了。 他不知不觉地到了她办事的地方。第四章 她是一家商业银行的行员。大川银行就在附近一条大街的中段。他刚刚走到街角，就看见她从银行里出来。她不是一个人，她和一个三十左右的年轻男子在一块儿。他们正朝着他走来。的确是她。还是那件薄薄的藏青呢大衣。不同的是，她的头发烫过了，而且前面梳得高高的。男人似乎是银行里的同事，有一张不算难看的面孔，没有戴帽子，头发梳得光光。他的身材比她高半个头。身上一件崭新的秋大衣，一看就知道是刚从加尔各答带来的。 男人带笑地高谈阔论，她注意地听着。他们并没有看见他。他觉得心里发冷。他不敢迎着他们走去。他正想躲开，却看见他们走下人行道穿过马路到对面去了。他改变了主意，他跟着他们走到对面去。他们脚步下得慢，而且身子挨得很近。他看得出来，男的故意把膀子靠近女人的身体，女的有意无意地在躲闪。他起初不敢走近他们，害怕她觉察出来他是在跟她。这时他忽然有了勇气，他跟在他们后面。那个男人不知道说了一句什么话，她声音清脆地笑起来。 这熟习的笑声刺痛他的心。他的脸色变了，他的脚也不动了。他呆呆地望着她的背影。她的丰满的身子显得比在什么时候都更引诱人，这更伤了他的心。他望着，别人的身体遮了他的视线。他忽然向前走去。他一张脸通红，心跳得厉害，他想伸出手去抓她，或者大声唤她。但是他什么也没有做，她同那个男人走进前面一家新开的漂亮的咖啡店去了。 他站在门口，不知道应该怎样做。他想：进去找她讲话罢？——不好，说不定会把事情弄糟。那么回书店去，等着另一个机会，再找她谈话罢。——不好，他放不下心。他应该争取时间，早点同她和解。那么就站在门口等候他们出来罢。——不好，这会伤她的面子。并且要是她不理他呢？要是另一个人帮忙地对付他呢？万一争吵起来，他没有什么权利约束她。他们中间只有同居关系，他们不曾正式结过婚。</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
