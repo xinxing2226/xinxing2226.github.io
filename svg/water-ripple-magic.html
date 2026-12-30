@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Ripple Magic · XinxingStudio</title>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e, #16213e); min-height: 100vh; color: #fff; }
+.container { max-width: 400px; margin: 0 auto; padding: 20px; }
+header { text-align: center; padding: 15px 0; }
+header h1 { font-size: 1.8rem; color: #3498db; }
+.subtitle { color: rgba(255,255,255,0.7); }
+.demo-area { background: rgba(255,255,255,0.05); border-radius: 15px; padding: 15px; }
+
+#canvas { width: 100%; height: 300px; border-radius: 10px; background: linear-gradient(180deg, #1a5276, #2980b9); cursor: pointer; }
+
+.hint { text-align: center; margin-top: 10px; color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+.info { text-align: center; padding: 15px; color: rgba(255,255,255,0.7); }
+footer { text-align: center; padding: 15px; color: rgba(255,255,255,0.5); }
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden}
+body{background:#000}
+.container{max-width:none!important;width:100vw;height:100vh;margin:0!important;padding:0!important}
+.container>header,.container>.info,.container>footer,.hint{display:none!important}
+.demo-area{width:100%!important;height:100%!important;flex:1;background:transparent!important;border-radius:0!important;padding:0!important;margin:0!important;position:relative}
+#canvas{width:100vw!important;height:100vh!important;border-radius:0!important;display:block;background:#000}
+#launchBtn,#addFishBtn,#resetBtn,#colorBtn{position:fixed!important;right:12px!important;bottom:10px!important;z-index:99999;width:auto!important;padding:6px 14px!important;margin:0!important;border:0!important;border-radius:99px!important;font:12px/1.2 "Microsoft YaHei",sans-serif!important;background:rgba(20,26,33,.55)!important;color:#e8eef4!important;cursor:pointer;opacity:.62}
+#launchBtn:hover,#addFishBtn:hover,#resetBtn:hover,#colorBtn:hover{opacity:1}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;z-index:99999;display:flex!important;gap:10px;align-items:center;background:rgba(20,26,33,.55);padding:8px 12px;border-radius:12px;flex-wrap:wrap}
+.controls label{color:#cfd8e0;font-size:12px}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>Water Ripple</h1><p class="subtitle">水波紋</p></header>
+        <div class="demo-area">
+            <canvas id="canvas"></canvas>
+            <p class="hint">點擊水面產生波紋</p>
+        </div>
+        <div class="info">互動水波紋效果</div>
+        <footer><p>水波紋 | Web Toy #806</p></footer>
+    </div>
+    <script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Ripple {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = 5;
+        this.maxRadius = 80 + Math.random() * 40;
+        this.lineWidth = 3;
+        this.opacity = 1;
+    }
+
+    update() {
+        this.radius += 2;
+        this.opacity = 1 - (this.radius / this.maxRadius);
+        this.lineWidth = 3 * this.opacity;
+    }
+
+    draw() {
+        if (this.opacity <= 0) return;
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity * 0.6})`;
+        ctx.lineWidth = this.lineWidth;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(200, 230, 255, ${this.opacity * 0.3})`;
+        ctx.lineWidth = this.lineWidth * 0.5;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius * 0.7, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    isDead() {
+        return this.radius >= this.maxRadius;
+    }
+}
+
+let ripples = [];
+
+function drawBackground() {
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, '#1a5276');
+    gradient.addColorStop(0.5, '#2980b9');
+    gradient.addColorStop(1, '#1a5276');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+    for (let i = 0; i < 20; i++) {
+        const x = (Date.now() * 0.02 + i * 50) % (canvas.width + 100) - 50;
+        const y = 50 + i * 12;
+        ctx.beginPath();
+        ctx.ellipse(x, y, 30, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function animate() {
+    drawBackground();
+
+    ripples = ripples.filter(r => !r.isDead());
+    ripples.forEach(r => {
+        r.update();
+        r.draw();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+    };
+}
+
+canvas.addEventListener('click', (e) => {
+    const pos = getPos(e);
+    ripples.push(new Ripple(pos.x, pos.y));
+    setTimeout(() => ripples.push(new Ripple(pos.x, pos.y)), 100);
+    setTimeout(() => ripples.push(new Ripple(pos.x, pos.y)), 200);
+});
+
+canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    const pos = getPos(e);
+    ripples.push(new Ripple(pos.x, pos.y));
+});
+
+setInterval(() => {
+    if (ripples.length < 3) {
+        ripples.push(new Ripple(Math.random() * canvas.width, Math.random() * canvas.height));
+    }
+}, 2000);
+
+animate();
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:9999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
