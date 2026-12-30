@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火车集 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">火车集（第8页） · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-huocheji-7.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-laoshe-huocheji-9.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-huocheji.html">第 1 / 26 页</option><option value="book-laoshe-huocheji-2.html">第 2 / 26 页</option><option value="book-laoshe-huocheji-3.html">第 3 / 26 页</option><option value="book-laoshe-huocheji-4.html">第 4 / 26 页</option><option value="book-laoshe-huocheji-5.html">第 5 / 26 页</option><option value="book-laoshe-huocheji-6.html">第 6 / 26 页</option><option value="book-laoshe-huocheji-7.html">第 7 / 26 页</option><option value="book-laoshe-huocheji-8.html" selected>第 8 / 26 页</option><option value="book-laoshe-huocheji-9.html">第 9 / 26 页</option><option value="book-laoshe-huocheji-10.html">第 10 / 26 页</option><option value="book-laoshe-huocheji-11.html">第 11 / 26 页</option><option value="book-laoshe-huocheji-12.html">第 12 / 26 页</option><option value="book-laoshe-huocheji-13.html">第 13 / 26 页</option><option value="book-laoshe-huocheji-14.html">第 14 / 26 页</option><option value="book-laoshe-huocheji-15.html">第 15 / 26 页</option><option value="book-laoshe-huocheji-16.html">第 16 / 26 页</option><option value="book-laoshe-huocheji-17.html">第 17 / 26 页</option><option value="book-laoshe-huocheji-18.html">第 18 / 26 页</option><option value="book-laoshe-huocheji-19.html">第 19 / 26 页</option><option value="book-laoshe-huocheji-20.html">第 20 / 26 页</option><option value="book-laoshe-huocheji-21.html">第 21 / 26 页</option><option value="book-laoshe-huocheji-22.html">第 22 / 26 页</option><option value="book-laoshe-huocheji-23.html">第 23 / 26 页</option><option value="book-laoshe-huocheji-24.html">第 24 / 26 页</option><option value="book-laoshe-huocheji-25.html">第 25 / 26 页</option><option value="book-laoshe-huocheji-26.html">第 26 / 26 页</option></select>
+</div><div class="read-box"><p class="bk-p">小孙无可如何的点点头。在理智上，小陈是一点也不错的。 “四块二，”小陈的心折了个跟头，翻到原处，“加上前天的八块七——×，真他妈的邪！日本人都在街上开了烟馆，张三那孙子还不敢出门；几个烟泡，教我敲了他八块多，他妈的你当是天下大乱没好处呢，——十二块九。都是妈的丁九那小子，非拉着我上艺术馆去不可；他赢了五块，我干进去十二；心里一懊，又喝了八毛；三十枚的烟；这不是，还剩他妈的不折不扣的二十枚！”他摸了摸衣袋，摸到那张破票，可是没有往外拿。 小孙看朋友已把一肚子难过泄尽，开始预备说那件事；顶好先给他个甜头，引起他的高兴与希望，才能顺利进行——小陈这小子顶不好摆弄！“告诉你，我又看出点俏来！咱俩和和气气的商量着办，准保天天有买卖！”</p><p class="bk-p">“哼！”小陈永远不肯轻易承认别人的计划有什么了不得的地方，可是他含而不露的愿意听一听；听完，由他自己寻思一遍，加以批评与修正，那计划的所有权便属了他，倒仿佛他是发动者似的。“我他妈的跟日本鬼算打够了交道了。要又是他们的事，没我！”</p><p class="bk-p">小孙从心里笑了出来：“这回准保不吃东洋饭！”</p><p class="bk-p">“哼！”小陈表示不妨听一听，哼的声音轻微而活动。“清明池的小五对我说的，”小孙笑了一下，为是使话语显着热闹，“你猜怎么着，赶情日本鬼子带着娘们一块去洗澡！”小孙的眼皮连连眨巴，等着小陈表示惊异。“带着咱们的娘们？”小陈一点也没有惊异。 “不，东洋娘们。”</p><p class="bk-p">“盆堂池堂？”</p><p class="bk-p">“先也洗过池堂，近来都洗盆堂了。”</p><p class="bk-p">“啊，”小陈点了点头。 “咱们要是弄俩娘们，在澡堂子去应活；唉，你说！”小孙拍了小陈的肩膀一下，眼睛发出些贼光。 小陈的长脸上没有任何表情，象挂着一部历史似的那样沉着严肃。 “咱俩，”小孙把“俩”说得分外的有力，期望能打动小陈，“一面去跟澡堂子的掌柜说好，一面去拉人；盆堂单间原是四毛钱一位；有娘们陪着呢，咱们就把价钱包过来，看人行事，十块也好，八块也好；收过钱来，通通由咱们开账：娘们，交柜，茶钱……每一号买卖至少咱们也剩它三块五块的！一天还不弄上三两号？准保有买卖，又新鲜，又暖和，又干净，又挂点东洋味儿。你说……”小孙用胳臂肘顶了小陈一下。 小陈板着脸，身子左右摇晃了两下，然后，满不在乎的，轻描淡写的，不大耐烦的，说：“用不着和澡堂掌柜的商议。咱们找了娘们，找了客人，硬往单间走。日本鬼那么办了，他还拦得住别人？说翻了，弄俩高丽棒子砸他一顿就是了，嗐！”“对！对！要不我怎么得先跟你商量呢！我会发起，你会改良；两下一凑合，事情就算成了！”小孙说得非常的亲切，心中可真有点害怕：话是已对小陈讲了，要是不死拉住他，他也许独自去办，自己弄个有冤无处去诉。 “我去找娘们，”小陈的眼成了两道细缝，仿佛已决定好为这路买卖应找哪些妇女，比如：必须身上有肉，皮肤要白，好镇得住澡堂子里的房间；面貌如何倒居其次，必须是天足……不过，这些都用不着对小孙讲。“你去拉客人。澡堂子要是耍刺儿，不许进去，是我的事。客人到时候不掏钱，是你的事。客人约好，你往天顺打个电话，我同着娘们去。”小陈的脸板得更紧了些：“咱们的账是四六成，我六成，你四成；一句话，不用磨烦！”</p><p class="bk-p">小孙有好些话都塞在心里，脸上减去了一层光彩。不便默然，他问：“找谁去好？”</p><p class="bk-p">小陈笑了笑。“四成，还便宜着你呢；怎这么笨！”他的脸忽然又板起来。“两种人可以找，穿马褂的和穿洋服的。对穿马褂的不必提日本鬼，光说有地方洗澡，娘们陪着；一提日本，他们就哆嗦。对穿洋服的必得提出日本鬼，他们爱挂洋气——你若是告诉他们，日本鬼洗完澡把水喝了，他们都得照方儿办，甭说玩娘们了。”</p><p class="bk-p">“好吧，”小孙点了点头。“平分账不行？”</p><p class="bk-p">“不行！你拿四成就不少！”</p><p class="bk-p">“好吧！我要是一趟拉来好几个人，你有那么些娘们吗？”“那是我的事！”</p><p class="bk-p">＊＊＊ 清明池的杜掌柜有点发慌：日本鬼子带着娘们——不管是老婆，还是野鸡——来洗澡，已经够丧气的了，现在又添上中国娘们了！东洋娘们到底是洋玩艺，或者不至于把财神爷冲跑，他妈的中国娘们……怎么办呢？ 要打算拦住中国娘们，就得先拦住东洋娘们。没法拦住日本，人家有枪！那也就没法拦住别人，在这天下大乱的时候。小陈小孙都不是什么好惹的；哼，得罪了他们，他们也许夜里来偷偷的放一把火。不行，别得罪他们；有好多事还得仗着他们给办呢。天下大乱，无理可讲；要吃饭，就得对坏蛋作揖，没法儿！ 可是这到底有点蹩扭！自古至今，可曾见过男女一块儿洗澡的？老杜干这行生意已不是一年了，在同行里真是有头有脸的人物，现在……不过，事已至此，还讲脸面？整个的北平都落在鬼子手里，自己有什么蹦儿呢？倒不如从事实上来讲，既能保住买卖，又不太丢人，那才是好办法。 比如说：找个高丽人来，专管东楼，东楼上五个单间专招待日本人——不论是单人，还是成对儿的。这样，有高丽棒子作招待，大概中国人就不敢来了，连小陈们也没了办法。即使他们要闹事，还可以花几个钱运动一下。要是这样办通了，门口贴上日本字的条子，男女澡室，买卖或者不至吃亏。对老照顾主和地面上呢，也就有的说：日本们要上这里来，我老杜有什么办法呢？这不是，把他们都让到东楼去，与咱们这边无关，丧气全冲着日本鬼自己，咱们这边还是中国人中国办法。这岂不四面八方都讲得通，连财神爷也不至于见怪了吗？是的，把通东楼的小门堵死，街上另开个旁门；贴上日本字的条子，对！ 先不必对别人讲，且到东楼看看去。 刚要上楼梯，小陈在前，一个胖女人在后，从小门转了过来。小陈看到杜掌柜，把脸落下一寸多，带理不理的微微一点头。杜掌柜纳着气退下来，让他们先走。小陈刚要往楼梯上迈步，那个女人扯住了他。杜掌柜想摆出老买卖人的气派，给他们个见怪不怪，可是眼睛不由的转到妇人身上去。他不知为什么觉得她非常的可怜：胖胖的，脸皮很松，可是白净，眼胞浮肿着；身上一件蓝布旗袍，过于瘦，把乳部箍起很高。他觉得这个妇人不象久干这个的；由这个，他又想到小陈必会利用生手，好多敲几个钱，由这个，他也渺茫的推想到，城市陷落，大家成了没上锁镣的奴隶，多少个良家妇女须把身子卖了，才能赚来三餐；这个妇人家里也许有好几个小孩，饿得象些瘦狼呢！一股热情使他挺起来腰板，真想到柜上取出几块钱给了她！可是，他是买卖人……腰板又塌下去。妇人眼看着地，声音很低，象恸哭过后那样有气无力的问小陈： “准不是日本鬼？我不作洋买卖！”</p><p class="bk-p">小陈向她露了露牙。小孙领着个西装少年来到，蒜似的头扬得很高。西装少年的眼直奔了妇人的脸上，她低下头去。小陈的眼已合成两道缝，挤出点笑意：“您把她泡在水里再瞧，雪白粉嫩！还有一层，准保干净，新货！”</p><p class="bk-p">杜掌柜心里疼了一下，啊啊了两声，搭讪着往回走。西装少年一端肩膀：“没关系！尝过这个滋味，就等于留学日本，明白？”</p><p class="bk-p">胖妇人微叹了一口气，忽然一挺胸，跑上楼去，象个烈士赴义就刑时那么勇敢壮烈。 “请吧！”小孙向少年说，说罢，在少年背后向小陈伸手，手掌翻了两次。小陈往下一沉气，小孙缩脖一笑。 小孙把住楼梯下的小门。小陈领着少年上楼。少年双腿罗圈着，一边走一边咂着滋味笑，以为走得非常象东洋人了。走到第一间屋外，少年用手挑开白布帘，向里望了望，空的。到第二间屋外，照样挑开帘子：屋里坐着个日本兵，赤着身；墙上挂着件花色鲜艳的女和服。日本兵象驱逐猫狗似的叱了一声，少年极媚的笑了笑，轻快的放下白布帘；然后，一吐舌头，脸上浮起些得意，下贱，狂喜，与轻佻的混合神色，仿佛是说：“死也不冤了！”刚要进第三间屋——小陈已把帘子打开——是又一敛脚步，极快的转回身来，张着点口，舌尖伸在外边，又轻轻用手指掀第二间的帘儿，一心要看看日本女的是否也光着身子。 帘子一动，赤身的小鬼已立在他面前。他的腿软了，脸上变了颜色，可是还勉强的笑。 “这边来！”小陈低切的叫。 少年笑着往后退，赤身的鬼子赶上来，小陈一闪身，象条鱼似的滑过去，往楼下跑，胖妇人走出来，立在门口，哆嗦着；忽然一咬牙，猛的一推，少年把赤身小鬼砸在底下。她恶虎扑食似的下去，双手找到日本鬼的喉。 “救命！”西装少年滚了几滚，脱了身，拚命的往楼下跑。 及至杜掌柜跑到楼上，小鬼已不会动。一个披着花衣的东洋妇，看着一个中国胖妇人——低着头，手指上滴着血点。澡堂的伙计们跑上来不少，望了一眼又急忙的跑下去。杜掌柜独自木在那里。胖妇人象对自己说呢：“我的丈夫，死在南口！我今天也杀死他们一个！”说完，她抬起头来，深深的看了东洋妇人一眼；一扭头，她跳下楼去。 清明池关了门。杜掌柜还没把事想清楚，已没了命。 小陈起下誓不再和小孙合作，小孙拉来的西装少年太不地道。小孙的脸更小了一圈，好几天不敢出门，中了病似的，来回的念道：“身大力不亏，都是小陈妈的胡出主意，找那么胖的娘们！”</p><p class="bk-p">“火”车 除夕。阴历的，当然；国历的那个还未曾算过数儿。火车开了。车悲鸣，客轻叹。有的算计着：七，八，九，十；十点到站，夜半可以到家；不算太晚，可是孩子们恐怕已经睡了；架上放着罐头，干鲜果品，玩具；看一眼，似乎听到唤着“爸”，呆呆的出神。有的知道天亮才能到家，看看车上的人，连一个长得象熟人的都没有；到家，已是明年了！有的……车走的多慢！心已到家一百多次了，身子还在车上；吸烟，喝水，打哈欠，盼望，盼望，扒着玻璃看看，漆黑，渺茫；回过头来，大家板着脸；低下头，泪欲流，打个哈欠。 二等车上人不多。胖胖的张先生和细瘦的乔先生对面坐着。二位由一上车就把绒毯铺好，为独据一条凳。及至车开了，而车上旅客并不多，二位感到除夕奔驰的凄凉，同时也微觉独占一凳的野心似乎太小了些。同病相怜：二人都拿着借用免票，而免票早一天也匀不出来。意见相合：有免票的人教你等到年底，你就得等到年底；而有免票的人就是愿意看朋友干着急，等得冒火！同声慨叹：今日的朋友——哼，朋友！——远非昔日可比了，免票非到除夕不撒手，还得搭老大的人情呀！一齐点头：把误了过年的罪过统统归到朋友身上；平常日子借借免票，倒还顺利，单等到年底才咬牙，看人一手儿！一齐没好意思出声：真他妈的！ 胖张先生脱下狐皮马褂，想盘腿坐一会儿；太胖，坐不牢；车上也太热，胖脑门上挂了汗：“茶房，打把手巾！”又对瘦乔先生：“车里老弄这么热干吗？坐飞机大概可以凉爽一点。”</p><p class="bk-p">乔先生早已脱去大衣，穿着西皮筩的皮袍，套着青缎子坎肩，并不觉得热：“飞机也有免票，不难找；可是，”瘦瘦的一笑。 “总以不冒险的为是！”张先生试着劲儿往上盘两只胖腿，还不易成功。“茶房，手巾！”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
