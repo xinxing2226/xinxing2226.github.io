@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-bajin.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">家（第17页） · 巴金 著</span>
+  <a class="pglink" href="book-bajin-l-jia-16.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-bajin-l-jia-18.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-bajin-l-jia.html">第 1 / 27 页</option><option value="book-bajin-l-jia-2.html">第 2 / 27 页</option><option value="book-bajin-l-jia-3.html">第 3 / 27 页</option><option value="book-bajin-l-jia-4.html">第 4 / 27 页</option><option value="book-bajin-l-jia-5.html">第 5 / 27 页</option><option value="book-bajin-l-jia-6.html">第 6 / 27 页</option><option value="book-bajin-l-jia-7.html">第 7 / 27 页</option><option value="book-bajin-l-jia-8.html">第 8 / 27 页</option><option value="book-bajin-l-jia-9.html">第 9 / 27 页</option><option value="book-bajin-l-jia-10.html">第 10 / 27 页</option><option value="book-bajin-l-jia-11.html">第 11 / 27 页</option><option value="book-bajin-l-jia-12.html">第 12 / 27 页</option><option value="book-bajin-l-jia-13.html">第 13 / 27 页</option><option value="book-bajin-l-jia-14.html">第 14 / 27 页</option><option value="book-bajin-l-jia-15.html">第 15 / 27 页</option><option value="book-bajin-l-jia-16.html">第 16 / 27 页</option><option value="book-bajin-l-jia-17.html" selected>第 17 / 27 页</option><option value="book-bajin-l-jia-18.html">第 18 / 27 页</option><option value="book-bajin-l-jia-19.html">第 19 / 27 页</option><option value="book-bajin-l-jia-20.html">第 20 / 27 页</option><option value="book-bajin-l-jia-21.html">第 21 / 27 页</option><option value="book-bajin-l-jia-22.html">第 22 / 27 页</option><option value="book-bajin-l-jia-23.html">第 23 / 27 页</option><option value="book-bajin-l-jia-24.html">第 24 / 27 页</option><option value="book-bajin-l-jia-25.html">第 25 / 27 页</option><option value="book-bajin-l-jia-26.html">第 26 / 27 页</option><option value="book-bajin-l-jia-27.html">第 27 / 27 页</option></select>
+</div><div class="read-box"><p class="bk-p">２８</p><p class="bk-p">--------------------------------------------------------------------------------</p><p class="bk-p">觉民送走了剑云以后，怀着激动的、痛苦的心情走进了花园，他知道觉慧一定在那里。果然他在湖畔找到了觉慧。 觉慧埋着头在湖滨踱来踱去，有时忽然站住，把平静的水面注意地望了一会，或者长叹一两声，又转过身子大步走着。他并不曾注意到觉民走近了。 “三弟，”觉民走出梅林，唤了一声，便向着觉慧走去。觉慧抬起头看了觉民一眼便站住了，并不说一句话。 觉民走到觉慧的面前关心地问道：“你的脸色这样难看！你究竟有什么事？”</p><p class="bk-p">觉慧不作声，却又朝前走了。觉民追上去抓住他的袖子，恳切地说：“你的事情我完全明白。事情已经到了这个地步，还有什么办法？……我劝你还是忘记的好。”</p><p class="bk-p">“忘记？我永远不会忘记！”觉慧愤怒地答道，眼睛里闪着憎恨的光。“世界上有许多事情是不容易忘记的。我站在这儿把水面看了好久。这是她葬身的地方。我要在这儿找出她的痕迹。可是这个平静的水面并不告诉我什么。真可恨！湖水吞下她的身体以后为什么还能够这样平静？”他摆脱了觉民的手，把右手捏成拳头要向水面打去。“……然而她并不是一点痕迹也不留就消失了。这儿的一草一木都是见证。我不敢想象她投水以前的心情。然而我一定要想象，因为我是杀死她的凶手。不，不单是我，我们这个家庭，这个社会都是凶手！……”</p><p class="bk-p">觉民感动地紧紧捏住觉慧的手，诚恳地说：“三弟，我了解你，我同情你，这些日子我只想到我自己的幸福，自己的前途，自己的爱情。我还记得，我们小时候在书房里读书，我们总是一起上学一起出来。我放学早，总是等着你，你放学早也要等我。后来我们进中学，进‘外专’也都是一样。在家里我们两个人一起温习功课，互相帮忙。……这大半年来我为了自己的事情跟你疏远多了。……这件事情你为什么不早告诉我？不然，我们两个人商量也许会想出一个好办法。两个人在一起总比一个人有办法，我们从前不是常常这样说吗？”</p><p class="bk-p">觉慧的眼角挂了两颗大的眼泪，他苦笑地说：“二哥，这些我都记得。可是如今太迟了。我想不到她会走这样的路。我的确爱她。可是在我们这样的环境里我同她怎么能够结婚呢？我也许太自私了，也许是别的东西迷了我的眼睛，我把她牺牲了。……现在她死在湖水里，婉儿含着眼泪到冯家去受罪。我永远不会忘记这件事，你想我以后会有安静的日子过吗？……”</p><p class="bk-p">觉民的脸上现出悔恨的表情，眼泪从他的罩着金丝眼镜的眼睛里落下来，他痛苦地喃喃说：“的确太迟了。”他一面把觉慧的手捏得更紧。 “二哥，你还记得正月十五的晚上吗？”觉慧用一种充满深沉的怀念与苦恼的声音对觉民说，觉民默默地点了点头。觉慧又接着说下去：“那天晚上我们玩得多高兴！好像就是昨天的事情。如今我到哪儿去找她？……她的声音，她的面貌，我到哪儿去找呢？她平日总相信我可以救她，可是我终于把她抛弃了。我害了她。我的确没有胆量。……我从前责备大哥同你没有胆量，现在我才晓得我也跟你们一样。我们是一个父母生的，在一个家庭里长大的，我们都没有胆量。……我恨我自己！……”他不能够再说下去。他急促地呼吸着，他觉得全身发热，热得快要燃烧了，他的心里似乎还有更多的话要倾吐出来，可是他的咽喉被什么东西堵塞了。他觉得他的心也颤抖起来。他挣脱了觉民的手，接连用拳头打自己的胸膛。觉民把他的手紧紧地捏住。他疯狂地跟觉民挣扎，他简直不明白自己在做些什么。他的脑子里什么都不存在了。他被一种激情支配着，在跟一种压迫他的力量斗争。他已经不再记得站在他面前的是他所爱的哥哥了。他的力气这个时候增加了许多，觉民几乎对付不了他，但是最后觉民终于把他推在路旁一株梅树旁边。他颓丧地靠着树干，张开口喘气。“你何苦来！”觉民涨红了脸，望着觉慧，怜惜地说。 “这个家，我不能够再住下去！……”觉慧停了半晌才说出一句话，这与其说是对觉民说的，不如说是对自己说的。他又埋下头去搓自己的手。 觉民的脸色变了。他想说话，但是并没有说出来。他把眼光时而放在觉慧的脸上，时而又放在梅林中间，这时正有一只喜鹊在树上叫。渐渐地他的眼睛发亮了，脸色也变得温和了，他的脸上浮出了笑容。这是含泪的笑。眼泪开始沿着眼角流下来。他说：“三弟，……你为什么不再像从前那样地相信我呢？从前任何事情你都跟我商量。我们所有的苦乐都是两个人分担。现在为什么就不可以像从前那样？……”</p><p class="bk-p">“不！我们两个都变了！”觉慧愤愤地说，“你有了你的爱情，我什么都失掉了。我们两个还可以分担什么呢？”他并不是故意说这样的话来伤害觉民的心，他不过随便发泄他的怨气。他觉得在他跟哥哥的中间隔着一个湿淋淋的尸体。 觉民抬起头，口一动，似乎要大声说话，但是马上又闭了嘴。他埋下头去，沉默了半晌，他再抬起头来，差不多用祈求的声音说：“三弟，我刚才向你认了错。你还不能原谅我吗？你看我现在后悔了！我们以后还是像从前那样地互相扶持，迈起大步往前走吧。”</p><p class="bk-p">“然而这又有什么用？现在太迟了！我不愿意往前走了，”觉慧似乎被解除了武装，他的愤怒已经消失了，他绝望地说。“你居然说这样的话？难道你为了鸣凤就放弃一切吗？这跟你平日的言行完全不符！”觉民责备道。“不，不是这样，”觉慧连忙辩解说。但是他又住了口，而且避开了觉民的探问的眼光。他慢慢地说：“不只是为了鸣凤。”过后他又愤激地说：“我对这种生活根本就厌倦了。”</p><p class="bk-p">“你还不配说这种话。你我都很年轻，都还不懂得生活，”觉民依旧关心地劝道。 “难道我们看见的不已经够多吗？等着吧，最近的将来一定还有更可怕的把戏！我敢说！”觉慧的脸又因愤怒而涨红了。“你总是这样激烈！事情已经过去了，还有什么办法？难道你就不想到将来？奇怪你居然忘记你平日常说的那几句话！”</p><p class="bk-p">“什么话？”</p><p class="bk-p">觉民并不直接答复他，却念道： “我是青年，我不是畸人，我不是愚人，我要给自己把幸福争过来。”</p><p class="bk-p">觉慧不作声了。他脸上的表情变化得很快，这表现出来他的内心的斗争是怎样地激烈。他皱紧眉头，然后微微地张开口加重语气地自语道：“我是青年。”他又愤愤地说：“我是青年！”过后他又怀疑似地慢声说：“我是青年？”又领悟似地说：“我是青年，”最后用坚决的声音说：“我是青年，不错，我是青年！”他一把抓住觉民的右手，注视着哥哥的脸。从这友爱的握手中，从这坚定的眼光中，觉民知道了弟弟心里想说的话。他也翻过手来还答觉慧的紧握。他们现在又互相了解了。 吃过午饭以后，觉民和觉慧在觉新夫妇的房里闲谈了一阵。觉民提议上街去散步，觉慧同意了。在路上他们谈着现在和将来，两个人都很兴奋，这半年来他们从没有谈过这么多的话。 天色阴暗，空中堆着好几片黑云。傍晚的空气很凉爽。清静的街巷中只有寥寥的几个行人，倒是几家公馆的门前聚了一些轿夫和仆人在闲谈。 他们走过了两三条街，在街口一所公馆门前砖墙上左右两边各挂了一块长方形木牌，黄底绿字，都是正楷。一边是“高克明大律师事务所”，另一边是“陈克家大律师事务所”。“我们怎么走到这儿来了？”觉民说。后来他们走进了一个僻静的巷子，巷子曲折，脚下是鹅卵石铺的路，穿皮鞋的脚走起来相当吃力。两边是不十分高的土墙，院子里高大的槐树把它们的枝叶伸到墙外。有一家墙内长了两株石榴树，可惜鲜艳的花朵已经落尽，只剩下一些在都市里憔悴了的淡红色的小石榴悬在绿叶丛生的树枝上。这一带是异常地清静，独院的小小的黑漆大门掩着，偶尔有一两个人进出。 “我们回去吧。天色不好，恐怕会下雨，”觉慧说，他注意到天空的黑云渐渐地聚拢了。 “嘘！不要响，”觉民急急地拉着弟弟的袖子，在他的耳边低声说，“你看。”</p><p class="bk-p">从前面一家独院里闪出来一个人影。这个人正向着他们走来，忽然抬起头看见了他们，马上掉转身走回那家独院里去，砰的一声关上了门。 “五爸！他在这儿干什么？”眼快的觉慧惊奇地低声说。 “为什么鬼鬼祟祟的，看见我们就跑开了？”</p><p class="bk-p">“不要响，我们走过去看看、那是什么地方，”觉民提醒弟弟说。 他们两个人放慢了脚步，轻手轻脚地走到那家独院的门前，用手轻轻地推门，推不动。他们静静地站着，想听出一点声音。里面似乎有脚步声，但是他们仔细听去却又听不见什么。两个人又抬起头朝这两扇油漆崭新的大门看去，才注意到那张贴在门上的红纸条：“金陵高寓”。 觉民吐了吐舌头，便含笑地拉着觉慧走了。 “奇怪，金陵高寓，不就是我们的家吗？”觉慧走出巷子，好奇地对觉民说。 “省城里金陵高家当然不止我们一家。……不过你注意到这些字是哪个写的？”</p><p class="bk-p">觉慧听见哥哥的问话感到奇怪，但是他忽然领悟了，便带笑答道：“不是五爸写的吗？是，一定是他写的，我认得出来。”</p><p class="bk-p">“不错，是他写的，”觉民点头说。但是他忽然换了惊疑的语调自问道：“那么为什么会贴在这儿呢？”</p><p class="bk-p">“因为这就是他的家，”觉慧恍然大笑道，他开始明白这一切了。 “他的家？……不是在我们公馆里头吗？”觉民不懂得这个意思，惊讶地问道。 “当然，他现在有两个家了。……我不久以前就听见高忠说起过，不过那个时候我并没有留心。现在才想起来了。……好，我们不久又有把戏看了！”</p><p class="bk-p">“我也明白了，不过家里的人恐怕还不晓得，”觉民带笑说。 “这个地方离三爸的律师事务所不远，三爸怎么会不晓得？我看总有一天会晓得的，横竖又有把戏给我们看了，”觉慧轻蔑地说，这时候他有了一种奇怪的感觉，他忽然觉得自己的道德的力量超过那个快要崩溃的空虚的大家庭之上，他并不以为这是夸张的想法。 “不好，下雨了，”觉民正要回答弟弟，忽然觉得一滴水落到他的额上，便惊惶地说，一面加速脚步往前面走。 “我们快点跑罢，大雨就要来了，”觉慧说了这句话，就开步跑起来。 不久大雨就落下来，等这两弟兄跑到家里，他们穿的洋布长衫已经湿透了。 “鸣凤，打脸水！”觉慧走到窗下，顺口叫出了这一声。他并不觉得说错了话。 “你还要叫鸣凤？她……”觉民说到这里忽然住了口。 觉慧回过头看了觉民一眼，也不回答什么，他的脸色马上变了。他换了语调颓唐地叫了两声“黄妈”，听见左上房里有人答应，他吩咐了“倒脸水”的话，便无精打采地走进自己的房间，懒洋洋地换了湿衣服，刚才冒雨跑回家的勇气完全消失了。 黄妈提了水壶来，看见他们成了这个样子，不免说了许多责备的话，自然这都是好心的责备。而且她差不多要流出眼泪地说了“要是前头太太还在，决不会让你们这样没有照料”的话；又说了“你们为了前头太太，应该好好保重自己的身体，不应该这样不爱惜”的话；又说了“我在这儿完全是为了你们，不然我已经早走了”的话；又说了“鸣凤现在没有了，以后就只有我一个人服侍你们，要是你们不爱惜身体，万一我也死了，不晓得再有哪个来尽心服侍你们”的话；又因为鸣凤的死，说了“如今这个公馆已经成了浑水，我实在不愿意住下去”的话。这些话都是很伤感的，他们两人的心事都被它们引起来了。 黄妈说得够了，看他们换好了衣服，才叹息一声，移动着她的小脚一拐一拐地走出房去。 觉慧走出房来，雨已经住了，空气十分新鲜，又没有一点热气。他在阶上立了片刻，把每间屋里的灯光望了望，就信步走出去。他在大厅上站着。从书房里送出来读书的声音。他虽然不曾留心去听，但是这些声音依旧断续地进了他的耳里。什么“为人子者居不主奥，坐不中席，行不中道，立不中门……”，这是觉英的声音；什么“五刑之属三千，而罪莫大于不孝。要君者无上，非圣人者无法，非孝者无亲……”，这是觉群的声音；什么“行莫回头，语莫掀唇，坐莫动膝，行莫摇裙……”，这是淑贞的声音。……他听不下去，便转身朝里面走回去，但是读书的声音还从后面追上来。他走了两步又站住了。他感到一阵心痛。他茫然地把周围看了看，他开始疑惑自己的眼睛，在他的眼前只是一些空虚的影子。耳边响着的也只是空虚的声音，他不知道自己究竟是在什么地方。……</p><p class="bk-p">“这就是他们的教育！”一个声音不客气地闯进了觉慧的耳朵，使他的脑子起了大的震动。他吃惊地掉过头看，原来觉民站在旁边。他一把抓住觉民的袖子，热烈地欢迎他的哥哥，好像在广大无人迹的沙漠里遇到了一个熟人。这个举动倒使觉民有点不了解了。两个人就这样默默地走进里面去，两个人，在这个广大的世界里的两颗孤寂的心。 “三少爷！”觉慧听见有人在叫他，声音是他很熟习的。他抬起头朝声音来的方向看去，在一株大松树后面鸣凤露出了她的笑脸，两颗漆黑的眼珠活泼地转动着，一只手在向他挥动。他连忙抛掷了手里的书，站起来向她跑去。 他快要跑到松树跟前，她忽然缩回了头和手，在树后面不见了。他的眼前闪过一个紫色的影子，接着耳边又响起沙沙的声音，显然是她踏着枯枝败叶逃了。然而他定眼看时，又迷失了她的去处。他正在惶惑间，又听见她的清脆的声音在右边响起来。他掉过头去看，那边依旧只露出一张脸，而且显得更美丽更丰满。等他再追过去时，这张脸又突然不见了，过了一些时候，才在另一个地方现出来。后来她的整个身子终于出现了，她正向着河边一条路跑去。他在后面追她。他很奇怪她今天穿了华丽的衣服，他从来没有看见她这样打扮过。 她跑得很快，那根轻松的辫子不停地左右飘动。她时时回过头来对他微笑。但是她总不肯站住，却拚命向着河边跑。他在后面大声唤她，要她站住，要她当心不要误坠入河里，因为她离河岸近了。可是他的话还不曾说完，她就突然跌倒在地上，而且在离河岸很近的地方。 觉慧吃惊地叫了一声，就不顾死活地跑过去。他到了她的身边，才看见她很舒适地仰卧在地上，头枕着两只手，脸上带着笑容，两只眼睛闲适地望着无云的青天。 “你跌伤了吗？”觉慧说，他俯下头去看她的脸。 她噗嗤地笑了一声，就站起来，牵着他的手到河边岩石上坐下。两人面对面地望着，下面白黄色的河水时时凶猛地拍打岩石脚。 “觉慧，”她握着他的手，唤他的名字。 他装做不听见的样子。她又叫了一声，他依旧不回答。 “你为什么不答应我？”她嗔怒地问道。 “你平时不是这样唤我的，”觉慧摇着头开玩笑地说。 “我现在不同了，”她得意地答道，“我不是你们的丫头了。 我也是一个小姐，跟琴小姐一样的。”</p><p class="bk-p">“真的？我怎么没有听见说过！”觉慧惊喜地说。 “但是现在你亲眼看见了。现在什么都不成问题了。我跟你是平等的了。你看见我父亲吗？”</p><p class="bk-p">“你父亲？我从来没有听说过你有父亲！”</p><p class="bk-p">“我父亲，他如今有了钱，他很久就想着我，到处访寻我的踪迹，后来才晓得我在你们公馆里头，正是你爷爷要把我送给冯家做姨太太的时候。他来找你母亲商量把我带走了，还是你母亲出的主意，把我的旧衣服丢在湖边，说是投水死了。……我就跟我父亲到这儿来。这是我父亲的花园。你不看见那座洋楼？我和我父亲就住在洋楼里面。现在我跟你中间再没有什么障碍了。我只问你现在还爱不爱我？”</p><p class="bk-p">觉慧随着她的手指去看那所西式楼房。他听见这句问话心里很高兴，但是他依旧装出顽皮的样子反问道：“爱你又怎样？不爱你又怎样？”</p><p class="bk-p">“倘若你还爱我，那么，你向我要求什么我都答应你，”她慢慢地说完这句话，脸上起了红云。 “真的？”他惊喜地问，“……”</p><p class="bk-p">“不要响，”她不等他的重要的话说出口，就用手势止住了他。“父亲在喊我！我去了，不要让父亲看见你才好。”她就把他留在岩石上，自己跳下去，走进树丛中不见了。觉慧痴痴地望着她的背影，似乎听见叫“凤儿”的声音，真是一个陌生的声音。 觉慧在那里等着，盼望她再来。虽然她并没有叫他等，但是他相信她一定会来，而且他不知道走哪条路出去。他连自己怎么会拿了一本书在人家的花园里躺着的事也不能够解释了。他等了许久。 忽然他的眼前又现出紫色的影子，他知道是她来了。这一次她不像先前那样地活泼了。她低下头，慢慢地走着，好像在思索一件重大的事情。 她上了岩石，依旧坐在他的对面。她垂着头悲声说：“我们的事情完了。”</p><p class="bk-p">他奇怪她的态度会变得这么快，便惊疑地问：“什么事情完了？”一面捧起她的脸来看。她的一对眼睛哭得红肿，脸上还有泪痕，方才看见的脸上的脂粉已经洗净了。原来她一直哭了这许久！ “你哭了！什么事使你哭得这样伤心？”他惶恐地问道。她的心事被他的话引起，她又哭起来。他极力安慰她。后来她的悲哀减轻了些，她才向他叙说她的事情：她的父亲要把她嫁给一个中年官吏，因为贪图多的聘金，同时还希望得到一官半职。她对父亲说自己已经看中了别人，无论如何除了那个人不嫁。然而父亲的决心是不能打消的。她就回到自己的房里痛哭了一场。她说完，又埋下头去哭。 觉慧觉得自己又落在深渊里面了。他记起来自己在这短短的一生中已经失去了不少的东西。他想，现在无论如何不能够让这个失而复得的少女再失去了。他一定要拉住她。 逃！这个字像火花似地忽然在他的脑子里亮了一下。他想，除了逃以外再没有别的路了，便把这个意思告诉她。 她很高兴地赞同这个计划，并且破涕为笑地说她有逃的办法。于是她跳下岩石，引着他走过曲折的小径，走到了凹入的一段河岸。柳树下锁着一只小船。她开了锁、两人急急地跳上船，荡起桨来。 “水大，小船很难划，要当心啊，”她对觉慧说，微微露出不安的样子。 “不要紧，我会当心。现在只有这条生路了，”觉慧这样答应着。 船动起来，向对岸驶去。起初船流得很平稳，很快。但是渐渐地风大了，浪也大了。一个浪打来，好像就要吞掉这只小船一般，小船颠簸得非常厉害。船愈往前进，河面愈宽。起初还看得见的对岸，却渐渐地退后了。他们两个依旧用力荡着桨，费了很大的力，小船还是在河中间颠簸，不能够停，也找不到一个避风的地方。一个浪起来，好像一座山似地把他们压倒了。接着顶上冒出来的白浪花又有力地向船上扫来。他们避得开就避，避不开就只有忍受。上身的衣服完全打湿了，他们还不得不时时保护着眼睛。一个浪过去了，他们连忙用力划几下，让船前进几步。第二个浪一来又把船打得一颠一簸，使它完全失掉了抵抗力。 “我看，这样划无论如何划不到对岸，”他绝望地说。 “可是除了这个就没有别的办法了，”她忧愁地说。 “你看，那是什么？”觉慧忽然掉过头看后面，惊恐地说。一只汽艇正开足了马力从后面追来。 “我父亲追来了，快划！”她的脸色马上变成了苍白，她用颤抖的声音说了这句话以后，就握紧桨拚命地划。小船在风浪中依旧走得很慢。汽艇却越来越近了。 一个浪从右边打过来，船身一动，几乎翻倒了。两个人连忙用力把船稳住，但是船依旧东飘西荡。后面响起了枪声。一颗子弹向小船射来。小船上面的两个人都埋下头躲避，子弹正从觉慧的头上飞过去，落在水里，马上被一个大浪吞掉了。 后面又放了一枪。这一次子弹来得低一点，刚刚落在觉慧的身边，接着一股浪花直往小船里射。小船往右边一侧，鸣凤的手一松，那把桨马上滑落在水里了，一瞬间就被波浪送到了远远的地方。鸣凤惊惶地叫了一声。 “你怎么了？”觉慧惊问道，一个大浪向他的脸上打来，他不觉咽了一口水。他还死死地握着桨，并不揩去脸上的水花。他用了极大的努力忍耐着，等他能够睁开眼睛看时，小船跟汽艇中间的距离更缩短了。那一条白的水痕挟着吵闹的响声直向他们奔来。 “我们还是划回去吧，”少女的脸色显得更苍白了，她一脸的水珠，就像是狼藉的泪花，头发散乱地贴在额上，她惊恐地说，“现在逃不掉了！还是让我回去吧，免得连累了你。我是不要紧的。只要我回去，他们就不会害你。”她说着，放声大哭起来。 觉慧不回答，只顾拚命地划船。可是他的力气已经用尽了。在对面她蒙了脸伤心地哭着，她的哭声割着他的心。前面是茫茫的一片白水，看不见岸边。后面是汽艇和它的响声和人的叫喊。浪似乎小了一点，但是他的两只手和一把桨也终于无法应付了。就在这种绝望的情形中他还是不顾一切地拚命挣扎。他只有一个念头：不要失掉她。 然而希望完全消失了。他的手已经不能够划动这只在风浪中颠簸的小船了。他只有等待灭亡的到来。他知道他一动手或者把身子一侧他就可以把船弄翻，他们两个就会一起葬身在水底。她不会再被人夺去了。可是他不能够想到让她死，他实在不能够忍受这个念头。于是他踌躇了。他停了桨，让波浪来决定他们的命运，或者等汽艇来追上他们。……</p><p class="bk-p">他很快地看见人把她抢到汽艇上去，他站起来救她。就在这一刹那小船翻了、而且破碎了。他不知道这件事情是怎样发生的。他仓卒间抓住一块木片飘浮在水上。他看见她在汽艇上被人抱着，挣扎不脱。她的眼睛还不住地朝他这里看。她向他伸出了两只手，她不住地挥动它们。她大声哭唤他的名字。他拚命地高声答应。他疯狂地唤她。他忘了自己地嘶声叫着，他把他的全部力量都放在叫声里面。然而汽艇已经掉头向归路走了。 波浪压住了她的声音，她的面影也开始模糊了。他眼睁睁地看着别人把她夺了去，而自己孤零零地飘浮在河上。没有人来救他。汽艇终于看不见了。远远的只有一线黑烟。黑烟里仿佛还现出她的绝望地挣扎的姿态。波浪的声音里也有她的悲惨的哀叫。河面是那样地宽。他觉得自己一点力量也没有了。水里好像有什么东西推他，拉他，他随时都会放开手。他的声音已经很微弱了，但是他还痴痴地唤着她的名字。那一线黑烟已经看不见了，但是他的眼睛还呆呆地望着汽艇驶去的地方。他的手渐渐地放松了那块木片。于是一个大浪卷来。眼前是无边的黑暗。……</p><p class="bk-p">他的梦醒了。波浪没有了，汽艇也没有了。他躺在铺凉席的床上，手里抓着薄被的一段，紧紧地压在胸膛上。他的心跳得很厉害。他仿佛已经死过了一次。他慢慢地拉开薄被。他听见自己的心跳。他觉得眼角还留着泪痕。从麻布帐子里他看见方桌上的清油灯发出半明半暗的灯光，屋子里显得死气沉沉。帐子内响着一只蚊子的哀鸣。窗外正落着雨，不知道已经落了多少时候了。雨滴在石板上就像滴在他的心上一样。他知道方才的一切只是一场梦。但是他还把它们记得很清楚，好像这些事真正发生过一般。他的心还很激动，他觉得有满腹的话要找一个人来听他诉说。他侧头去看睡在他身边的哥哥，哥哥正含笑地酣睡着。哥哥也许做着好梦吧。他把哥哥的脸看了好一会儿，随后又接连嘘了两三口气，然而过了一些时候，无名的悲哀又袭来了。</p><p class="bk-p">２９</p><p class="bk-p">--------------------------------------------------------------------------------</p><p class="bk-p">在高家，在这个大公馆里，鸣凤的死和婉儿的嫁很快地就被人忘记了，这两件同时发生的事情并没有给高家的生活带来什么影响。大家只知道少了两个婢女，主人们马上又买了新的来代替，绮霞代替了鸣凤，翠环代替了婉儿，在人的数目上来说，并没有什么变动。（绮霞是一个寄饭的丫头，她的家在乡下。翠环跟她的小姐淑英同岁，是死了唯一的亲人——父亲以后被人卖出来的。）在很短的时期中鸣凤的名字就没有人提起了。只有在喜儿、倩儿、黄妈和别的几个人的心中，这个名字还常常唤起一段痛苦的回忆。 觉慧从此也不再提鸣凤的名字，他好像把她完全忘掉了，可是在心里她还给他留下一个难治的伤痕。然而他也没有时间来悲悼她，因为在外面又发生了一件事情。 先前在《黎明周报》第六期出版以后，外面就流传着官厅要封禁周报的谣言。这个消息自然使觉慧一般人激动，但是他们并不十分注意它，因为他们还没有这种经验，而且他们不相信张军长会让他的部下这样做。第七期周报平安地出版了。订户的数目又有了新的增加。周报社的社址也已经租好。他们就在商业场楼上租了一间铺面，每天晚上社员们自由地到那里聚会，日里并不开门（星期日除外），所以连在商业场事务所服务的觉新也不知道觉慧常常到那里去。 商业场的主要营业是在楼下，楼上只有寥寥二三十家店铺，大部分的房屋都空着。周报社就孤单地立在一些空屋中间。每天，一到傍晚就有两三个青年学生来把铺板一一卸下，把电灯扭燃，并且把家具略略整理，十几分钟以后热闹的聚会开始了。每晚来的人并不多，常来的不过六七个，偶尔也有女的，譬如许倩如也来过两次。他们在这里并不开会，不过随便谈谈，而且话题是没有限制的，什么都谈，凡是在家里不便谈的话，他们都在这里毫无顾忌地畅谈着。他们有说有笑，这里好像是他们的俱乐部。 觉慧有时同觉民一起来。不过他并不是每晚都来，觉民来的次数更少。每个星期二晚上觉慧总要到周报社，因为周报的发稿期是星期三早晨，他们星期二晚上要在这里把稿件编好。张惠如和黄存仁都要来看稿。 第八期周报集稿的晚上，就是在鸣凤死后的第二天晚上，觉慧照例地到了周报社。他看见许倩如拿了一张报纸对几个朋友朗读。她读的是警察厅禁止女子剪发的布告。这个布告他已经见过了，听说是由一个前清秀才起稿的。可是就内容来说，不但思想上十分浅陋，连文字也不通顺。所以许倩如读一句，众人笑一声。 “真岂有此理，不晓得在说些什么！”倩如说着，恼怒地把报纸掷在地板上，然后在一把藤椅上坐下来。 “最好把它登在第八期周报的‘什么话’里头，”黄存仁笑着提议道。 “好！”许倩如第一个叫起来。 众人都赞成。不过张惠如又说应该写一篇文章把这个布告痛驳一番。这个意见众人也同意了。大家便推黄存仁写这篇文章，黄存仁却又推到觉慧的身上。觉慧因为自己心里正有满腹的牢骚要找个机会发泄，并不推辞就在书桌前坐下来。他取了一张稿纸拿起笔就写。 他先写了一个题目《读警厅禁止女子剪发的布告》，然后继续写下去，他时而把笔衔在口里一面翻看布告。众人都围了桌子站着看他写。他很快地就写完了。文章并不长，由他自己读了一遍，众人说还可以用，黄存仁又动笔改动了几个字，便决定编在第八期周报的第一版上面。只有吴京士，一个年纪较大而且比较谨慎的社员说过一句话：“这一下恐怕会把鼓打响了。”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
