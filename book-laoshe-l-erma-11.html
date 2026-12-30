@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二马 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">二马（第11页） · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-l-erma-10.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-laoshe-l-erma-12.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-l-erma.html">第 1 / 16 页</option><option value="book-laoshe-l-erma-2.html">第 2 / 16 页</option><option value="book-laoshe-l-erma-3.html">第 3 / 16 页</option><option value="book-laoshe-l-erma-4.html">第 4 / 16 页</option><option value="book-laoshe-l-erma-5.html">第 5 / 16 页</option><option value="book-laoshe-l-erma-6.html">第 6 / 16 页</option><option value="book-laoshe-l-erma-7.html">第 7 / 16 页</option><option value="book-laoshe-l-erma-8.html">第 8 / 16 页</option><option value="book-laoshe-l-erma-9.html">第 9 / 16 页</option><option value="book-laoshe-l-erma-10.html">第 10 / 16 页</option><option value="book-laoshe-l-erma-11.html" selected>第 11 / 16 页</option><option value="book-laoshe-l-erma-12.html">第 12 / 16 页</option><option value="book-laoshe-l-erma-13.html">第 13 / 16 页</option><option value="book-laoshe-l-erma-14.html">第 14 / 16 页</option><option value="book-laoshe-l-erma-15.html">第 15 / 16 页</option><option value="book-laoshe-l-erma-16.html">第 16 / 16 页</option></select>
+</div><div class="read-box"><p class="bk-p">好小子，马威，要强！”</p><p class="bk-p">马老先生点着头自己赞叹：“</p><p class="bk-p">可是，要强自管要强，别忘了我是你爸爸！”</p><p class="bk-p">窗外的大雾是由灰而深灰，而黄，而红。对面的房子已经完全看不见了。处处点着灯，可是处处的灯光，是似明似灭的，叫人的心里惊疑不定。街上卖煤的，干苦的吆唤，他的声音好象是就在窗外呢，他的身子和煤车可好象在另一世界呢。 “</p><p class="bk-p">算了吧！”</p><p class="bk-p">马老先生又坐在火旁：“</p><p class="bk-p">上铺子去也是挨说，老老实实的在这儿忍着吧！”</p><p class="bk-p">马老先生是伦敦第一个清闲的人。不论是伟人，是小人，自要有极强的意志往前干，他便可以做出点事业来。事业的大小虽然不同，可是那股坚强的心力与成功是一样的，全是可佩服的。最可耻的事是光摇旗呐喊，不干真事。只有意志不坚强的人，只有没主张而喜虚荣的人，才去做摇旗呐喊的事。这种事不但没有成功的可能，不但不足以使人们佩服，简直的连叫人一笑的价值都没有。可有在中国的外国人</p><p class="bk-p">——</p><p class="bk-p">有大炮，飞机，科学，知识，财力的洋鬼子</p><p class="bk-p">——</p><p class="bk-p">看着那群摇纸旗，喊正义，争会长，不念书的学生们笑？笑？不值得一笑！你们越不念书越好，越多摇纸旗越好。你们不念书，洋鬼子的知识便永远比你们高，你们的纸旗无论如何打不过老鬼的大炮。你们若是用小炮和鬼子的大炮碰一碰，老鬼子也许笑一笑。你们光是握着根小杆，杆上糊着张红纸，拿这张红纸来和大炮碰，老鬼子要笑一笑才怪呢！真正爱国的人不这么干！爱情是何等厉害的东西：性命，财产，都可以牺牲了，为一个女人牺牲了。然而，就是爱情也可以用坚强的意志胜过去。生命是复杂的，是多方面的：除了爱情，还有志愿，责任，事业</p><p class="bk-p">……。有福气的人可以由爱情的满足而达到他的志愿，履行他的责任，成全他的事业。没福气的人只好承认自己的恶运，回过头来看看自己的志愿，责任，事业。爱情是神圣的，不错，志愿，责任，事业也都是神圣的！因为不能亲一个樱桃小口，而把神圣的志愿，责任，事业全抛弃了，把金子做的生命虚掷了，这个人是小说中的英雄，而是社会上的罪人。实在的社会和小说是两件事。把纸旗子放下，去读书，去做事；和把失恋的悲号止住，看看自己的志愿，责任，事业，是今日中国</p><p class="bk-p">——</p><p class="bk-p">破碎的中国，破碎也还可爱的中国！——</p><p class="bk-p">的青年的两付好药！马威在中国的时候，也曾打过纸旗，随着人家呐喊；现在他看出来了：英国的强盛，大半是因为英国人不呐喊，而是低着头死干。英国人是最爱自由的，可是，奇怪，大学里的学生对于学校简直的没有发言权。英国人是最爱自由的，可是，奇怪，处处是有秩序的。几百万工人一齐罢工，会没放一枪，没死一个人。秩序和训练是强国的秘宝，马威看出来了。他心中忘不了玛力，可是他也看出来了：他要是为她颓丧起来，他们父子就非饿死不可！对于他的祖国是丝毫责任不能尽的！马威不是个傻子，他是个新青年，新青年最高的目的是为国家社会做点事。这个责任比什么也重要！为老中国丧了命，比为一个美女死了，要高上千万倍！为爱情牺牲只是在诗料上增加了一朵小花，为国家死是在中国史上加上极光明的一页！马威明白了这个！他的方法是简单的：以身体的劳动，抵制精神的抑郁。早晨起来先到公园去跑一个圈，有时候也摇半点来钟的船。头一天摇的时候，差一点把自己扣在船底下。刮风也出去跑，下雨也出去跑，跑过两三个礼拜，脸上已经有点红光儿。跑回来用凉水洗个澡，（现在温都太太已准他们用她的澡盆。）把周身上下搓个通红，颇象鱼店里的新鲜大海虾。洗完澡，下来吃早饭。玛力看他，他也看玛力。玛力说话，他也笑着对答。他知道她美，好，拿她当个美的小布人。“</p><p class="bk-p">你看不起我，我更看不起你！”</p><p class="bk-p">他自己心里说：“</p><p class="bk-p">你长得美呀，我要光荣，责任！美与光荣，责任，很难在天平上称一称的！哈哈！”</p><p class="bk-p">玛力看着他的脸红润润的，腕子上的筋骨也一天比一天粗实，眼睛分外的亮，倒故意的搭讪着向他套话。因为外国女人爱粗壮的小伙子。马威故意的跳动，吃完早饭，一跳三层楼梯，上楼去念书。在街上遇见她，只是把手一扬，一阵风似的走下去。 “</p><p class="bk-p">哈哈！有意思！我算出了口气！”</p><p class="bk-p">马威自己说。能在事事看出可笑的地方，生命就有趣多了。念完一两点钟的书，马威出门就跑，一直跑到铺子去，把李子荣出的主意，一一的实行出来。货物在圣诞前一个月到了伦敦，他和李子荣拚命的干：点缀门面，定价码，印说明书</p><p class="bk-p">……</p><p class="bk-p">整整的一天准干七点钟。王明川给办的货物，并不全是古玩；中国刺绣，中国玩艺儿，中国旧绣花的衣裳，全有。于是愿给亲友一点中国东西的老太婆们，也知道了马家铺子，今天买个小荷包，明天买把旧团扇。有的时候因为买这些零杂儿，也带手儿买点贵重的东西。货物刚清理好，李子荣就把老西门爵士运来，叫他捡好的挑。西门爵士歪着头整跟这两个小伙子转了半天；除了自己要买的磁器，还买了一件二十五镑钱的老中国绣花裙子，为是到圣诞节送给他的夫人。这半天就卖了一百五十多镑钱。 “</p><p class="bk-p">行了！老马！”</p><p class="bk-p">李子荣抓着头发说。 “</p><p class="bk-p">行了！老李！”</p><p class="bk-p">马威已经笑得说不出别的来。两人又商议了半天，怎么能叫行人看见他们的铺子。李子荣主张在胡同口安上个电灯，一明一灭的射出</p><p class="bk-p">“</p><p class="bk-p">买中国古玩</p><p class="bk-p">”</p><p class="bk-p">和</p><p class="bk-p">“</p><p class="bk-p">送中国东西</p><p class="bk-p">”，红光和绿光一前一后的交换着。少年人作事快，商议好，到第三天就安好了。他们一忙，隔壁那家古玩铺的掌柜的有点起毛。他向来知道老马是个不行的行货，净等着老马宣告歇业，他好把马家铺子吸收过来。现在一看这两个年青的弄得挺火炽，他决定非下手不可了，等马家铺子完全的立住脚可就不好办了。他光着秃脑袋，捧着大肚子，偷偷的把李子荣约出去吃了顿饭，透了点口话。李子荣笑着告诉他：“</p><p class="bk-p">你好好的去买瓶生发水，先把头发长出来再说。”</p><p class="bk-p">那个老掌柜的摸着秃脑袋笑开了，（英国人能有自己笑自己的好处。）也没再说别的。马老先生来了好几次，假装着给他们帮忙，其实专为给温都太太拿一两样细巧的小玩艺。他在屋里扯着四方步转，看看这个，又看看那个，摸着这个，又挪挪那个，偷偷看马威一眼，——</p><p class="bk-p">马威的大眼睛正钉着他呢！他轻轻咳嗽两声，把手塞在裤兜里，又扯着四方步转开了。等有买主进来的时候，他深深给人家鞠躬，鞠完躬，本想上前做一号买卖，显显自己的本领；那里知道，刚直起腰来，马威早已把照顾主儿领过去了。 “</p><p class="bk-p">要强！小孩子真成！可是别忘了我是你爸爸！”</p><p class="bk-p">马老先生自己叨唠着。圣诞前几天，买卖特别的忙。所卖的东西，十之八九是得包好了给买主送了去。马威和李子荣有时候打包裹打到夜里十点钟，有的送邮局，有的娇细的东西还得自己送去。于是李子荣告奋勇，到车铺赁了一辆破自行车，拚命飞跑各处送东西。马老先生一见李子荣骑着破车在汽车群中挤，便闭上眼替他祷告上帝。 “</p><p class="bk-p">告诉李子荣，”</p><p class="bk-p">马老先生对马威说：“</p><p class="bk-p">别那么飞跑呀！那是说着玩儿的呢！在汽车缝儿里挤出来挤进去！喝！别跟华盛顿学，他早晚是摔死！”</p><p class="bk-p">马威把父亲的善意告诉了李子荣，李子荣笑开了：“</p><p class="bk-p">谢谢马先生的好心！不要紧，我已经保险，多咱撞死，多咱保险公司赔我母亲五百镑钱！我告诉你，老马，由两个大汽车间夹挤出去，顶痛快的事了！要不是身上背着古玩，还能跑得更快呢！昨儿晚上和一群骑车的男女赛开了，我眼瞧着眉毛已经和一辆汽车的后背挨上了，你猜怎么着，我也不知道怎股劲儿，把车弄立起来了，车轮子和汽车挨了个亲儿。我，噗咚，跳下来了！那群男女扯着脖子给我喊了三个</p><p class="bk-p">‘</p><p class="bk-p">好儿！’</p><p class="bk-p">干！没错！”</p><p class="bk-p">马威把这些话告诉了父亲，马老先生没说什么，点着头叹息了两声。老马先生看马威这么忙，有一天晚上早早吃完晚饭又回铺子来了。 “</p><p class="bk-p">马威！”</p><p class="bk-p">老马先生进门就说：“</p><p class="bk-p">我非干点什么不可！我不会做生意，难道我还不会包包儿吗！我非帮着你不可！”</p><p class="bk-p">说着，他把烟荷包，烟袋放在桌上，拿过几张纸来，说：“</p><p class="bk-p">给我些容易包的东西！”</p><p class="bk-p">马威给了父亲些东西。马老先生把烟袋插在嘴里，鼻子耸耸着一点，看看纸的大小，又端详了东西的形状。包了半天，怎么也包不齐整。偷偷看李子荣一眼，李子荣已经包完好几个，包得是又齐又好看。其实李子荣只是一手按着东西，一手好象在纸上一切，哼，也不怎么纸那么听他的话；一切，正好平平正正的裹在东西上。马老先生也用手一切，忙着用绳儿捆，怪事，绳子结了个大疙瘩，纸角儿全在外面团团着，好象伊太太的头发。 “</p><p class="bk-p">瓦匠讲话，齐不齐，一把泥。就是他呀！”</p><p class="bk-p">马老先生好歹包好一包，双手捧着颠了一颠。又看了他们一眼，他们都偷偷的笑呢：“</p><p class="bk-p">你们不用笑！等你们老了的时候，就明白了！你们年青力壮，手脚多么灵便，我</p><p class="bk-p">——</p><p class="bk-p">老人了！”</p><p class="bk-p">说完了，双手捧着包儿，转了个圈儿，不知放在那里好。李子荣赶过来，接过去，叫马威贴签子，写姓名。马威接过去，顺手放在旁边了。 “</p><p class="bk-p">我的烟荷包呢？”</p><p class="bk-p">马老先生问。 “</p><p class="bk-p">没看见，在纸底下，也许。”</p><p class="bk-p">他们不约而同的说。老马先生把纸一张一张的都掀开，没有荷包。 “</p><p class="bk-p">你们不用管我，我会找！丢烟荷包，常有的事！”</p><p class="bk-p">屋里各处都找到了，找不着。 “</p><p class="bk-p">奇怪！越忙越出事，真他</p><p class="bk-p">——！”</p><p class="bk-p">一眼看见他刚包好的包儿了。一声没言语，把包儿打开，把烟荷包拿出来。 “</p><p class="bk-p">马威，我回家了！你们也别太晚了！”</p><p class="bk-p">他刚一出门，李子荣跳起多高，笑得都不是声儿了。马威笑得也把墨水瓶碰倒。 “</p><p class="bk-p">我告诉你，老李！我给父亲的那点东西，是没用的，谁也没买过。我准知道老头儿包不好。要不然我怎么把它放在一边，不往上贴签子呢！”</p><p class="bk-p">“</p><p class="bk-p">买东西，嘁，白饶，哈，烟荷包！嘁，哈，哈，哈，……”</p><p class="bk-p">两个青年直笑了一刻钟，或者还许多一点。圣诞节的前一天，伦敦热闹极了。男女老少好象一个没剩，全上了街啦。市场的东西好象是白舍，大嘟噜小挂的背着抱着；街上，除了巡警，简直看不见一个空手走道儿的。汽车和电车公司把车全放出来了，就是这么着，老太太们还挤不上车去，而且往往把筐儿里的东西挤滚了一街。邮差们全不用口袋了，另雇闲人推着小车子，挨家送包裹，在伦敦住的人，有的把节礼送出去，坐着汽车到乡下去过节。乡下的人，同时，坐着汽车上伦敦来玩几天，所以往乡下去的大道上，汽车也都挤满了。天阴得很沉，东风也挺冷，可是没人觉出来天是阴着，风是很凉。街上的铺子全是新安上的五彩电灯，把货物照得真是五光十色，都放着一股快活的光彩。处处悬着</p><p class="bk-p">“</p><p class="bk-p">圣诞老人</p><p class="bk-p">”，戴着大红风帽，抱着装满礼物的百宝囊。人们只顾着看东西了，忘了天色的黑暗。在人群里一挤便是一身热汗，谁也没工夫说：“</p><p class="bk-p">风很凉啊！”</p><p class="bk-p">人们把什么都忘了：政治，社会，官司，苦恼，意见，……</p><p class="bk-p">都忘了。人们全忽然的变成小孩子了，个个想给朋友点新东西，同时想得点好玩艺儿。人人看着分外的宽宏大量，人人看着完全的无忧无虑，只想吃点好的，喝些好的，有了富余还给穷人一点儿。这天晚上真好象是有个</p><p class="bk-p">“</p><p class="bk-p">救世主</p><p class="bk-p">”</p><p class="bk-p">要降生了，天下要四海兄弟的太平了。直到半夜铺子才关门，直到天亮汽车电车还在街上跑，车上还是挤满了人。胡同儿里也和大街一样的亮，家家点缀好圣诞树，至不济的也挂起几个小彩球。穷小孩子们唱着圣诞的古歌，挨门要钱。富家的小孩子，半夜还没睡，等着圣诞老人来送好东西。贫富是不同的，可是在今天都可以白得一点东西，把他们的小心儿喜欢的象刚降世的耶稣。教堂的钟声和歌声彻夜的在空中萦绕着，叫没有宗教思想的人们，也发生一种庄严而和美的情感。马老先生在十天以前便把节礼全买好送出去，因为买了存着，心里痒痒的慌。只有给温都母女的还在书房里搁着，温都太太告诉了他，非到圣诞不准拿出来。把礼物送出以后，天天盼着人家的回礼。邮差一拍门，他和拿破仑便争着往出跑。到圣诞的前两天，礼物都来了：伊牧师给他一本《圣经》，伊太太是一本《圣诗》，伊姑娘是一打手绢，伊少爷光是一个贺节片，虽然老马给保罗一匣吕宋烟。本来普通英国人送礼是一来一往的，保罗根本看不起中国人，所以故意的不还礼。老马本想把《圣经》《圣诗》和保罗的贺片全送回去，后来又改了主意： “</p><p class="bk-p">看着伊姑娘的面子，也别这么办！”</p><p class="bk-p">这几天简直的没到铺子去，因为那里没他下手的地方。照顾主儿来了，他只会给人家开门，鞠躬，送出去。虽然好几个老太婆都说： “</p><p class="bk-p">看那个老头儿多么规矩！多么和气！”</p><p class="bk-p">可是马先生的意见不是这么着了： “</p><p class="bk-p">你当是，作掌柜的光是为给人家开门吗！”</p><p class="bk-p">他自己叨唠着：“</p><p class="bk-p">我知道你成，可是别忘了，我是你爸爸！叫爸爸给人家开门，鞠躬！”</p><p class="bk-p">赌气子不上铺子去了！他自己闲着在街上溜达，看着男女老少都那么忙，心中有点难过：“</p><p class="bk-p">我要是在中国多么好！过年的时候，咱也是这么忙！在外国过节，无论人家是怎么喜欢，咱也觉不出快活来！盼着发财吧，发了财回国去过节！”</p><p class="bk-p">越看人家忙，心里越想家；越想家，人家越踩他的脚：“</p><p class="bk-p">回去吧，回去看看温都太太，帮帮她的忙。”</p><p class="bk-p">他慢条厮礼的回了家。温都太太正忙得小脚鸭儿朝了天，脑筋蹦着，小鼻子尖儿通红。打地毯，擦桌子，自炉口以至门环，凡有铜器的地方全见一见油。各屋的画儿上全悬上一枝冬青叶，单买了一把儿菊花供在丈夫的像片前面，客厅的电灯上还挂上两枝白相思豆儿。因为没有小孩儿，不便预备圣诞树，可是七八间屋子里总多少得点缀起来，有的地方是一串彩球，有的地方是两对小纸灯，里里外外看着都有点喜气。厨房里，灶上蒸着圣诞饽，烙着果馅点心，不时的还得看一眼，于是她楼上楼下象小燕儿似的乱飞。飞了一天，到晚上还要写贺节片，打点礼物，简直闹得往鼻子尖上拍粉的工夫都没有了。温都姑娘因为铺子里忙节，是早走晚回来，一点不能帮母亲的忙。拿破仑是楼上楼下乱跑，看着彩球叫唤几声，看着小灯笼又叫唤几声；乘着主母在别处的时候，还到厨房去偷一两个剥好的核挑吃。 “</p><p class="bk-p">温都太太！”</p><p class="bk-p">马老先生进门便叫：“</p><p class="bk-p">温都太太！我来给你帮忙，好不好？”</p><p class="bk-p">“</p><p class="bk-p">马先生，谢谢你！”</p><p class="bk-p">温都寡妇擦着小红鼻子说：“</p><p class="bk-p">你先把拿破仑带出去玩一会儿吧，它净在这儿搅乱我。”“</p><p class="bk-p">好啦，温都太太！拿破仑！这儿来！”</p><p class="bk-p">拉着小狗出去转了个圈儿，好在小孩子们没跟他捣乱，因为他们都疯着心过节，没工夫起哄。把狗拉回来，正走在门口儿，亚力山大来了。他抱着好些东西，一包一包的直顶到他的大红鼻子。他老远的便喊：“</p><p class="bk-p">老马！老马！把顶上头的那包拿下来，那是你的礼物！”</p><p class="bk-p">马老先生把包儿拿下来，拿破仑也凑过去闻了闻亚力山大的大脚。 “</p><p class="bk-p">老马！谢谢你的礼物！”</p><p class="bk-p">亚力山大嚷着说：“</p><p class="bk-p">怎么着，你上我那里过节去好不好？咱们痛痛快快的喝一回！”“</p><p class="bk-p">谢谢！谢谢！”</p><p class="bk-p">马老先生笑着说：“</p><p class="bk-p">我过节再去行不行？我已经答应了温都太太在家里凑热闹。”</p><p class="bk-p">“</p><p class="bk-p">哈哈！”</p><p class="bk-p">亚力山大往前走了两步，低声的说，两眼挤箍着：“</p><p class="bk-p">老马，看上小寡妇了！有你的！有你的！好，就这么办了，圣诞节后两天我在家等你，准来！再见！唉，别忙，把从底下数第四包抽出来，交给温都太太，替我给她道节喜。再见，老马！”</p><p class="bk-p">马老先生把包儿拿下来，亚力山大端着其余的包儿，开路鬼似的走下去了。 “</p><p class="bk-p">温都太太！”</p><p class="bk-p">马老先生又是进门就叫。 “</p><p class="bk-p">哈喽！”</p><p class="bk-p">温都太太在楼上扯着小尖嗓子喊。 “</p><p class="bk-p">我回来了，还给你带回点礼物来。”</p><p class="bk-p">几打疙疸，几打疙疸，温都太太一溜烟似的从楼上跑下来。 “</p><p class="bk-p">呕！”</p><p class="bk-p">她把包儿接过去，说：“</p><p class="bk-p">亚力山大给我的：我没东西给他，可怎么好！”</p><p class="bk-p">“</p><p class="bk-p">不要紧，我这儿还有一匣吕宋烟，包上，送给他，好啦！”</p><p class="bk-p">马老先生的笑眼钉着她的小红鼻子。 “</p><p class="bk-p">那赶情好！你多少钱买的，我照数给你。”</p><p class="bk-p">“</p><p class="bk-p">别提钱！”</p><p class="bk-p">老马先生还看着她的小红鼻子尖说：“</p><p class="bk-p">别提钱！大节下的，一匣吕宋烟，过的着，咱们过的多！是不是？”</p><p class="bk-p">温都太太笑着点了点头。老马把狗解开，上楼去拿那匣烟。圣诞的前一天，马威和李子荣忙到午后四点钟就忙完了。“</p><p class="bk-p">老李！上门哪！该玩玩去了！”</p><p class="bk-p">马威笑着说。“</p><p class="bk-p">好，关门！”</p><p class="bk-p">李子荣笑着回答。 “</p><p class="bk-p">门口的电灯也捻下去吧？”</p><p class="bk-p">“</p><p class="bk-p">捻下去，留着胡同口上的那个灯。”</p><p class="bk-p">“</p><p class="bk-p">老李，我得送你点礼物，你要什么？”</p><p class="bk-p">马威问。 “</p><p class="bk-p">马老先生已经给了我一双皮鞋，别再送了！”“</p><p class="bk-p">那是父亲的，我还非给你点东西不可，你替我们受这么大的累！”</p><p class="bk-p">“</p><p class="bk-p">我告诉你，老马，”</p><p class="bk-p">李子荣笑着说：“</p><p class="bk-p">咱们可不准闹客套！我帮助你，你天天可管我的饭呢！”</p><p class="bk-p">“</p><p class="bk-p">无论怎么说，非送你点东西不可。你要什么？”</p><p class="bk-p">马威问。李子荣抓了半天头发，没言语。 “</p><p class="bk-p">说话！老李！”</p><p class="bk-p">马威钉着问。 “</p><p class="bk-p">你要是非送礼不可呀，给我买个表吧。”</p><p class="bk-p">李子荣说着从衣袋里把他的破表掏出来，放在耳朵旁边摇了一摇：“</p><p class="bk-p">你看这个表，一高兴，一天快两点多钟。一不高兴，一天慢两点多钟。还外带着只有短针，没长针。好啦，你花几个先令给我买个新的吧！”</p><p class="bk-p">“</p><p class="bk-p">几个先令？老李！”</p><p class="bk-p">马威睁着大眼睛说：“</p><p class="bk-p">要买就得买好的！不用捣乱，咱们一块儿去买！走哇！”</p><p class="bk-p">马威扯着李子荣走，李子荣向来是什么事不怕，今天可有点退缩，脸上通红，不知道怎样才好。 “</p><p class="bk-p">别忙，你先等我把那辆破自行车送回去。”</p><p class="bk-p">“</p><p class="bk-p">咱们一块走，你骑上，我在后面站着。”</p><p class="bk-p">两个人上了车，忽忽悠悠的跑到车行还了车，清了账。出了车行，马威用力扯着李子荣，唯恐他抽空儿跑了。两个人走一会儿，站一会儿。走着也辩论，站着也辩论。马威主张到节送礼是该当的，李子荣说送礼不应花钱太多。马威说买东西就得要好的，李子荣说他的破表已经带了三年，实在没买好表的必要。马威越着急，眼睛瞪的越大，李子荣越着急，脸上越红。两个人从圣保罗教堂穿过贱卖街，到了贾灵十字街，由这里又穿过皮开得栗，到了瑞贞大街。见一个钟表铺，马威便要进去，李子荣是扯着马威就跑。 “</p><p class="bk-p">我说，老李，你这么着就不对了！”</p><p class="bk-p">马威有点真急了。“</p><p class="bk-p">你得答应我，买不过十个先令一个的表，不然我不叫你进去！”</p><p class="bk-p">李子荣也有点真急了。 “</p><p class="bk-p">就是吧！”</p><p class="bk-p">马威无法，只好答应了。在一家极大的钟表铺，买了一支十个先令的表。马威的脸羞的通红，李子荣一点不觉乎，把表放在袋儿里，挺着腰板好象兵马大元帅似的走出来。 “</p><p class="bk-p">老马！谢谢你！谢谢你！”</p><p class="bk-p">在铺子外面，李子荣拉住马威的手不放，连三并四的说：“</p><p class="bk-p">谢谢你！我可不给你买东西了！我可不给你买东西了！”</p><p class="bk-p">马威几乎落下泪来，没说什么，只是用力握了握李子荣的手。 “</p><p class="bk-p">老马，你把铺子里的钱都送到银行去了？”</p><p class="bk-p">“</p><p class="bk-p">都送去了！老李，你明天上那里玩去？”</p><p class="bk-p">“</p><p class="bk-p">我？”</p><p class="bk-p">李子荣摇了摇头。 “</p><p class="bk-p">你明天找我来，好不好？”</p><p class="bk-p">“</p><p class="bk-p">明天汽车电车都就开半天呀，出来不方便！”“</p><p class="bk-p">这么着，你后天来，咱们一块儿听戏去。忙了一节，难道还不玩一天！”</p><p class="bk-p">“</p><p class="bk-p">好啦，后天见吧！谢谢你！老马！”</p><p class="bk-p">李子荣又和马威拉了一回手，然后赶火车似的向人群里跑去了。马威看着李子荣，直到看不见他了，才慢慢的低着头回了家。天还是阴着，空中稀拉拉的飘着几片雪花。街上差不多没有什么人马了，男女老少都在家里庆祝圣诞。温都太太请了多瑞姑姑来过节，可是始终没有回信。直到圣诞早晨末一次邮递，才得着她的一封短简的信，和一包礼物。信中的意思是：和中国人在一块儿，生命是不安全的。圣诞是快乐享受的节气，似乎不应当自找恐怖与危险。温都太太看完信，有点不高兴，小嘴撅起多高。可是也难怪多瑞姑姑，普通的人谁不把</p><p class="bk-p">“</p><p class="bk-p">中国人</p><p class="bk-p">”</p><p class="bk-p">与</p><p class="bk-p">“</p><p class="bk-p">惨杀</p><p class="bk-p">”</p><p class="bk-p">联在一块儿说！她撅着小嘴把包儿打开，一双手织的毛线手套是给她的，一双肉色丝袜子是给玛力的。她把女儿叫来，母女批评了一回多瑞姑姑的礼物。玛力姑娘打扮得一朵鲜花似的，红嘴唇抹得深浅正合适，眉毛和眼毛也全打得黑黑的，笑涡四围用胭脂润润的拍红，恰象两朵娇羞的海棠花。温都太太看着女儿这么好看，心中又高了兴，把撅着的小嘴改成笑嘻嘻的，轻轻的在女儿的脑门上吻了一下。母女把多瑞姑姑的礼物收起去，开始忙着预备圣诞的大餐。煎炒的事儿全是温都太太的，玛力只伸着白手指头，离火远远的，剥点果仁，拿个碟子什么的。而且是随剥随吃，两个红笑涡一凸一凹的动，一会儿也没闲着。老马先生吃完早饭，在客厅里坐下抽烟，专等看看圣诞大餐到底是什么样儿。坐了没有一刻钟，叫温都太太给赶出了。 “</p><p class="bk-p">到书房去！”</p><p class="bk-p">她笑嘻嘻的说：“</p><p class="bk-p">回来咱们在这里吃饭。不听见铃声别下来，听见没有？”</p><p class="bk-p">老马先生知道英国妇女处处要逞强，有点什么好东西总要出其不意的拿出来，好叫人惊异叫好儿。他叼着烟袋笑嘻嘻的上楼了。 “</p><p class="bk-p">吃饭的时候，想着把礼物拿下来！”</p><p class="bk-p">温都姑娘帮着母亲说：“</p><p class="bk-p">马威呢？”</p><p class="bk-p">“</p><p class="bk-p">马威！马威！”</p><p class="bk-p">温都太太在楼下喊。 “</p><p class="bk-p">这儿哪，干什么？”</p><p class="bk-p">马威在楼上问。 “</p><p class="bk-p">不到吃饭的时候别进客厅，听见没有？”</p><p class="bk-p">“</p><p class="bk-p">好啦，我带拿破仑出去，绕个圈儿，好不好？”</p><p class="bk-p">马威跑下来问。 “</p><p class="bk-p">正好，走你们的！一点钟准吃饭，别晚了！”</p><p class="bk-p">温都太太把狗交给马威，轻轻的吻了狗耳朵一下。马威把狗带走。温都母女在楼下忙。马老先生一个人叼着烟袋，在书房里坐着。 “</p><p class="bk-p">圣诞节！应当到教会去看看！”</p><p class="bk-p">马老先生想：“</p><p class="bk-p">等明儿见了伊牧师的时候，也好有话说。……</p><p class="bk-p">伊牧师！大节下的给我本《圣经》；那怕你给我点小玩艺儿呢，到底有点过节的意味呀！一本《圣经》，我还能吃《圣经》，喝《圣经》！糊涂！”</p><p class="bk-p">马老先生决定不上教会了。拿出给温都母女买的节礼，打开包儿看了一遍。然后又照旧包好，包好之后，又嫌麻绳太粗，不好看；叼着烟袋到自己屋里去找，找了半天，找不着细绳子。回到书房，想了半天主意：“</p><p class="bk-p">对了！”</p><p class="bk-p">跑到马威的屋里去找红墨水，把绳子染红了，放在火旁边烤着。“</p><p class="bk-p">红颜色多么起眼，妇人们都爱红的！”</p><p class="bk-p">把绳子烤干，又把包儿捆好，放在桌儿上。然后把红墨水瓶送回去，还细细的看了马威的屋子一回：马威的小桌上已经摆满了书，马老先生也说不清他什么时候买的。墙上挂着李子荣的四寸小像片，头发乱篷蓬的，脸上挺俗气的笑着，马老先生向像片打了个嚏喷。床底下堆着箱子，靴子，还有一双冰鞋。“</p><p class="bk-p">这小孩子，什么也干，又学溜冰呢！冰上可有危险呀，回来告诉他，别再去溜冰！好，一下儿掉在冰窟窿里，说着玩儿的呢！”</p><p class="bk-p">马老先生回到书房，添上点煤，又坐下抽烟。 “</p><p class="bk-p">好象忘了点事儿，什么呢？”</p><p class="bk-p">他用烟袋敲着脑门想：“</p><p class="bk-p">什么呢？呕！忘了给哥哥的坟上送点鲜花去！晚了，晚了！今天圣诞，大家全歇工，街上准保买不到鲜花！人要是老了，可是糟糕！直想着，直想着，到底是忘了！……</p><p class="bk-p">盼着发财吧，把哥哥的灵运回去！盼着早早的回家吧！……</p><p class="bk-p">我要是和她</p><p class="bk-p">——</p><p class="bk-p">不！不！不！给马威娶个洋母亲，对不起人！娶她，再说，就不用打算回国了！不回国还成！……</p><p class="bk-p">可是洋太太们真好看！她不算一百成的好看，可是干净抹腻呢！对了，外国妇人是比中国娘们强，外国妇人就是没长着好脸子，至少有个好身体：腰儿是腰儿，腿儿是腿儿，白胸脯在外边露着，胳臂象小藕棒似的！……</p><p class="bk-p">啊！大圣诞的，别这么没出息！想点好的：回来也不是吃什么？大概是火鸡，没个吃头！可是，自要不给咱凉牛肉吃就得念佛！……”</p><p class="bk-p">烧鸡的味儿从门缝钻进一点来，怪香的；还有点白兰地酒味儿。“</p><p class="bk-p">啊，今儿还许有一盅半盅的喝呢！”</p><p class="bk-p">马老先生咽了口唾沫。马威拉着拿破仑在瑞贞公园绕了个大圈，直到十二点半钟才回来。把狗送到楼下，他上楼去洗手，换鞋，预备吃饭。“</p><p class="bk-p">马威！”</p><p class="bk-p">马老先生叫：“</p><p class="bk-p">上这儿来！”</p><p class="bk-p">马威换上新鞋进了书房。 “</p><p class="bk-p">马威！”</p><p class="bk-p">马老先生说：“</p><p class="bk-p">你看，咱们什么时候才能回国呢？”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
