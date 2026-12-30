@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老张的哲学 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">老张的哲学（第10页） · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-l-laozhang-9.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-laoshe-l-laozhang-11.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-l-laozhang.html">第 1 / 11 页</option><option value="book-laoshe-l-laozhang-2.html">第 2 / 11 页</option><option value="book-laoshe-l-laozhang-3.html">第 3 / 11 页</option><option value="book-laoshe-l-laozhang-4.html">第 4 / 11 页</option><option value="book-laoshe-l-laozhang-5.html">第 5 / 11 页</option><option value="book-laoshe-l-laozhang-6.html">第 6 / 11 页</option><option value="book-laoshe-l-laozhang-7.html">第 7 / 11 页</option><option value="book-laoshe-l-laozhang-8.html">第 8 / 11 页</option><option value="book-laoshe-l-laozhang-9.html">第 9 / 11 页</option><option value="book-laoshe-l-laozhang-10.html" selected>第 10 / 11 页</option><option value="book-laoshe-l-laozhang-11.html">第 11 / 11 页</option></select>
+</div><div class="read-box"><p class="bk-p">李静听着那两个妇人把她扶进去，由着她们把她放在一把椅子上，她象临刑的一个囚犯，挣扎着生命的末一刻。孙八着了慌，催老张去拿白糖水，万应锭，而老张只一味的笑。“不用慌，这是妇女的通病。”老张笑着对孙八说，然后又对李静说：“我说，别装着玩儿呀！老张花钱娶活的，可不要死鬼！”他哈哈的笑了一阵，好似半夜的枭啼。又向众人说：“诸位！过来赏识赏识，咱们比比谁的鸟儿漂亮！”</p><p class="bk-p">老张这样说着，孙八拿着一壶热水，四下里找茶碗，要给李静沏糖水。他上了大厅的第一层石阶，觉得背上被人推了一把，手中的水壶洒出许多热水。他回过头来看，立在后面的那个人，正四下看，象要找谁似的。孙八登时认清了那个人，跟着喊出来： “诸位！把他拦住！”</p><p class="bk-p">众人正在大厅内端详李静，听孙八喊，赶快的全回过头来：那个人拿着刀！男人们闭住了气，女人们拔起小脚一逗一逗的往大厅的套间跑。本来中国男女是爱和平而不喜战争的。 老张眼快，早认出王德，而王德也看见老张。两个人的眼光对到一点，老张搬起一把椅子就往外扔，王德闪过那张飞椅，两手握着刺刀的柄扑过老张去，老张往后退，把脚一点不客气的踏着那妇女们小尖蹄。妇女们一阵尖苦的叫喊，更提醒了老张，索兴倒退着，一手握着一个妇人当他的肉盾。 孙八乘王德的眼神注在屋内，猛的由上面一压王德的手腕，王德疯虎一般的往外夺手。众人们见孙八已经拿住王德的刀柄，立刻勇武百倍，七手八脚把王德拉倒。“小子！拿刀吓唬人吗！”老张把王德的刀拾起来，指着王德说。 “诸位！放开我！”王德瞪圆了眼睛，用力争夺，结果，众人更握紧了他一些。 “别松手，我就怕流血！”孙八向大众喊。 “诸位！老张放阎王账，强迫债主用女儿折债。他也算人吗！”王德喊。 “放阎王债？别和我借呀！娶妾？咱老张有这个福分！”老张搬起李静的脸，亲了一个嘴给大家看。李静昏过去了。“是啊！你小孩子吃什么吃不着的醋！”男女一齐的哈哈的笑起来。 孙八打算把王德交给巡警，老张不赞成，他打算把王德锁起来，晚间送到步军统领衙门，好如意的收拾他，因为在步军统领衙门老张有相识的人。孙八与老张正磋商这件事，茶房进来说： “孙八爷的喜车回来了！”</p><p class="bk-p">四十 “谁去搀新娘？”孙八跳起来，向那群女的问。 “八爷！”茶房说：“赶车的说，没有娶来！”“什么？”</p><p class="bk-p">“没有娶来！车到那里，街门锁着，院中毫无动静。和街坊打听，他们说昨天下半天还看见龙家父女，今天的事就不得而知了！”</p><p class="bk-p">“好！好！”孙八坐在台阶上，再也说不出话。“孙八！傻小子！你受了老张的骗！你昏了心！”王德说完，狂笑了一阵。 孙八好象觉悟了一些，伸手在衣袋中乱掏，半天，掏出老张给他的那张婚书。 “好！好！”孙八点着头把婚书递给老张看。 亲友渐渐的往外溜，尤其妇女们脑筋明敏，全一拐一拐的往外挪小脚。只剩下李山东和孙八至近的几个朋友依旧按着王德不放手。 “傻小子！你没长着手？打！”王德笑的都难听了！“八爷！”老张不慌不忙的从衣袋里也掏出一张纸来。“真的在这里，那张不中用！别急，慢慢的想办法！”“好！好！”孙八只会说这么一个字。 “傻小子！打他！”王德嚷。 孙八几把把那张婚书扯碎，又坐在地上，不住的，依旧的，说：“好！好！”</p><p class="bk-p">………</p><p class="bk-p">“我说，你往那里拉我？”</p><p class="bk-p">“跑到那里是那里，老头儿！”</p><p class="bk-p">“你要是这么跑，我可受不了，眼睛发晕！”</p><p class="bk-p">“闭上眼！老头儿！”</p><p class="bk-p">赵四拉着孙守备，比飞或者还快的由德胜门向庆和堂跑。“到啦！老头儿！”赵四的汗从手上往下流，头上自不用说，把孙守备搀下车来。“往里走！我一个人的老者！”</p><p class="bk-p">孙守备迷迷忽忽的，轧着四方步慢慢的往里走。赵四求一个赶马车的照应他的洋车，也跟着进来。 “老头儿！看！八爷在地上坐着！我不说瞎话罢！”孙守备可怒了！ “啊！小马！”——小马是孙八的乳名。“你敢瞒着我买人，你好大胆子！”</p><p class="bk-p">“小马胆子不小！”赵四说。“这里有个胆子更大的，老头儿！”赵四指着王德。 “这又是怎回事？”孙守备更莫明其妙了。 “我不是都告诉了你？这就是王德！”</p><p class="bk-p">“我叫小马说！”孙守备止住了赵四说话。 “对！小马你说！”赵四命令着孙八。 “叔父！我丢了脸！我这口气难忍！我娶不到媳妇，我也不能叫姓张的稳稳当当的快乐！”孙八一肚子糊涂气，见了叔父才发泄出来。 “傻小子！受了骗，不悔过，还要争锋呢！哈哈！”王德还是狂笑。 “你们放开他！”孙守备向握着王德的人们说。“别放！他要杀人！”孙八嚷。 这时候孙八的命令是大减价了，众人把王德放开，王德又是一阵傻笑。 “姓张的，”孙守备指着老张说：“你是文的，是武的？我老头子要斗一斗你这个地道土匪！”</p><p class="bk-p">老张微微的一笑：哲学家与土匪两名词相差够多远！“你老人家听明白了！”老张慢慢的陈说：“老龙骗了我。而不是我有意耍八爷！”</p><p class="bk-p">“姓龙的在那儿哪？”孙守备问。 赵四从腰带间摸出一个信封，双手递给孙守备。孙守备戴上花镜，双手颤着，看那封信：“孙八先生：老张买李静全出于强迫，不但他毁了一个好女子，他也要了李静的叔父的命。你我的事全是老张的诡计，我欠他的债，所以他叫我卖女还债。先生是真正的好人，一时受了他的欺弄，我不能把我的女儿送给先生以铸成先生的大错。至于来生的千余元，可否作为暂借，容日奉偿？现在我携女潜逃，如先生慨允所请，当携女登门叩谢，并商订还款办法。至于李静，先生能否设法救她，她是个无父无母的苦女子！……</p><p class="bk-p">龙树古启。”</p><p class="bk-p">孙守备看完，递给孙八，孙八结结巴巴的看了一过。“小马！你怎样？”</p><p class="bk-p">“我没主意！反正我的媳妇丢了，我也不能叫姓张的娶上！”</p><p class="bk-p">“老人家！老祖宗！”李静跪在地上央告孙守备：“发善心救救我！老张是骗人，是强迫我叔父！我不能跟他！我不能！我作牛作马，不能嫁他！老祖宗，你救人罢！！”</p><p class="bk-p">她几日流不出的眼泪一气贯下来，不能再说话！“姑娘！”孙守备受不住了，是有人心的都应当受不住！“你起来！我老命不要了，跟老张干干！”</p><p class="bk-p">“别这么着！老人家！”老张笑着说：“咱们是父一辈子一辈的好朋友！”</p><p class="bk-p">“谁跟你是朋友，骂谁的始祖！”孙守备起誓。 这太难以为情了，据普通人想。可是普通人怎能比哲学家呢，老张决不介意卤莽的言语，况且占便宜的永远是被骂的，而骂人者只是痛快痛快嘴呢！ “这么着，”老张假装的脸一红；说红就红，要白就白，这是我们哲学家老张夫子的保护色。“老人家你要是打算要这个姑娘，我双手奉送，别管我花多少钱买的！”</p><p class="bk-p">这样一说，你还不怒，还不避嫌疑！你一怒，一怕嫌疑，还不撒手不管；你一不管，姑娘不就是我的了吗！“你胡说！”孙守备真怒了，不然，老张怎算得了老张呢！ “我要救她，我不能叫一朵鲜花插在你这堆臭粪上！”</p><p class="bk-p">孙守备怒了，然而还说要救李静，这有些出乎老张意料之外；不要紧，看风转舵主意见多着呢！老张看了看自己的罗盘，又笑了一笑，然后说：“到底老人家有什么高见？咱听一听！”</p><p class="bk-p">“打——官——司！跟你打——官——司！”孙守备一字一字清清楚楚的说。 打官司？是中国人干的事吗？难道法厅，中国的法厅，是为打官司设的吗？别看孙守备激烈蹦跳的说，他心里明白自己的真意。他作过以军职兼民事的守备。打官司？笑话！真要人们认真的打官司，法官们早另谋生活去了。孙守备明白这个，那么老张能不明白？ “老人家！”老张笑着说：“你呢，年纪这么高了；我呢，我也四五十了，咱们应当找活道走，不用往牛犄角里钻。老人家，你大概明白我的话，打官司并不算什么希罕事！”“活路我有：李静交我带走，龙家的事我们另办，没你的事，你看怎样？”孙守备问老张。 要不是为折债，谁肯花几百元钱买个姑娘？“以人易钱”不过是经济上的通融！那么，有人给老张一千元，当然把李静再卖出去！退一步说，有人给李静还了债，当然也可以把她带走。虽然老张没赚着什么，可是到底不伤本呢！所以我们往清楚里看，老张并不是十分的恶人，他却是一位循着经济原则走的，他的头脑确是科学的。他的勇敢是稳稳当当的有经济上的立脚点；他的退步是一卒不伤平平安安的把全军维持住。他决不是怯懦，却是不卤莽！所不幸的是他的立脚点不十分雄厚稳健，所以他的进退之际不能不权衡轻重，看着有时候象不英武似的。果然他有十个银行，八个交易所，五个煤矿，你再看看他！可怜！老张没有那么好的基础！“资本厚则恶气豪”是不是一句恰对的评语，我不敢说，我只可怜老张的失败是经济的窘迫！ “我花钱买的姑娘，你凭什么带了走？”老张问。“给你钱我可以把她带走？”孙守备早就想到此处，也就是他老人家早就不想打官司的表示。 “自然！”</p><p class="bk-p">…………</p><p class="bk-p">四十一 人家十四岁的男女就结婚，一辈子生十六胎，你看着多了，不合乎优生学的原则了；可是人家有河不修，有空地不种树，一水一旱就死多少？十六胎？不多！况且人家还有，除了水旱，道德上，伦理上种种的妙用呢？童养媳妇偷吃半块豆腐干，打死！死了一个，没人管！借用一块利息钱的，到期不还，死罪！又死了一个，没人管！又死了一个，或是一群，没人管！你能生多少？十六个！好！生！二十六个也不多！没人管！没人管你生，没人管你死，岂非一篇绝妙的人口限制论！而且这样的学说在实行上，也看着热闹而有生气呢！ 老张明白这个，那有哲学家不明白这点道理的？花钱买姑娘，那比打死一个偷吃半块豆腐干的童养媳妇慈善多了，多的多！买了再卖，卖了再买，买了打死，死了一个再买两个，没人管！孙守备要管？好！拿钱来！ 孙守备呢？他也明白这个。钱到事成。不用想别的？打官司？法治国的人民不打官司！ 于是，老张拿着一卷银票，精精细细的搁在靠身的衣袋内（可惜人们胸上不长两个肉袋）。然后去到庆和堂的账房，把早晨摆的那两桌酒席，折到孙八的账上。又央告茶房把他的那几块红幛和南飞生送的喜联摘下来。把红幛和喜联一齐卷好，他问： “挂幛子的铁钩呢？”</p><p class="bk-p">“那是我们的！”茶房回答。“你要吗？一个铜子一个！”“那么，你们收着罢！再见！”</p><p class="bk-p">老张把红幛等夹在腋下出了庆和堂。走一步摸三回，恐怕银票从衣袋中落出来。一面摸一面想，越想越好笑，对自己说：“这群傻蛋！咱没伤什么！明天早晨上市，这几块红幛不卖一块两块的；这对喜联？没人要！好歹还不换两包火柴！……”他出了德胜门天已渐黑，远处的东西已看不甚清楚。 发财的人，走道看地；作诗的人，走路看天。老张是有志发财的，自然照例眼看地。他下了德胜门吊桥，上了东边的土路。眼前黑糊糊好象一个小钱包。他不敢用手去摸，怕是晚间出来寻食的刺猬；心里想到这里，脚不由的向前一踢。要是皮包当然是软的，这件东西也确是软的，然而一部分粘在他的鞋上——新鞋！“倒霉！妈的，不得人心的狗，欺侮你张太爷！”</p><p class="bk-p">他找了一块土松的地方，轻轻的磨鞋底。然后慌忙的往家里奔，怕黑夜里遇见路劫。他倚仗着上帝，财神，土地的联合保佑！平安到了家，一点东西没吃，只喝了一气凉水。把银票数了三四回，一张一张的慢慢的放在箱内，锁上，把钥匙放在衣袋内。然后倒在床上睡他的平安觉！ …………</p><p class="bk-p">孙守备叫赵四送王德回家，王德只是呆笑。赵四把王德用绳拦在洋车上，送他回家。 孙守备和李静坐了一辆马车回德胜门外。 李山东帮助孙八算清了账一同回家。李山东看着孙八进了门，然后折回铺子去。 孙八进了街门没话找话说：“小三，小四！还没睡哪？”“啊！爹回来了！你娶的小媳妇在那儿哪？给我瞧瞧！”小三说。 小四光着袜底下了地，扯住孙八向衣襟各处翻。然后问：“你把小媳妇藏在那儿啦？”他平日与孩子们玩耍的时候，“娶姑娘”，“送姐姐”，都是一些小布人，所以他以为他爹的小媳妇也是一尺来高的。 “别闹！别闹！你妈呢？”孙八问。 “妈在屋里哭哪！都是你这个坏爸爸，娶小媳妇，叫妈哭的象‘大妈虎子’似的！坏爸爸！”</p><p class="bk-p">四十二 庆和堂，孙、张办喜事的第二天，孙守备早晨起来去开街门。门儿一开，顺着门四脚朝天的倒进一个人来。“喝！我的老头！开门不听听外面有打呼的没有哇。”赵四爬起来笑着向孙守备行了一礼。 “赵四，你怎么这样淘气，不叫门，在这里睡觉！”孙守备也笑了。 “叫门！我顶着城门来的，天还没亮，怎能叫门？所以坐在这里，不觉的作上梦了。”</p><p class="bk-p">“进来！进来！”</p><p class="bk-p">赵四跟着孙守备进了外院的三间北屋，好象书斋，可是没有什么书籍。 “你该告诉我龙家父女的事了！”孙守备说。 “别忙！老头儿！给咱一碗热茶，门外睡的身上有些发僵！”孙守备给了赵四一碗热茶，赵四特卤特卤的一气喝完，舒展舒展了四肢，又拍了拍脑门。“得！寒气散尽，热心全来；老头儿咱要说了！”</p><p class="bk-p">“说你的！”</p><p class="bk-p">“龙树古欠老张的钱是真的。老张强迫老龙卖女儿还债是真的。八爷出一千多元买龙凤也是真的。只有龙树古卖女儿是假的。他不能卖他的女儿，可是老张的债是阎王债，耽搁一天，利钱重一天，所以他决定先还清老张，再和八爷央告，这是他的本意，据我看他不是坏人。”</p><p class="bk-p">“他们逃到那里去？”孙守备问。 “他们没逃，他们专等见八爷，或是你，老头！”“无须见我，你去和八爷说，叫龙树古写张字据分期还钱，不必要利息！你看这公道不公道？你办得明白吗？”“我明白！老头！别人的事我办的明白干脆，就是不明白咱自己的事！”</p><p class="bk-p">一阵敲门的声响，赵四跑出去：“找谁？我是赵四！这是孙老头的家！”</p><p class="bk-p">“四哥，我和我叔父来了！”</p><p class="bk-p">赵四并不问孙守备见他们不见，毫不怀疑的把他们领进来。快到屋门他才喊起来：“老头！有人来了！”</p><p class="bk-p">李老者扶着李静，慢慢的进屋里去，深深的向孙守备行了一礼，没有说什么。 “姑娘你好了？”孙守备问李静。 “我好了！叔父和我特来谢谢你的大惠，只是他与我不知道说什么好！”李静说。 “姑娘，不用说别的！我自己的女儿要是活着，现在比你大概大两三岁，也是你这么好看，这么规矩。她死了！我看见你就想起她！”孙守备看着李静，心中一阵酸痛，泪流下来了！李静不由的也哭了！ 赵四用脚尖走出去。他不怕打仗，只怕看人哭。“姑娘！”孙守备拭着泪说：“你们叔侄此后的生活怎样？”</p><p class="bk-p">李静看了看她的叔父，李老人微微向她摇了摇头。她不知道说什么好，不由的脸红了。 “孙老者！”李老人低声的说：“以往的事我们无可为报，也没有可说的，以后的事只看我们叔侄的命运罢！”“老先生！”孙守备很诚恳的对李老人说：“我明白你的高傲，现在呢，我决不是为你，自然也不是为我；我们年纪都老了，还希望什么不成？可是我们当为姑娘设想。怎样安置她是唯一的问题。”</p><p class="bk-p">李老人一声没言语，李静呆呆的看着两个老人，没有地方插嘴。 赵四只进来了，一边腋下夹着小三，那一边夹着小四，两个孩子用小手指头刺赵四的膈肢窝，赵四撇着大嘴哈哈的笑，两个孩子也笑的把脸涨红象娇嫩的红玫瑰花片。这是小三，小四头次见赵四，好象赵四有一种吸引力，能把孩子们的笑声吸引出来。赵四的脸在孩子们的小黑眼珠里是一团笑雾蒙着，无论怎么看也可爱，可笑。 赵四把两个孩子放在地下，孙八跟着也进来。孙八看看叔父，看看李静，脸上红了两阵，羞眉愧眼的坐下，连一声“辛苦”也忘了说。 “八爷！”孙守备对孙八说：“龙家的事我都告诉了赵四，你们快去办。”</p><p class="bk-p">“就是！”孙八点了点头。 李老人立起来，向孙家叔侄行了一礼，然后对孙老者说：“改天再谈”！ 李静扶着叔父慢慢走出来，孙家叔侄只送到院里。“这位老人颇文雅呢！”孙老者对他侄子说。 “就是！”孙八说。 “也很自尊！”赵四说。 “就是！”孙八又说。 “赵四！”孙守备向赵四说。“你自己的事怎样？”“事全是人家的，我永远没事！”赵四回答。 “你吃什么呢？”</p><p class="bk-p">“拉车！饿不死！人家不愿意去的买卖，咱拉！人家不敢打的大兵，咱敢！我倒不能饿死，只怕被人家打死；可是打死比饿死痛快！”赵四得意非常，发挥自己的心愿。跟着拍着嘴学蛤蚂叫唤，招的小三，小四跳起脚来笑。 “这么着，”孙守备说，“你真到过不去的时候，你找我来，我现在什么也不敢给你！”</p><p class="bk-p">“哼！老头儿！咱平生没求过人！我要来看你，是我有钱的时候！别的，不用说！老头儿！咱们心照罢！”“赵四！你是个好小子！八爷！你同赵四去办龙家的事罢！”“就是！叔父！”</p><p class="bk-p">“你别走！别走！”小三，小四拉着赵四不许他出门。“你们等着我！我去给你们拿小白老鼠去！这么小！”赵四用拇指控着食指的第一节比画着说。 小三，小四松了手，赵四一溜烟似的跑出去。四十三 王德自从被赵四送回家，昏昏沈沈的只是傻笑。饭也不吃，茶也不想，只整瓢的喝凉水。起初还扎挣着起来，过了两天头沈的象压着一块大石头，再也起不来。终日象在雾里飘着，闭上眼看见一个血淋淋的一颗人头在路上滚，睁开眼看见无数恶鬼东扯西拉的笑弄他！醒着喊：“静姐，不用害怕！ 刀！杀！”睡着喊：“老张！看刀！杀！人头！……”</p><p class="bk-p">王老夫妇着了慌，日夜轮流看着儿子；王夫人声声不住的咒骂李静，王老者到村中请了医生，医生诊视完毕，脉案写的是：“急气伤寒，宜以散气降毒法治之。”下了几味草药，生姜灯心为引。嘱咐王老者，把窗户关上，服药之后，加上两床棉被，手心见汗，就算见效。王老者一一的照办，不料王德的体质特别，药吃下去，汗也没出，气更大了：把两床棉被一脚踢下去，握着枕头，睁着血红的眼睛，说：“往那里跑，杀！”</p><p class="bk-p">医药不灵，第二步自然是求神，所谓“先科学后宗教”者是也。于是王夫人到西直门外娘娘庙烧香，许愿，求神方。神方下来，除香灰大葱胡用阴阳水服用之外，还有一首小诗：“万恶淫为首，百善孝当先。欲求邪气散，当求喜冲天。”</p><p class="bk-p">王夫人花了五个铜元的香资求娘娘庙的道士破说神方上的启示。道士说：“邪气缠身，妖狐作祟，龙凤姻缘，灾难自退！”</p><p class="bk-p">王夫人虽不通文理，可是专会听道士，女巫的隐语，因为自幼听惯，其中奥妙，不难猜度。于是她三步改作两步走，跑到家里和丈夫商议给儿子娶妻以冲邪气。王老者自然不敢故违神意，咬着牙除掉了三亩地，搭棚办喜事。为儿子成家，无法，虽然三亩地出手是不容易再买回来的！ 娶的是德胜门关外马贩子陈九的二女儿，真是能洗，能作，能操持家务！而且岁数也合适，今年她才二十七岁。由提亲到迎娶，共需四十八点钟。王家是等着新娘赶散邪气，陈家是还有四个姑娘待嫁，推出一个是一个，越快越不嫌快。 王德迷迷忽忽的被两个头上全戴着红石榴花的老妇人扶着，拜了天地入洞房。 果然，他一来二去的清醒过来。看见身边有个大姑娘，把他吓了一跳，喊起来：“妈！妈！快来！”</p><p class="bk-p">“来了！我的宝贝！你可知道叫‘妈’了！你个倾人的货！”王夫人看见儿子明白过来，又是哭又是笑。 “她是谁？”王德还是坐不起来，用手指着陈姑娘。“她！我的宝贝！不亏了她把你的邪气冲散，你就把我倾死了！”说着王夫人又落下泪来。“她是你的媳妇！”王德眼前一黑，喉中一阵发甜，一口鲜血喷在被子上，两眼紧闭，脸象黄蜡一般。 “我的宝贝！王德！王德！你可别要妈的命啊！王德！”王夫人哭成泪人儿一般，陈姑娘也立在一旁落泪，而不敢高声的哭，就是哭也不知道哭什么好。 王老者跑进来也吓呆了，只能安慰着他们说：“淤血吐出来就好了！去！沏白糖水，灌！”</p><p class="bk-p">王德慢慢的还醒过来，不知是糖水的功用，还是什么，他身体弱的起不来，半个多月才渐渐的坐起来。 拿水拿饭，以至于拿尿壶，陈姑娘本本分分的伺候王德。他起初还不理她，而她低声下气的作，一毫怨怒都没有。王德不由的心软起来，开始与她说活。王夫人听见小两口说话，心中笑的她自己也形容不出来。 家庭间要是没有真爱情，可以用魔术替代之！聪明的中国人的家庭制度永远不会衰败，因为他们都会耍魔术。包袱里，包袱面，无有夹带藏掖，说变就变，变！王德就是包袱底下的那只小白兔，那只小花耗子！至于她，陈姑娘，还不过是一个张半仙手指缝夹着的小红豆！及至他明白了他是小白兔，他还不能不承认他与她小红豆，同是魔术家的玩物；因为怜爱她，安慰她，谁叫同是被人耍的材料呢！你要恨她，离弃她，除了你真能战胜一切魔术家，她又何曾甘心在包袱和指缝之间活着呢！ 王德渐渐复了元气，家庭间倒也相安无事，他到前门外把行李取回来，又到报馆去看蓝先生，蓝先生依然不见他；于是他死心踏地的帮助父亲作地亩中的工作，不敢再冒险去进城找事。再说，现在他不是要为自己活着了，是要对妻子负责了，还敢冒昧着干吗？而浪子回头，青年必须经过一回野跑，好象兽之走圹。然后收心敛性的作父母的奴隶，正是王老夫妇所盼望的！ 对于李静，他没有忘她，然而不敢去见她，也不敢想她；他已有了女人，他应当对他已有的女人负责！他软弱？难道陈姑娘不可怜？因为她的可怜而牺牲了真的爱情？无法！谁叫你事前无勇，事后还有什么可说的！ 李静呢？听说王德结了婚，只有听着！她只有一天消瘦一天，这是她所能作到的，别的？……</p><p class="bk-p">四十四 “姑娘，你自己的事还要留心啊！你知道妇女一过了年青的时候，可就……”龙树古对龙凤说。 “我明白！父亲！不过，我立志等着李应！”龙凤很坚决的说。 “可是他到那里去？是生是死？全不得而知！就是他没死，为什么他一封信也不给你写，这是他爱你的表示吗？”“给我写信不写，爱我不爱，是他的事；我反正不能负他，我等着他！”</p><p class="bk-p">“那么你不上奉天去？”龙军官有些着急的样子。“我在这里等着他！”</p><p class="bk-p">“那就不对了，姑娘！奉天的工作是上帝的旨意！上帝选择咱们父女到奉天去，难道我们不服从他吗？”龙凤眼含着泪，没有回答。 “再说，”龙军官接着说：“上奉天并与等李应不冲突，你可以在奉天等他呀！我们的事是私的，上帝的事是公的，我们不能只顾自己而误了上帝的事业！”</p><p class="bk-p">“上帝的事业与人们的爱情有同样的重要！我知道李应什么时候回来，他回来而我走了，我们何年再能见面？父亲，你上奉天，我依旧在这里，难道你不放心？”</p><p class="bk-p">“我是不放心！自从你母亲死后，我寸刻离不开你！我要不为你，何苦受这些罪？”</p><p class="bk-p">他们父女全低着头落泪，待了半天，龙凤问：“要是我出嫁了，还能和父亲一处住吗？”</p><p class="bk-p">“那是另一回事，出嫁以前我不能离开你！姑娘别傲性，你再听一回父亲的话，那怕只此一回呢？”</p><p class="bk-p">怎样新的人也不会把旧势力铲除净尽，主张“非孝”的家庭革命者可以向父母宣战，然而他受不起父母的央告，软化；况且父母子女之间的爱情，有时候是不能以理智判断分析呢？龙凤无法！她明白什么是“爱”，可是她还脱不净那几千年传下来的“爱”的束缚——“爱”是子女对父母的孝敬！ 龙树古受华北救世军总部的委派，到奉天立支部宣扬福音，所以他们父女有这一场的小冲突。龙树古已与孙八说妥还债的办法，而到奉天去的原因的一个，听说是到奉天可以多挣几块钱。 龙凤的苦处已非她一颗珍珠似的心所能容了！她怀疑了她的父亲，到底他的一切设施，是不是为她？她把李应丢失了，设若李应没有走，她的父亲是否真意的把她给李应呢？她向来对于父亲非常亲爱，今日忽然改变？她真的爱李应，将来她的父亲要是迫她嫁别人呢？……她看不清楚，想也想不明白，她怀疑她的父亲，可是她还不敢不服从他。……教会中开欢送会，欢送龙家父女。祷告，唱诗循序作过，一位华北总会派来的军官致词，大意是：“信着上帝的支配，救世军布满全球；凭着我们的信力，驱逐一切魔鬼！去了私念，戴上上帝的衣帽；舍了生命，背起耶稣的苦架。牺牲了身体，寻求天国的乐趣！……这是龙家父女的责任……阿门！”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
