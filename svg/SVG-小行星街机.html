@@ -1,0 +1,714 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小行星 · 街机射击（方向键 / 空格）</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}svg.fullsvg{display:block;width:100vw!important;height:100vh!important;max-width:100vw!important;max-height:100vh!important}</style></head>
+<body><svg class="fullsvg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" style="background: #000;">
+  <defs>
+    <!-- Star field pattern -->
+    <pattern id="starField" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#000"/>
+      <circle cx="10" cy="20" r="0.5" fill="#fff" opacity="0.8"/>
+      <circle cx="25" cy="45" r="0.3" fill="#fff" opacity="0.6"/>
+      <circle cx="70" cy="15" r="0.4" fill="#fff" opacity="0.9"/>
+      <circle cx="85" cy="65" r="0.2" fill="#fff" opacity="0.7"/>
+      <circle cx="40" cy="80" r="0.3" fill="#fff" opacity="0.5"/>
+      <circle cx="60" cy="35" r="0.6" fill="#fff" opacity="0.8"/>
+      <circle cx="5" cy="75" r="0.2" fill="#fff" opacity="0.6"/>
+      <circle cx="90" cy="25" r="0.4" fill="#fff" opacity="0.7"/>
+    </pattern>
+    
+    <!-- Glow effect for bullets -->
+    <filter id="bulletGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Engine thrust effect -->
+    <filter id="thrustGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <script type="text/javascript"><![CDATA[
+    // Constants for better maintainability
+    const CONSTANTS = {
+      WORLD_WIDTH: 1200,
+      WORLD_HEIGHT: 800,
+      SHIP: {
+        SIZE: 10,
+        MAX_SPEED: 8,
+        ACCELERATION: 0.3,
+        FRICTION: 0.98,
+        ROTATION_SPEED: 0.15,
+        INVULNERABILITY_TIME: 120
+      },
+      BULLET: {
+        SPEED: 10,
+        LIFETIME: 60,
+        FIRE_RATE: 150,
+        RADIUS: 2
+      },
+      ASTEROID: {
+        LARGE_RADIUS: 40,
+        MEDIUM_RADIUS: 25,
+        SMALL_RADIUS: 15,
+        MAX_SPEED: 4,
+        SPAWN_BUFFER: 100
+      },
+      PARTICLE: {
+        THRUST_LIFETIME: 30,
+        EXPLOSION_LIFETIME: 50
+      },
+      SCORE: {
+        LARGE: 20,
+        MEDIUM: 50,
+        SMALL: 100
+      }
+    };
+
+    // Object pools for better memory management
+    const objectPools = {
+      bullets: [],
+      particles: [],
+      asteroids: []
+    };
+
+    // Game State
+    const game = {
+      ship: {
+        x: CONSTANTS.WORLD_WIDTH / 2,
+        y: CONSTANTS.WORLD_HEIGHT / 2,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        thrust: false,
+        invulnerable: 0
+      },
+      bullets: [],
+      asteroids: [],
+      particles: [],
+      keys: {},
+      score: 0,
+      lives: 3,
+      level: 1,
+      running: true,
+      gameStarted: false,
+      lastShotTime: 0
+    };
+
+    // Utility functions
+    const utils = {
+      wrapPosition(x, y) {
+        return {
+          x: ((x % CONSTANTS.WORLD_WIDTH) + CONSTANTS.WORLD_WIDTH) % CONSTANTS.WORLD_WIDTH,
+          y: ((y % CONSTANTS.WORLD_HEIGHT) + CONSTANTS.WORLD_HEIGHT) % CONSTANTS.WORLD_HEIGHT
+        };
+      },
+      
+      distance(x1, y1, x2, y2) {
+        const dx = x1 - x2;
+        const dy = y1 - y2;
+        return Math.sqrt(dx * dx + dy * dy);
+      },
+      
+      // Fast distance check without sqrt for collision detection
+      distanceSquared(x1, y1, x2, y2) {
+        const dx = x1 - x2;
+        const dy = y1 - y2;
+        return dx * dx + dy * dy;
+      },
+      
+      angle(x1, y1, x2, y2) {
+        return Math.atan2(y2 - y1, x2 - x1);
+      },
+      
+      clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      }
+    };
+
+    // Object pooling for better performance
+    const poolManager = {
+      getBullet() {
+        return objectPools.bullets.pop() || this.createBulletElement();
+      },
+      
+      returnBullet(element) {
+        element.style.display = 'none';
+        objectPools.bullets.push(element);
+      },
+      
+      getParticle() {
+        return objectPools.particles.pop() || this.createParticleElement();
+      },
+      
+      returnParticle(element) {
+        element.style.display = 'none';
+        objectPools.particles.push(element);
+      },
+      
+      createBulletElement() {
+        const bulletEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        bulletEl.setAttribute('r', CONSTANTS.BULLET.RADIUS);
+        bulletEl.setAttribute('fill', '#00ff00');
+        bulletEl.setAttribute('filter', 'url(#bulletGlow)');
+        document.getElementById('bullets').appendChild(bulletEl);
+        return bulletEl;
+      },
+      
+      createParticleElement() {
+        const particleEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        particleEl.setAttribute('r', '1');
+        particleEl.setAttribute('fill', '#ff6600');
+        particleEl.setAttribute('filter', 'url(#thrustGlow)');
+        document.getElementById('particles').appendChild(particleEl);
+        return particleEl;
+      }
+    };
+
+    // Initialize game
+    function initGame() {
+      createAsteroids(4 + game.level);
+      updateHUD();
+      gameLoop();
+    }
+    
+    // Create asteroids with better spawn logic
+    function createAsteroids(count) {
+      for (let i = 0; i < count; i++) {
+        createAsteroid('large');
+      }
+    }
+    
+    function createAsteroid(size, x, y) {
+      const radius = size === 'large' ? CONSTANTS.ASTEROID.LARGE_RADIUS : 
+                    size === 'medium' ? CONSTANTS.ASTEROID.MEDIUM_RADIUS : 
+                    CONSTANTS.ASTEROID.SMALL_RADIUS;
+      
+      let asteroidX, asteroidY;
+      
+      if (x !== undefined && y !== undefined) {
+        asteroidX = x;
+        asteroidY = y;
+      } else {
+        // Better spawn logic - ensure minimum distance from ship
+        do {
+          asteroidX = Math.random() * CONSTANTS.WORLD_WIDTH;
+          asteroidY = Math.random() * CONSTANTS.WORLD_HEIGHT;
+        } while (utils.distance(asteroidX, asteroidY, game.ship.x, game.ship.y) < CONSTANTS.ASTEROID.SPAWN_BUFFER);
+      }
+      
+      const asteroid = {
+        x: asteroidX,
+        y: asteroidY,
+        vx: (Math.random() - 0.5) * CONSTANTS.ASTEROID.MAX_SPEED,
+        vy: (Math.random() - 0.5) * CONSTANTS.ASTEROID.MAX_SPEED,
+        angle: Math.random() * Math.PI * 2,
+        rotation: (Math.random() - 0.5) * 0.1,
+        size: size,
+        radius: radius,
+        points: generateAsteroidShape(),
+        element: null
+      };
+      
+      const asteroidEl = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      asteroidEl.setAttribute('fill', 'none');
+      asteroidEl.setAttribute('stroke', '#888');
+      asteroidEl.setAttribute('stroke-width', '2');
+      asteroidEl.setAttribute('opacity', '0.9');
+      document.getElementById('asteroids').appendChild(asteroidEl);
+      
+      asteroid.element = asteroidEl;
+      game.asteroids.push(asteroid);
+    }
+    
+    function generateAsteroidShape() {
+      const points = [];
+      const numPoints = 8 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < numPoints; i++) {
+        const angle = (i / numPoints) * Math.PI * 2;
+        const radius = 0.7 + Math.random() * 0.6;
+        points.push({
+          x: Math.cos(angle) * radius,
+          y: Math.sin(angle) * radius
+        });
+      }
+      return points;
+    }
+
+    // Input handling with proper key state management
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      if (!game.keys[key]) { // Prevent key repeat
+        game.keys[key] = true;
+        
+        if (!game.gameStarted && key === ' ') {
+          game.gameStarted = true;
+          document.getElementById('startScreen').style.display = 'none';
+        }
+      }
+      e.preventDefault();
+    });
+
+    document.addEventListener('keyup', (e) => {
+      game.keys[e.key.toLowerCase()] = false;
+      e.preventDefault();
+    });
+
+    // Update ship with improved physics
+    function updateShip() {
+      if (!game.gameStarted) return;
+      
+      const ship = game.ship;
+      
+      // Rotation
+      if (game.keys['a'] || game.keys['arrowleft']) {
+        ship.angle -= CONSTANTS.SHIP.ROTATION_SPEED;
+      }
+      if (game.keys['d'] || game.keys['arrowright']) {
+        ship.angle += CONSTANTS.SHIP.ROTATION_SPEED;
+      }
+      
+      // Thrust with better physics
+      ship.thrust = game.keys['w'] || game.keys['arrowup'];
+      if (ship.thrust) {
+        const thrustX = Math.cos(ship.angle - Math.PI/2) * CONSTANTS.SHIP.ACCELERATION;
+        const thrustY = Math.sin(ship.angle - Math.PI/2) * CONSTANTS.SHIP.ACCELERATION;
+        
+        ship.vx += thrustX;
+        ship.vy += thrustY;
+        
+        // Create thrust particles with throttling
+        if (Math.random() < 0.3) { // Reduced particle frequency
+          createThrustParticle();
+        }
+      }
+      
+      // Apply friction
+      ship.vx *= CONSTANTS.SHIP.FRICTION;
+      ship.vy *= CONSTANTS.SHIP.FRICTION;
+      
+      // Limit speed
+      const speed = Math.sqrt(ship.vx * ship.vx + ship.vy * ship.vy);
+      if (speed > CONSTANTS.SHIP.MAX_SPEED) {
+        const factor = CONSTANTS.SHIP.MAX_SPEED / speed;
+        ship.vx *= factor;
+        ship.vy *= factor;
+      }
+      
+      // Update position
+      ship.x += ship.vx;
+      ship.y += ship.vy;
+      
+      // Wrap around screen
+      const wrapped = utils.wrapPosition(ship.x, ship.y);
+      ship.x = wrapped.x;
+      ship.y = wrapped.y;
+      
+      // Update invulnerability
+      if (ship.invulnerable > 0) {
+        ship.invulnerable--;
+      }
+      
+      // Shooting with proper timing
+      if (game.keys[' '] && canShoot()) {
+        shoot();
+      }
+    }
+    
+    function canShoot() {
+      return Date.now() - game.lastShotTime > CONSTANTS.BULLET.FIRE_RATE;
+    }
+    
+    function shoot() {
+      game.lastShotTime = Date.now();
+      
+      const ship = game.ship;
+      const bulletEl = poolManager.getBullet();
+      bulletEl.style.display = 'block';
+      
+      const bullet = {
+        x: ship.x + Math.cos(ship.angle - Math.PI/2) * 15,
+        y: ship.y + Math.sin(ship.angle - Math.PI/2) * 15,
+        vx: ship.vx + Math.cos(ship.angle - Math.PI/2) * CONSTANTS.BULLET.SPEED,
+        vy: ship.vy + Math.sin(ship.angle - Math.PI/2) * CONSTANTS.BULLET.SPEED,
+        lifetime: CONSTANTS.BULLET.LIFETIME,
+        element: bulletEl
+      };
+      
+      game.bullets.push(bullet);
+    }
+    
+    function createThrustParticle() {
+      const ship = game.ship;
+      const thrustAngle = ship.angle + Math.PI/2 + (Math.random() - 0.5) * 0.5;
+      
+      const particleEl = poolManager.getParticle();
+      particleEl.style.display = 'block';
+      
+      const particle = {
+        x: ship.x - Math.cos(ship.angle - Math.PI/2) * 15,
+        y: ship.y - Math.sin(ship.angle - Math.PI/2) * 15,
+        vx: Math.cos(thrustAngle) * (2 + Math.random() * 3),
+        vy: Math.sin(thrustAngle) * (2 + Math.random() * 3),
+        lifetime: CONSTANTS.PARTICLE.THRUST_LIFETIME,
+        element: particleEl
+      };
+      
+      game.particles.push(particle);
+    }
+    
+    // Optimized bullet update with reverse iteration
+    function updateBullets() {
+      for (let i = game.bullets.length - 1; i >= 0; i--) {
+        const bullet = game.bullets[i];
+        
+        bullet.x += bullet.vx;
+        bullet.y += bullet.vy;
+        bullet.lifetime--;
+        
+        // Wrap around screen
+        const wrapped = utils.wrapPosition(bullet.x, bullet.y);
+        bullet.x = wrapped.x;
+        bullet.y = wrapped.y;
+        
+        // Check collision with asteroids (optimized)
+        let hit = false;
+        for (let j = 0; j < game.asteroids.length; j++) {
+          const asteroid = game.asteroids[j];
+          const distSq = utils.distanceSquared(bullet.x, bullet.y, asteroid.x, asteroid.y);
+          const radiusSq = asteroid.radius * asteroid.radius;
+          
+          if (distSq < radiusSq) {
+            hit = true;
+            hitAsteroid(j, bullet.x, bullet.y);
+            break; // Exit early on hit
+          }
+        }
+        
+        // Remove bullet if hit or expired
+        if (hit || bullet.lifetime <= 0) {
+          poolManager.returnBullet(bullet.element);
+          game.bullets.splice(i, 1);
+        } else {
+          bullet.element.setAttribute('cx', bullet.x);
+          bullet.element.setAttribute('cy', bullet.y);
+        }
+      }
+    }
+    
+    function hitAsteroid(index, x, y) {
+      const asteroid = game.asteroids[index];
+      
+      // Score points
+      const points = asteroid.size === 'large' ? CONSTANTS.SCORE.LARGE : 
+                    asteroid.size === 'medium' ? CONSTANTS.SCORE.MEDIUM : 
+                    CONSTANTS.SCORE.SMALL;
+      game.score += points;
+      updateHUD();
+      
+      // Create explosion particles
+      createExplosion(asteroid.x, asteroid.y, asteroid.size);
+      
+      // Split asteroid
+      if (asteroid.size === 'large') {
+        for (let i = 0; i < 2; i++) {
+          createAsteroid('medium', 
+            asteroid.x + (Math.random() - 0.5) * 50, 
+            asteroid.y + (Math.random() - 0.5) * 50);
+        }
+      } else if (asteroid.size === 'medium') {
+        for (let i = 0; i < 2; i++) {
+          createAsteroid('small', 
+            asteroid.x + (Math.random() - 0.5) * 30, 
+            asteroid.y + (Math.random() - 0.5) * 30);
+        }
+      }
+      
+      // Remove original asteroid
+      asteroid.element.remove();
+      game.asteroids.splice(index, 1);
+      
+      // Check if level complete
+      if (game.asteroids.length === 0) {
+        game.level++;
+        setTimeout(() => {
+          createAsteroids(3 + game.level);
+        }, 1000);
+      }
+    }
+    
+    function createExplosion(x, y, size) {
+      const particleCount = size === 'large' ? 12 : size === 'medium' ? 8 : 6;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (i / particleCount) * Math.PI * 2;
+        const speed = 2 + Math.random() * 4;
+        
+        const particleEl = poolManager.getParticle();
+        particleEl.style.display = 'block';
+        particleEl.setAttribute('fill', '#ffff00');
+        particleEl.setAttribute('r', '2');
+        
+        const particle = {
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          lifetime: CONSTANTS.PARTICLE.EXPLOSION_LIFETIME,
+          element: particleEl
+        };
+        
+        game.particles.push(particle);
+      }
+    }
+    
+    // Optimized asteroid update
+    function updateAsteroids() {
+      for (let i = 0; i < game.asteroids.length; i++) {
+        const asteroid = game.asteroids[i];
+        
+        asteroid.x += asteroid.vx;
+        asteroid.y += asteroid.vy;
+        asteroid.angle += asteroid.rotation;
+        
+        // Wrap around screen
+        const wrapped = utils.wrapPosition(asteroid.x, asteroid.y);
+        asteroid.x = wrapped.x;
+        asteroid.y = wrapped.y;
+        
+        // Check collision with ship (optimized)
+        if (game.ship.invulnerable === 0) {
+          const distSq = utils.distanceSquared(asteroid.x, asteroid.y, game.ship.x, game.ship.y);
+          const radiusSq = (asteroid.radius + CONSTANTS.SHIP.SIZE) * (asteroid.radius + CONSTANTS.SHIP.SIZE);
+          
+          if (distSq < radiusSq) {
+            hitShip();
+          }
+        }
+        
+        // Update visual (batch DOM operations)
+        updateAsteroidVisual(asteroid);
+      }
+    }
+    
+    function updateAsteroidVisual(asteroid) {
+      const points = asteroid.points.map(p => {
+        const rotatedX = p.x * Math.cos(asteroid.angle) - p.y * Math.sin(asteroid.angle);
+        const rotatedY = p.x * Math.sin(asteroid.angle) + p.y * Math.cos(asteroid.angle);
+        return `${asteroid.x + rotatedX * asteroid.radius},${asteroid.y + rotatedY * asteroid.radius}`;
+      }).join(' ');
+      
+      asteroid.element.setAttribute('points', points);
+    }
+    
+    function hitShip() {
+      game.lives--;
+      game.ship.invulnerable = CONSTANTS.SHIP.INVULNERABILITY_TIME;
+      
+      // Create ship explosion
+      createExplosion(game.ship.x, game.ship.y, 'large');
+      
+      // Reset ship position and velocity
+      game.ship.x = CONSTANTS.WORLD_WIDTH / 2;
+      game.ship.y = CONSTANTS.WORLD_HEIGHT / 2;
+      game.ship.vx = 0;
+      game.ship.vy = 0;
+      game.ship.angle = 0;
+      
+      updateHUD();
+      
+      if (game.lives <= 0) {
+        gameOver();
+      }
+    }
+    
+    // Optimized particle update with reverse iteration
+    function updateParticles() {
+      for (let i = game.particles.length - 1; i >= 0; i--) {
+        const particle = game.particles[i];
+        
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.lifetime--;
+        
+        if (particle.lifetime <= 0) {
+          poolManager.returnParticle(particle.element);
+          game.particles.splice(i, 1);
+        } else {
+          particle.element.setAttribute('cx', particle.x);
+          particle.element.setAttribute('cy', particle.y);
+          particle.element.setAttribute('opacity', particle.lifetime / CONSTANTS.PARTICLE.EXPLOSION_LIFETIME);
+        }
+      }
+    }
+    
+    // Optimized ship rendering
+    function renderShip() {
+      if (!game.gameStarted) return;
+      
+      const ship = game.ship;
+      const shipEl = document.getElementById('ship');
+      const opacity = ship.invulnerable > 0 && Math.floor(ship.invulnerable / 10) % 2 ? 0.3 : 1;
+      
+      shipEl.setAttribute('transform', `translate(${ship.x}, ${ship.y}) rotate(${ship.angle * 180 / Math.PI})`);
+      shipEl.setAttribute('opacity', opacity);
+      
+      // Show/hide thrust with reduced flickering
+      const thrustEl = document.getElementById('thrust');
+      thrustEl.setAttribute('opacity', ship.thrust && Math.random() > 0.3 ? '1' : '0');
+    }
+    
+    function updateHUD() {
+      document.getElementById('scoreText').textContent = `Score: ${game.score}`;
+      document.getElementById('livesText').textContent = `Lives: ${game.lives}`;
+      document.getElementById('levelText').textContent = `Level: ${game.level}`;
+    }
+    
+    function gameOver() {
+      game.running = false;
+      const gameOverEl = document.getElementById('gameOverScreen');
+      gameOverEl.style.display = 'block';
+      document.getElementById('finalScore').textContent = game.score;
+    }
+    
+    function restartGame() {
+      // Reset game state
+      game.ship.x = CONSTANTS.WORLD_WIDTH / 2;
+      game.ship.y = CONSTANTS.WORLD_HEIGHT / 2;
+      game.ship.vx = 0;
+      game.ship.vy = 0;
+      game.ship.angle = 0;
+      game.ship.invulnerable = 0;
+      game.score = 0;
+      game.lives = 3;
+      game.level = 1;
+      game.running = true;
+      game.gameStarted = true;
+      
+      // Clear all objects efficiently
+      game.bullets.forEach(bullet => poolManager.returnBullet(bullet.element));
+      game.asteroids.forEach(asteroid => asteroid.element.remove());
+      game.particles.forEach(particle => poolManager.returnParticle(particle.element));
+      
+      game.bullets = [];
+      game.asteroids = [];
+      game.particles = [];
+      
+      // Hide screens
+      document.getElementById('gameOverScreen').style.display = 'none';
+      document.getElementById('startScreen').style.display = 'none';
+      
+      updateHUD();
+      createAsteroids(4);
+    }
+    
+    // Optimized game loop with delta time
+    let lastFrameTime = 0;
+    function gameLoop(currentTime) {
+      if (!game.running) return;
+      
+      const deltaTime = currentTime - lastFrameTime;
+      lastFrameTime = currentTime;
+      
+      // Skip frame if too much time has passed (tab switching)
+      if (deltaTime > 100) {
+        requestAnimationFrame(gameLoop);
+        return;
+      }
+      
+      updateShip();
+      updateBullets();
+      updateAsteroids();
+      updateParticles();
+      renderShip();
+      
+      requestAnimationFrame(gameLoop);
+    }
+    
+    // Start game
+    window.addEventListener('load', () => {
+      initGame();
+    });
+  ]]></script>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#starField)"/>
+  
+  <!-- Game Objects Container -->
+  <g id="gameWorld">
+    <!-- Asteroids -->
+    <g id="asteroids"></g>
+    
+    <!-- Bullets -->
+    <g id="bullets"></g>
+    
+    <!-- Particles -->
+    <g id="particles"></g>
+    
+    <!-- Ship -->
+    <g id="ship" transform="translate(600, 400)">
+      <!-- Ship body -->
+      <polygon points="0,-12 -8,10 0,6 8,10" fill="none" stroke="#00ff00" stroke-width="2"/>
+      <!-- Thrust -->
+      <polygon id="thrust" points="-3,10 0,20 3,10" fill="#ff6600" opacity="0" filter="url(#thrustGlow)"/>
+    </g>
+  </g>
+  
+  <!-- HUD -->
+  <g id="hud">
+    <!-- Score -->
+    <rect x="20" y="20" width="200" height="30" fill="#000" opacity="0.7" stroke="#00ff00" stroke-width="1"/>
+    <text id="scoreText" x="30" y="40" fill="#00ff00" font-family="monospace" font-size="16">Score: 0</text>
+    
+    <!-- Lives -->
+    <rect x="20" y="60" width="200" height="30" fill="#000" opacity="0.7" stroke="#00ff00" stroke-width="1"/>
+    <text id="livesText" x="30" y="80" fill="#00ff00" font-family="monospace" font-size="16">Lives: 3</text>
+    
+    <!-- Level -->
+    <rect x="20" y="100" width="200" height="30" fill="#000" opacity="0.7" stroke="#00ff00" stroke-width="1"/>
+    <text id="levelText" x="30" y="120" fill="#00ff00" font-family="monospace" font-size="16">Level: 1</text>
+  </g>
+  
+  <!-- Start Screen -->
+  <g id="startScreen">
+    <rect width="1200" height="800" fill="#000" opacity="0.8"/>
+    <text x="600" y="300" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="48" font-weight="bold">
+      ASTEROIDS
+    </text>
+    <text x="600" y="380" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="20">
+      Controls:
+    </text>
+    <text x="600" y="420" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="16">
+      A/D or ←/→ : Rotate
+    </text>
+    <text x="600" y="450" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="16">
+      W or ↑ : Thrust
+    </text>
+    <text x="600" y="480" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="16">
+      SPACE : Shoot
+    </text>
+    <text x="600" y="550" text-anchor="middle" fill="#ffff00" font-family="monospace" font-size="24">
+      Press SPACE to Start
+    </text>
+  </g>
+  
+  <!-- Game Over Screen -->
+  <g id="gameOverScreen" style="display: none;">
+    <rect width="1200" height="800" fill="#000" opacity="0.8"/>
+    <text x="600" y="300" text-anchor="middle" fill="#ff0000" font-family="monospace" font-size="48" font-weight="bold">
+      GAME OVER
+    </text>
+    <text x="600" y="380" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="24">
+      Final Score: <tspan id="finalScore">0</tspan>
+    </text>
+    <rect x="500" y="450" width="200" height="50" fill="none" stroke="#00ff00" stroke-width="2" onclick="restartGame()" style="cursor: pointer"/>
+    <text x="600" y="480" text-anchor="middle" fill="#00ff00" font-family="monospace" font-size="18" onclick="restartGame()" style="cursor: pointer">
+      Play Again
+    </text>
+  </g>
+</svg><div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 'Microsoft YaHei',sans-serif;color:rgba(128,128,128,.55);pointer-events:none;letter-spacing:.2px">单文件 SVG 互动 · 原创作者见文件名署名 · 仅作离线单文件整理 · 全屏即开</div></body></html>
