@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万花尺图案机 · 全屏互动</title>
+    <style>
+/**
+ * Spirograph 螺旋圖形 - 樣式表
+ * Web Toys #035
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050510;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    color: #fff;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#spirographCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 控制面板 */
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(5, 5, 20, 0.9);
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 260px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(100, 200, 255, 0.15);
+}
+
+.controls h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #00ccff, #ff66cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls h2 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.control-group label span {
+    color: #00ccff;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(100, 200, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ccff, #ff66cc);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 204, 255, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ccff, #ff66cc);
+    cursor: pointer;
+    border: none;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: #00ccff;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(10, 10, 30, 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #00ccff;
+}
+
+select option {
+    background: #0a0a1e;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#clearBtn {
+    background: linear-gradient(135deg, #664488, #886699);
+    color: #fff;
+}
+
+#clearBtn:hover {
+    box-shadow: 0 0 20px rgba(136, 102, 153, 0.5);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #00ccff, #0099cc);
+    color: #fff;
+}
+
+#pauseBtn:hover {
+    box-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+}
+
+#pauseBtn.paused {
+    background: linear-gradient(135deg, #ff6666, #cc3333);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.4;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 5, 20, 0.7);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+}
+
+.info-panel span {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-panel span span {
+    color: #00ccff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        top: auto;
+        bottom: 80px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 16px;
+    }
+
+    .info-panel {
+        bottom: 10px;
+    }
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1229) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="spirographCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <h1>Spirograph</h1>
+            <h2>螺旋圖形</h2>
+
+            <div class="control-group">
+                <label for="outerRadius">外圓半徑: <span id="outerRadiusValue">200</span></label>
+                <input type="range" id="outerRadius" min="100" max="300" value="200" step="10">
+            </div>
+
+            <div class="control-group">
+                <label for="innerRadius">內圓半徑: <span id="innerRadiusValue">80</span></label>
+                <input type="range" id="innerRadius" min="20" max="150" value="80" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="penOffset">筆偏移: <span id="penOffsetValue">60</span></label>
+                <input type="range" id="penOffset" min="10" max="120" value="60" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="speed">速度: <span id="speedValue">2</span></label>
+                <input type="range" id="speed" min="0.5" max="5" value="2" step="0.5">
+            </div>
+
+            <div class="control-group">
+                <label for="colorMode">顏色模式:</label>
+                <select id="colorMode">
+                    <option value="rainbow">彩虹</option>
+                    <option value="gradient">漸層</option>
+                    <option value="neon">霓虹</option>
+                    <option value="mono">單色</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="showGears">
+                    <input type="checkbox" id="showGears"> 顯示齒輪
+                </label>
+            </div>
+
+            <div class="button-group">
+                <button id="clearBtn">清除</button>
+                <button id="pauseBtn">暫停</button>
+            </div>
+
+            <p class="hint">調整參數創造獨特的螺旋圖形</p>
+        </div>
+
+        <!-- 資訊面板 -->
+        <div class="info-panel">
+            <span>角度: <span id="angleDisplay">0</span>°</span>
+            <span>迴圈: <span id="loopDisplay">0</span></span>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Spirograph 螺旋圖形
+ * Web Toys #035
+ *
+ * 基於齒輪原理的螺旋圖形生成器
+ *
+ * 技術重點：
+ * - 內擺線/外擺線數學公式
+ * - 齒輪動畫視覺化
+ * - 連續繪製軌跡
+ */
+
+// ==================== 畫布設定 ====================
+
+const canvas = document.getElementById('spirographCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== 配置參數 ====================
+
+let config = {
+    outerRadius: 200,  // R - 外圓（固定齒輪）半徑
+    innerRadius: 80,   // r - 內圓（滾動齒輪）半徑
+    penOffset: 60,     // d - 筆孔距離內圓圓心的距離
+    speed: 2,
+    colorMode: 'rainbow',
+    showGears: false
+};
+
+let angle = 0;
+let isPaused = false;
+let points = [];
+let centerX, centerY;
+let loopCount = 0;
+let prevX = null, prevY = null;
+
+// ==================== 顏色模式 ====================
+
+const colorModes = {
+    rainbow: (t) => `hsl(${t % 360}, 80%, 60%)`,
+    gradient: (t) => {
+        const h = 200 + Math.sin(t * 0.01) * 60;
+        return `hsl(${h}, 75%, 55%)`;
+    },
+    neon: (t) => {
+        const colors = ['#ff00ff', '#00ffff', '#ff00aa', '#00ff88'];
+        return colors[Math.floor(t * 0.02) % colors.length];
+    },
+    mono: () => '#00ccff'
+};
+
+// ==================== 螺旋圖形計算 ====================
+
+/**
+ * 計算內擺線座標
+ * x = (R-r) * cos(θ) + d * cos((R-r)/r * θ)
+ * y = (R-r) * sin(θ) - d * sin((R-r)/r * θ)
+ */
+function calculateHypotrochoid(t) {
+    const R = config.outerRadius;
+    const r = config.innerRadius;
+    const d = config.penOffset;
+
+    const diff = R - r;
+    const ratio = diff / r;
+
+    const x = diff * Math.cos(t) + d * Math.cos(ratio * t);
+    const y = diff * Math.sin(t) - d * Math.sin(ratio * t);
+
+    return { x: centerX + x, y: centerY + y };
+}
+
+/**
+ * 計算內圓圓心位置
+ */
+function getInnerCircleCenter(t) {
+    const R = config.outerRadius;
+    const r = config.innerRadius;
+    const diff = R - r;
+
+    return {
+        x: centerX + diff * Math.cos(t),
+        y: centerY + diff * Math.sin(t)
+    };
+}
+
+/**
+ * 計算筆尖位置相對於內圓
+ */
+function getPenPosition(t) {
+    const r = config.innerRadius;
+    const d = config.penOffset;
+    const R = config.outerRadius;
+    const diff = R - r;
+    const ratio = diff / r;
+
+    const innerCenter = getInnerCircleCenter(t);
+    const penAngle = -ratio * t;
+
+    return {
+        x: innerCenter.x + d * Math.cos(penAngle),
+        y: innerCenter.y + d * Math.sin(penAngle)
+    };
+}
+
+/**
+ * 計算完成一個完整圖案所需的角度
+ */
+function getFullCycleAngle() {
+    const R = config.outerRadius;
+    const r = config.innerRadius;
+    // 最小公倍數
+    const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+    const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+    return (lcm(R, r) / R) * Math.PI * 2;
+}
+
+// ==================== 繪製函數 ====================
+
+/**
+ * 繪製齒輪
+ */
+function drawGears(t) {
+    const R = config.outerRadius;
+    const r = config.innerRadius;
+    const innerCenter = getInnerCircleCenter(t);
+    const penPos = getPenPosition(t);
+
+    // 外圓（固定齒輪）
+    ctx.strokeStyle = 'rgba(100, 200, 255, 0.3)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 繪製外圓齒
+    const outerTeeth = Math.floor(R / 8);
+    for (let i = 0; i < outerTeeth; i++) {
+        const toothAngle = (i / outerTeeth) * Math.PI * 2;
+        const x = centerX + Math.cos(toothAngle) * (R + 5);
+        const y = centerY + Math.sin(toothAngle) * (R + 5);
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // 內圓（滾動齒輪）
+    ctx.strokeStyle = 'rgba(255, 100, 200, 0.5)';
+    ctx.beginPath();
+    ctx.arc(innerCenter.x, innerCenter.y, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 繪製內圓齒
+    const innerTeeth = Math.floor(r / 8);
+    const ratio = (R - r) / r;
+    for (let i = 0; i < innerTeeth; i++) {
+        const toothAngle = (i / innerTeeth) * Math.PI * 2 - ratio * t;
+        const x = innerCenter.x + Math.cos(toothAngle) * (r + 5);
+        const y = innerCenter.y + Math.sin(toothAngle) * (r + 5);
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // 筆臂
+    ctx.strokeStyle = 'rgba(255, 255, 100, 0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(innerCenter.x, innerCenter.y);
+    ctx.lineTo(penPos.x, penPos.y);
+    ctx.stroke();
+
+    // 內圓圓心
+    ctx.fillStyle = 'rgba(255, 100, 200, 0.8)';
+    ctx.beginPath();
+    ctx.arc(innerCenter.x, innerCenter.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 筆尖
+    ctx.fillStyle = '#ffff00';
+    ctx.beginPath();
+    ctx.arc(penPos.x, penPos.y, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(penPos.x, penPos.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+/**
+ * 繪製螺旋軌跡
+ */
+function drawSpirograph() {
+    const pos = calculateHypotrochoid(angle);
+    const colorFn = colorModes[config.colorMode];
+
+    if (prevX !== null && prevY !== null) {
+        ctx.strokeStyle = colorFn(angle * 30);
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(prevX, prevY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
+
+    prevX = pos.x;
+    prevY = pos.y;
+}
+
+/**
+ * 清除畫布
+ */
+function clearCanvas() {
+    ctx.fillStyle = '#050510';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    points = [];
+    prevX = null;
+    prevY = null;
+    angle = 0;
+    loopCount = 0;
+    updateInfo();
+}
+
+/**
+ * 更新資訊顯示
+ */
+function updateInfo() {
+    document.getElementById('angleDisplay').textContent = Math.round((angle * 180 / Math.PI) % 360);
+    document.getElementById('loopDisplay').textContent = loopCount;
+}
+
+// ==================== 動畫迴圈 ====================
+
+function animate() {
+    if (!isPaused) {
+        // 如果要顯示齒輪，先清除整個畫布並重繪軌跡
+        if (config.showGears) {
+            ctx.fillStyle = 'rgba(5, 5, 16, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // 繪製螺旋軌跡
+        const step = config.speed * 0.02;
+        for (let i = 0; i < 5; i++) {
+            drawSpirograph();
+            angle += step;
+        }
+
+        // 計算迴圈數
+        const fullCycle = getFullCycleAngle();
+        loopCount = Math.floor(angle / fullCycle);
+
+        // 更新資訊
+        updateInfo();
+
+        // 繪製齒輪（如果啟用）
+        if (config.showGears) {
+            drawGears(angle);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// ==================== 畫布大小調整 ====================
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    centerX = canvas.width / 2;
+    centerY = canvas.height / 2;
+    clearCanvas();
+}
+
+// ==================== 事件處理 ====================
+
+window.addEventListener('resize', resizeCanvas);
+
+document.getElementById('outerRadius').addEventListener('input', (e) => {
+    config.outerRadius = parseInt(e.target.value);
+    document.getElementById('outerRadiusValue').textContent = config.outerRadius;
+    clearCanvas();
+});
+
+document.getElementById('innerRadius').addEventListener('input', (e) => {
+    config.innerRadius = parseInt(e.target.value);
+    document.getElementById('innerRadiusValue').textContent = config.innerRadius;
+    clearCanvas();
+});
+
+document.getElementById('penOffset').addEventListener('input', (e) => {
+    config.penOffset = parseInt(e.target.value);
+    document.getElementById('penOffsetValue').textContent = config.penOffset;
+    clearCanvas();
+});
+
+document.getElementById('speed').addEventListener('input', (e) => {
+    config.speed = parseFloat(e.target.value);
+    document.getElementById('speedValue').textContent = config.speed;
+});
+
+document.getElementById('colorMode').addEventListener('change', (e) => {
+    config.colorMode = e.target.value;
+});
+
+document.getElementById('showGears').addEventListener('change', (e) => {
+    config.showGears = e.target.checked;
+});
+
+document.getElementById('clearBtn').addEventListener('click', clearCanvas);
+
+document.getElementById('pauseBtn').addEventListener('click', () => {
+    isPaused = !isPaused;
+    const btn = document.getElementById('pauseBtn');
+    btn.textContent = isPaused ? '繼續' : '暫停';
+    btn.classList.toggle('paused', isPaused);
+});
+
+// ==================== 啟動 ====================
+
+resizeCanvas();
+requestAnimationFrame(animate);
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
