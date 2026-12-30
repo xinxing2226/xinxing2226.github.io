@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Vortex Lab · XinxingStudio</title>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a2a3a, #0a1520); min-height: 100vh; color: #fff; }
+.container { max-width: 400px; margin: 0 auto; padding: 20px; }
+header { text-align: center; padding: 15px 0; }
+header h1 { font-size: 1.8rem; color: #26C6DA; }
+.subtitle { color: rgba(255,255,255,0.7); }
+.demo-area { background: rgba(255,255,255,0.05); border-radius: 15px; padding: 15px; }
+#canvas { width: 100%; height: 300px; border-radius: 10px; background: #0a1520; cursor: pointer; }
+#resetBtn { width: 100%; padding: 12px; margin-top: 15px; background: #26C6DA; border: none; border-radius: 8px; color: #333; cursor: pointer; font-weight: bold; }
+#resetBtn:hover { background: #00ACC1; }
+.info { text-align: center; padding: 15px; color: rgba(255,255,255,0.7); }
+footer { text-align: center; padding: 15px; color: rgba(255,255,255,0.5); }
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden}
+body{background:#000}
+.container{max-width:none!important;width:100vw;height:100vh;margin:0!important;padding:0!important}
+.container>header,.container>.info,.container>footer,.hint{display:none!important}
+.demo-area{width:100%!important;height:100%!important;flex:1;background:transparent!important;border-radius:0!important;padding:0!important;margin:0!important;position:relative}
+#canvas{width:100vw!important;height:100vh!important;border-radius:0!important;display:block;background:#000}
+#launchBtn,#addFishBtn,#resetBtn,#colorBtn{position:fixed!important;right:12px!important;bottom:10px!important;z-index:99999;width:auto!important;padding:6px 14px!important;margin:0!important;border:0!important;border-radius:99px!important;font:12px/1.2 "Microsoft YaHei",sans-serif!important;background:rgba(20,26,33,.55)!important;color:#e8eef4!important;cursor:pointer;opacity:.62}
+#launchBtn:hover,#addFishBtn:hover,#resetBtn:hover,#colorBtn:hover{opacity:1}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;z-index:99999;display:flex!important;gap:10px;align-items:center;background:rgba(20,26,33,.55);padding:8px 12px;border-radius:12px;flex-wrap:wrap}
+.controls label{color:#cfd8e0;font-size:12px}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>Fluid Dynamics</h1><p class="subtitle">流體動力學</p></header>
+        <div class="demo-area">
+            <canvas id="canvas"></canvas>
+            <button id="resetBtn">重置流場</button>
+        </div>
+        <div class="info">移動滑鼠擾動流體</div>
+        <footer><p>流體動力學 | Web Toy #940</p></footer>
+    </div>
+    <script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const gridSize = 10;
+const cols = Math.ceil(canvas.width / gridSize);
+const rows = Math.ceil(canvas.height / gridSize);
+
+let velocityX = [];
+let velocityY = [];
+let density = [];
+
+let mouseX = 0;
+let mouseY = 0;
+let lastMouseX = 0;
+let lastMouseY = 0;
+let time = 0;
+
+function init() {
+    velocityX = new Array(cols * rows).fill(0);
+    velocityY = new Array(cols * rows).fill(0);
+    density = new Array(cols * rows).fill(0);
+}
+
+function index(x, y) {
+    x = Math.max(0, Math.min(cols - 1, x));
+    y = Math.max(0, Math.min(rows - 1, y));
+    return y * cols + x;
+}
+
+function addForce(x, y, fx, fy, d) {
+    const i = index(Math.floor(x / gridSize), Math.floor(y / gridSize));
+    velocityX[i] += fx;
+    velocityY[i] += fy;
+    density[i] += d;
+}
+
+function diffuse() {
+    const newVX = [...velocityX];
+    const newVY = [...velocityY];
+    const newD = [...density];
+
+    for (let y = 1; y < rows - 1; y++) {
+        for (let x = 1; x < cols - 1; x++) {
+            const i = index(x, y);
+            const diffusion = 0.1;
+
+            newVX[i] = velocityX[i] + diffusion * (
+                velocityX[index(x-1, y)] + velocityX[index(x+1, y)] +
+                velocityX[index(x, y-1)] + velocityX[index(x, y+1)] -
+                4 * velocityX[i]
+            );
+
+            newVY[i] = velocityY[i] + diffusion * (
+                velocityY[index(x-1, y)] + velocityY[index(x+1, y)] +
+                velocityY[index(x, y-1)] + velocityY[index(x, y+1)] -
+                4 * velocityY[i]
+            );
+
+            newD[i] = density[i] + diffusion * (
+                density[index(x-1, y)] + density[index(x+1, y)] +
+                density[index(x, y-1)] + density[index(x, y+1)] -
+                4 * density[i]
+            );
+
+            newVX[i] *= 0.99;
+            newVY[i] *= 0.99;
+            newD[i] *= 0.98;
+        }
+    }
+
+    velocityX = newVX;
+    velocityY = newVY;
+    density = newD;
+}
+
+function draw() {
+    ctx.fillStyle = '#0a1520';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+            const i = index(x, y);
+            const d = Math.min(1, Math.abs(density[i]));
+
+            if (d > 0.01) {
+                const vx = velocityX[i];
+                const vy = velocityY[i];
+                const speed = Math.sqrt(vx * vx + vy * vy);
+                const hue = 180 + speed * 50;
+
+                ctx.fillStyle = `hsla(${hue}, 80%, 50%, ${d})`;
+                ctx.fillRect(x * gridSize, y * gridSize, gridSize, gridSize);
+            }
+        }
+    }
+
+    ctx.strokeStyle = 'rgba(38, 198, 218, 0.3)';
+    ctx.lineWidth = 1;
+
+    for (let y = 0; y < rows; y += 3) {
+        for (let x = 0; x < cols; x += 3) {
+            const i = index(x, y);
+            const vx = velocityX[i] * 5;
+            const vy = velocityY[i] * 5;
+
+            if (Math.abs(vx) > 0.1 || Math.abs(vy) > 0.1) {
+                const cx = x * gridSize + gridSize / 2;
+                const cy = y * gridSize + gridSize / 2;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + vx, cy + vy);
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function drawInfo() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    ctx.fillRect(10, 10, 100, 30);
+
+    ctx.fillStyle = '#26C6DA';
+    ctx.font = '11px Arial';
+    ctx.fillText('流體模擬', 20, 28);
+}
+
+function animate() {
+    time++;
+
+    const dx = mouseX - lastMouseX;
+    const dy = mouseY - lastMouseY;
+
+    if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        addForce(mouseX, mouseY, dx * 0.5, dy * 0.5, Math.sqrt(dx*dx + dy*dy) * 0.1);
+    }
+
+    lastMouseX = mouseX;
+    lastMouseY = mouseY;
+
+    diffuse();
+    draw();
+    drawInfo();
+
+    requestAnimationFrame(animate);
+}
+
+canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
+    mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
+});
+
+canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+    for (let i = 0; i < 10; i++) {
+        const angle = (i / 10) * Math.PI * 2;
+        addForce(x, y, Math.cos(angle) * 3, Math.sin(angle) * 3, 1);
+    }
+});
+
+document.getElementById('resetBtn').addEventListener('click', init);
+
+init();
+animate();
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:9999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
