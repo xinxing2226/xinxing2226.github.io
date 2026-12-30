@@ -1,0 +1,663 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Missile Command · XinxingStudio</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}svg.fullsvg{display:block;width:100vw!important;height:100vh!important;max-width:100vw!important;max-height:100vh!important}</style></head>
+<body><svg class="fullsvg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" style="background: #000;">
+  <defs>
+    <!-- Star field background -->
+    <pattern id="starField" x="0" y="0" width="120" height="100" patternUnits="userSpaceOnUse">
+      <rect width="120" height="100" fill="#000"/>
+      <circle cx="15" cy="25" r="0.3" fill="#fff" opacity="0.8"/>
+      <circle cx="45" cy="60" r="0.2" fill="#fff" opacity="0.6"/>
+      <circle cx="85" cy="30" r="0.4" fill="#fff" opacity="0.9"/>
+      <circle cx="25" cy="75" r="0.2" fill="#fff" opacity="0.7"/>
+      <circle cx="105" cy="15" r="0.3" fill="#fff" opacity="0.5"/>
+      <circle cx="70" cy="85" r="0.2" fill="#fff" opacity="0.8"/>
+      <circle cx="95" cy="55" r="0.3" fill="#fff" opacity="0.6"/>
+      <circle cx="35" cy="40" r="0.2" fill="#fff" opacity="0.7"/>
+    </pattern>
+    
+    <!-- Explosion gradient -->
+    <radialGradient id="explosionGrad">
+      <stop offset="0%" style="stop-color:#ffff00;stop-opacity:1"/>
+      <stop offset="30%" style="stop-color:#ff6600;stop-opacity:0.8"/>
+      <stop offset="70%" style="stop-color:#ff0000;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#000;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- City building gradient -->
+    <linearGradient id="cityGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#444"/>
+      <stop offset="100%" style="stop-color:#222"/>
+    </linearGradient>
+    
+    <!-- Missile base gradient -->
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a4"/>
+      <stop offset="100%" style="stop-color:#062"/>
+    </linearGradient>
+    
+    <!-- Glow effect for missiles -->
+    <filter id="missileGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <script type="text/javascript"><![CDATA[
+    // Game constants
+    const GAME = {
+      WIDTH: 1200,
+      HEIGHT: 800,
+      GROUND_Y: 720,
+      MISSILE_SPEED: 2,
+      DEFENSE_SPEED: 8,
+      EXPLOSION_RADIUS: 60,
+      CHAIN_DISTANCE: 80,
+      CITY_COUNT: 6,
+      BASE_COUNT: 3,
+      WAVE_MISSILES: [8, 12, 16, 20, 24, 28, 32, 36, 40, 45]
+    };
+
+    // Game state
+    const game = {
+      cities: [],
+      bases: [],
+      enemyMissiles: [],
+      defenseMissiles: [],
+      explosions: [],
+      particles: [],
+      score: 0,
+      wave: 1,
+      running: true,
+      started: false,
+      mouseX: 0,
+      mouseY: 0,
+      selectedBase: 0,
+      gameOver: false
+    };
+
+    // Object pools for performance
+    const pools = {
+      missiles: [],
+      particles: [],
+      getMissile() {
+        return this.missiles.pop() || this.createMissile();
+      },
+      getParticle() {
+        return this.particles.pop() || this.createParticle();
+      },
+      returnMissile(el) {
+        el.style.display = 'none';
+        this.missiles.push(el);
+      },
+      returnParticle(el) {
+        el.style.display = 'none';
+        this.particles.push(el);
+      },
+      createMissile() {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        el.setAttribute('r', '3');
+        el.setAttribute('filter', 'url(#missileGlow)');
+        document.getElementById('missiles').appendChild(el);
+        return el;
+      },
+      createParticle() {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        el.setAttribute('r', '1');
+        document.getElementById('particles').appendChild(el);
+        return el;
+      }
+    };
+
+    // Initialize game
+    function init() {
+      setupCities();
+      setupBases();
+      setupEventListeners();
+      updateHUD();
+      gameLoop();
+    }
+
+    function setupCities() {
+      const cityWidth = GAME.WIDTH / (GAME.CITY_COUNT + GAME.BASE_COUNT + 1);
+      for (let i = 0; i < GAME.CITY_COUNT; i++) {
+        const baseIndex = Math.floor(i / 2);
+        const offset = i >= 4 ? 1 : 0; // Skip middle base position
+        const x = cityWidth * (i + baseIndex + offset + 1);
+        
+        const city = {
+          x: x,
+          y: GAME.GROUND_Y,
+          alive: true,
+          element: createCityElement(x)
+        };
+        game.cities.push(city);
+      }
+    }
+
+    function setupBases() {
+      const positions = [150, 600, 1050]; // Left, center, right
+      positions.forEach((x, i) => {
+        const base = {
+          x: x,
+          y: GAME.GROUND_Y,
+          missiles: 10,
+          alive: true,
+          element: createBaseElement(x, i)
+        };
+        game.bases.push(base);
+      });
+    }
+
+    function createCityElement(x) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      
+      // Buildings with varying heights
+      const heights = [40, 55, 35, 50, 45];
+      const widths = [15, 12, 18, 14, 16];
+      
+      for (let i = 0; i < 5; i++) {
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x - 40 + i * 16);
+        rect.setAttribute('y', GAME.GROUND_Y - heights[i]);
+        rect.setAttribute('width', widths[i]);
+        rect.setAttribute('height', heights[i]);
+        rect.setAttribute('fill', 'url(#cityGrad)');
+        rect.setAttribute('stroke', '#666');
+        rect.setAttribute('stroke-width', '0.5');
+        g.appendChild(rect);
+        
+        // Windows
+        if (heights[i] > 40) {
+          for (let j = 0; j < 3; j++) {
+            const window = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            window.setAttribute('x', x - 40 + i * 16 + 2);
+            window.setAttribute('y', GAME.GROUND_Y - heights[i] + 5 + j * 10);
+            window.setAttribute('width', '3');
+            window.setAttribute('height', '3');
+            window.setAttribute('fill', Math.random() > 0.5 ? '#ff6' : '#000');
+            g.appendChild(window);
+          }
+        }
+      }
+      
+      document.getElementById('cities').appendChild(g);
+      return g;
+    }
+
+    function createBaseElement(x, index) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      
+      // Base structure
+      const base = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      base.setAttribute('points', `${x-25},${GAME.GROUND_Y} ${x+25},${GAME.GROUND_Y} ${x+15},${GAME.GROUND_Y-30} ${x-15},${GAME.GROUND_Y-30}`);
+      base.setAttribute('fill', 'url(#baseGrad)');
+      base.setAttribute('stroke', '#0a4');
+      base.setAttribute('stroke-width', '2');
+      g.appendChild(base);
+      
+      // Launcher
+      const launcher = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      launcher.setAttribute('x', x - 3);
+      launcher.setAttribute('y', GAME.GROUND_Y - 40);
+      launcher.setAttribute('width', '6');
+      launcher.setAttribute('height', '15');
+      launcher.setAttribute('fill', '#0f6');
+      g.appendChild(launcher);
+      
+      // Missile count display
+      const countText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      countText.setAttribute('x', x);
+      countText.setAttribute('y', GAME.GROUND_Y - 45);
+      countText.setAttribute('text-anchor', 'middle');
+      countText.setAttribute('fill', '#0f6');
+      countText.setAttribute('font-family', 'monospace');
+      countText.setAttribute('font-size', '12');
+      countText.textContent = '10';
+      countText.id = `base${index}Count`;
+      g.appendChild(countText);
+      
+      document.getElementById('bases').appendChild(g);
+      return g;
+    }
+
+    function setupEventListeners() {
+      document.addEventListener('keydown', (e) => {
+        if (!game.started && e.key === ' ') {
+          startGame();
+        } else if (e.key >= '1' && e.key <= '3') {
+          game.selectedBase = parseInt(e.key) - 1;
+        }
+        e.preventDefault();
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        const rect = document.querySelector('svg').getBoundingClientRect();
+        game.mouseX = (e.clientX - rect.left) * (GAME.WIDTH / rect.width);
+        game.mouseY = (e.clientY - rect.top) * (GAME.HEIGHT / rect.height);
+        updateCrosshair();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (game.started && !game.gameOver) {
+          fireMissile();
+        }
+        e.preventDefault();
+      });
+    }
+
+    function startGame() {
+      game.started = true;
+      document.getElementById('startScreen').style.display = 'none';
+      spawnWave();
+    }
+
+    function spawnWave() {
+      const waveIndex = Math.min(game.wave - 1, GAME.WAVE_MISSILES.length - 1);
+      const missileCount = GAME.WAVE_MISSILES[waveIndex];
+      
+      for (let i = 0; i < missileCount; i++) {
+        setTimeout(() => {
+          spawnEnemyMissile();
+        }, i * (3000 + Math.random() * 2000) / missileCount);
+      }
+    }
+
+    function spawnEnemyMissile() {
+      const startX = Math.random() * GAME.WIDTH;
+      const targets = [...game.cities.filter(c => c.alive), ...game.bases.filter(b => b.alive)];
+      
+      if (targets.length === 0) return;
+      
+      const target = targets[Math.floor(Math.random() * targets.length)];
+      const distance = Math.sqrt((target.x - startX) ** 2 + (GAME.GROUND_Y) ** 2);
+      const time = distance / GAME.MISSILE_SPEED;
+      
+      const missile = {
+        x: startX,
+        y: 0,
+        targetX: target.x + (Math.random() - 0.5) * 100,
+        targetY: GAME.GROUND_Y,
+        vx: (target.x - startX) / time,
+        vy: GAME.GROUND_Y / time,
+        element: pools.getMissile(),
+        trail: []
+      };
+      
+      missile.element.style.display = 'block';
+      missile.element.setAttribute('fill', '#f44');
+      game.enemyMissiles.push(missile);
+    }
+
+    function fireMissile() {
+      const base = game.bases[game.selectedBase];
+      if (!base.alive || base.missiles <= 0) return;
+      
+      base.missiles--;
+      document.getElementById(`base${game.selectedBase}Count`).textContent = base.missiles;
+      
+      const distance = Math.sqrt((game.mouseX - base.x) ** 2 + (game.mouseY - base.y) ** 2);
+      const time = distance / GAME.DEFENSE_SPEED;
+      
+      const missile = {
+        x: base.x,
+        y: base.y - 25,
+        targetX: game.mouseX,
+        targetY: game.mouseY,
+        vx: (game.mouseX - base.x) / time,
+        vy: (game.mouseY - base.y + 25) / time,
+        element: pools.getMissile(),
+        timeToTarget: time
+      };
+      
+      missile.element.style.display = 'block';
+      missile.element.setAttribute('fill', '#4f4');
+      game.defenseMissiles.push(missile);
+    }
+
+    function updateCrosshair() {
+      const crosshair = document.getElementById('crosshair');
+      crosshair.setAttribute('transform', `translate(${game.mouseX}, ${game.mouseY})`);
+      
+      // Update base selection indicator
+      const bases = document.querySelectorAll('#bases g');
+      bases.forEach((base, i) => {
+        base.setAttribute('opacity', i === game.selectedBase ? '1' : '0.7');
+      });
+    }
+
+    function updateMissiles() {
+      // Update enemy missiles
+      for (let i = game.enemyMissiles.length - 1; i >= 0; i--) {
+        const missile = game.enemyMissiles[i];
+        missile.x += missile.vx;
+        missile.y += missile.vy;
+        
+        // Add trail effect
+        missile.trail.push({x: missile.x, y: missile.y});
+        if (missile.trail.length > 8) missile.trail.shift();
+        
+        missile.element.setAttribute('cx', missile.x);
+        missile.element.setAttribute('cy', missile.y);
+        
+        // Check if reached ground
+        if (missile.y >= GAME.GROUND_Y) {
+          createExplosion(missile.x, missile.y, 'enemy');
+          checkCityHit(missile.x);
+          checkBaseHit(missile.x);
+          pools.returnMissile(missile.element);
+          game.enemyMissiles.splice(i, 1);
+        }
+      }
+      
+      // Update defense missiles
+      for (let i = game.defenseMissiles.length - 1; i >= 0; i--) {
+        const missile = game.defenseMissiles[i];
+        missile.x += missile.vx;
+        missile.y += missile.vy;
+        missile.timeToTarget--;
+        
+        missile.element.setAttribute('cx', missile.x);
+        missile.element.setAttribute('cy', missile.y);
+        
+        // Check if reached target
+        if (missile.timeToTarget <= 0) {
+          createExplosion(missile.x, missile.y, 'defense');
+          pools.returnMissile(missile.element);
+          game.defenseMissiles.splice(i, 1);
+        }
+      }
+    }
+
+    function createExplosion(x, y, type) {
+      const explosion = {
+        x: x,
+        y: y,
+        radius: 0,
+        maxRadius: type === 'defense' ? GAME.EXPLOSION_RADIUS : 40,
+        growing: true,
+        life: 60,
+        element: document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      };
+      
+      explosion.element.setAttribute('cx', x);
+      explosion.element.setAttribute('cy', y);
+      explosion.element.setAttribute('fill', 'url(#explosionGrad)');
+      explosion.element.setAttribute('opacity', '0.8');
+      document.getElementById('explosions').appendChild(explosion.element);
+      
+      game.explosions.push(explosion);
+      
+      // Create explosion particles
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const speed = 3 + Math.random() * 4;
+        const particle = {
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 30,
+          element: pools.getParticle()
+        };
+        
+        particle.element.style.display = 'block';
+        particle.element.setAttribute('fill', '#ff6');
+        particle.element.setAttribute('r', '2');
+        game.particles.push(particle);
+      }
+    }
+
+    function updateExplosions() {
+      for (let i = game.explosions.length - 1; i >= 0; i--) {
+        const explosion = game.explosions[i];
+        
+        if (explosion.growing) {
+          explosion.radius += 3;
+          if (explosion.radius >= explosion.maxRadius) {
+            explosion.growing = false;
+          }
+        } else {
+          explosion.life--;
+          explosion.element.setAttribute('opacity', explosion.life / 60);
+        }
+        
+        explosion.element.setAttribute('r', explosion.radius);
+        
+        // Check for missile destruction
+        checkMissileHits(explosion);
+        
+        if (explosion.life <= 0) {
+          explosion.element.remove();
+          game.explosions.splice(i, 1);
+        }
+      }
+    }
+
+    function checkMissileHits(explosion) {
+      for (let i = game.enemyMissiles.length - 1; i >= 0; i--) {
+        const missile = game.enemyMissiles[i];
+        const distance = Math.sqrt((missile.x - explosion.x) ** 2 + (missile.y - explosion.y) ** 2);
+        
+        if (distance < explosion.radius) {
+          game.score += 25;
+          createExplosion(missile.x, missile.y, 'chain');
+          pools.returnMissile(missile.element);
+          game.enemyMissiles.splice(i, 1);
+          updateHUD();
+        }
+      }
+    }
+
+    function checkCityHit(x) {
+      game.cities.forEach(city => {
+        if (city.alive && Math.abs(city.x - x) < 50) {
+          city.alive = false;
+          city.element.setAttribute('opacity', '0.3');
+        }
+      });
+    }
+
+    function checkBaseHit(x) {
+      game.bases.forEach((base, i) => {
+        if (base.alive && Math.abs(base.x - x) < 30) {
+          base.alive = false;
+          base.element.setAttribute('opacity', '0.3');
+          document.getElementById(`base${i}Count`).textContent = '0';
+        }
+      });
+    }
+
+    function updateParticles() {
+      for (let i = game.particles.length - 1; i >= 0; i--) {
+        const particle = game.particles[i];
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.life--;
+        
+        particle.element.setAttribute('cx', particle.x);
+        particle.element.setAttribute('cy', particle.y);
+        particle.element.setAttribute('opacity', particle.life / 30);
+        
+        if (particle.life <= 0) {
+          pools.returnParticle(particle.element);
+          game.particles.splice(i, 1);
+        }
+      }
+    }
+
+    function checkWaveComplete() {
+      if (game.enemyMissiles.length === 0 && game.explosions.length === 0) {
+        // Bonus points for surviving cities and bases
+        const survivingCities = game.cities.filter(c => c.alive).length;
+        const survivingBases = game.bases.filter(b => b.alive).length;
+        game.score += survivingCities * 100 + survivingBases * 50;
+        
+        // Reload missiles
+        game.bases.forEach((base, i) => {
+          if (base.alive) {
+            base.missiles = 10;
+            document.getElementById(`base${i}Count`).textContent = '10';
+          }
+        });
+        
+        game.wave++;
+        updateHUD();
+        
+        if (checkGameOver()) return;
+        
+        setTimeout(() => {
+          spawnWave();
+        }, 2000);
+      }
+    }
+
+    function checkGameOver() {
+      const aliveCities = game.cities.filter(c => c.alive).length;
+      const aliveBases = game.bases.filter(b => b.alive).length;
+      const totalMissiles = game.bases.reduce((total, base) => total + (base.alive ? base.missiles : 0), 0);
+      
+      // Game over if no cities, no bases, or no missiles left
+      if (aliveCities === 0 || aliveBases === 0 || (totalMissiles === 0 && game.defenseMissiles.length === 0)) {
+        game.gameOver = true;
+        document.getElementById('gameOverScreen').style.display = 'block';
+        document.getElementById('finalScore').textContent = game.score;
+        return true;
+      }
+      return false;
+    }
+
+    function updateHUD() {
+      document.getElementById('score').textContent = `Score: ${game.score}`;
+      document.getElementById('wave').textContent = `Wave: ${game.wave}`;
+    }
+
+    function restart() {
+      // Reset game state
+      game.score = 0;
+      game.wave = 1;
+      game.started = true;
+      game.gameOver = false;
+      
+      // Clear missiles and explosions
+      game.enemyMissiles.forEach(m => pools.returnMissile(m.element));
+      game.defenseMissiles.forEach(m => pools.returnMissile(m.element));
+      game.particles.forEach(p => pools.returnParticle(p.element));
+      game.explosions.forEach(e => e.element.remove());
+      
+      game.enemyMissiles = [];
+      game.defenseMissiles = [];
+      game.particles = [];
+      game.explosions = [];
+      
+      // Reset cities and bases
+      game.cities.forEach(city => {
+        city.alive = true;
+        city.element.setAttribute('opacity', '1');
+      });
+      
+      game.bases.forEach((base, i) => {
+        base.alive = true;
+        base.missiles = 10;
+        base.element.setAttribute('opacity', '1');
+        document.getElementById(`base${i}Count`).textContent = '10';
+      });
+      
+      document.getElementById('gameOverScreen').style.display = 'none';
+      updateHUD();
+      spawnWave();
+    }
+
+    function gameLoop() {
+      if (!game.running) return;
+      
+      if (game.started && !game.gameOver) {
+        updateMissiles();
+        updateExplosions();
+        updateParticles();
+        checkWaveComplete();
+        
+        // Check for game over conditions during gameplay
+        if (game.enemyMissiles.length > 0) {
+          checkGameOver();
+        }
+      }
+      
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('load', init);
+  ]]></script>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#starField)"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="720" width="1200" height="80" fill="#333" stroke="#555"/>
+  
+  <!-- Game objects -->
+  <g id="cities"></g>
+  <g id="bases"></g>
+  <g id="missiles"></g>
+  <g id="explosions"></g>
+  <g id="particles"></g>
+  
+  <!-- Crosshair -->
+  <g id="crosshair" style="pointer-events: none;">
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#0f0" stroke-width="2"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#0f0" stroke-width="2"/>
+    <circle r="15" fill="none" stroke="#0f0" stroke-width="1" opacity="0.5"/>
+  </g>
+  
+  <!-- HUD -->
+  <g id="hud" font-family="monospace" font-size="18" fill="#0f0">
+    <rect x="10" y="10" width="200" height="30" fill="#000" opacity="0.7" stroke="#0f0"/>
+    <text id="score" x="20" y="30">Score: 0</text>
+    
+    <rect x="10" y="50" width="200" height="30" fill="#000" opacity="0.7" stroke="#0f0"/>
+    <text id="wave" x="20" y="70">Wave: 1</text>
+    
+    <text x="20" y="110" font-size="14">1/2/3: Select Base</text>
+    <text x="20" y="130" font-size="14">Click: Fire Missile</text>
+  </g>
+  
+  <!-- Start screen -->
+  <g id="startScreen">
+    <rect width="1200" height="800" fill="#000" opacity="0.8"/>
+    <text x="600" y="300" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="48">
+      MISSILE COMMAND
+    </text>
+    <text x="600" y="380" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="20">
+      Defend your cities from incoming missiles!
+    </text>
+    <text x="600" y="420" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="16">
+      Use 1/2/3 to select missile base
+    </text>
+    <text x="600" y="450" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="16">
+      Click to fire defensive missiles
+    </text>
+    <text x="600" y="480" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="16">
+      Chain explosions destroy enemy missiles
+    </text>
+    <text x="600" y="550" text-anchor="middle" fill="#ff0" font-family="monospace" font-size="24">
+      Press SPACE to Start
+    </text>
+  </g>
+  
+  <!-- Game over screen -->
+  <g id="gameOverScreen" style="display: none;">
+    <rect width="1200" height="800" fill="#000" opacity="0.8"/>
+    <text x="600" y="300" text-anchor="middle" fill="#f00" font-family="monospace" font-size="48">
+      GAME OVER
+    </text>
+    <text x="600" y="380" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="24">
+      Final Score: <tspan id="finalScore">0</tspan>
+    </text>
+    <rect x="500" y="420" width="200" height="50" fill="none" stroke="#0f0" stroke-width="2" onclick="restart()" style="cursor: pointer"/>
+    <text x="600" y="450" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="18" onclick="restart()" style="cursor: pointer">
+      Play Again
+    </text>
+  </g>
+</svg><div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 'Microsoft YaHei',sans-serif;color:rgba(128,128,128,.55);pointer-events:none;letter-spacing:.2px">单文件 SVG 互动 · 原创作者见文件名署名 · 仅作离线单文件整理 · 全屏即开</div></body></html>
