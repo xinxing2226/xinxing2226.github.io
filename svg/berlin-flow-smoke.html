@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berlin Flow Smoke · XinxingStudio</title>
+    <style>
+/**
+ * Perlin Flow 柏林流場 - 樣式表
+ * Web Toys #021
+ *
+ * 流場藝術風格設計
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    color: #fff;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#flowCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 控制面板 */
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 260px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(100, 200, 255, 0.15);
+}
+
+.controls h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #66ddff, #aa88ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls h2 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.control-group label span {
+    color: #66ddff;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(100, 200, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #66ddff, #aa88ff);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(102, 221, 255, 0.6);
+    transition: transform 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #66ddff, #aa88ff);
+    cursor: pointer;
+    border: none;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(100, 200, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(20, 20, 30, 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #66ddff;
+}
+
+select option {
+    background: #1a1a2e;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#clearBtn {
+    background: linear-gradient(135deg, #aa4466, #dd6688);
+    color: #fff;
+}
+
+#clearBtn:hover {
+    box-shadow: 0 0 20px rgba(221, 102, 136, 0.5);
+}
+
+#randomizeBtn {
+    background: linear-gradient(135deg, #4466aa, #6688dd);
+    color: #fff;
+}
+
+#randomizeBtn:hover {
+    box-shadow: 0 0 20px rgba(102, 136, 221, 0.5);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.4;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+}
+
+.info-panel span {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-panel span span {
+    color: #66ddff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        top: auto;
+        bottom: 80px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 16px;
+    }
+
+    .info-panel {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        justify-content: center;
+    }
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1230) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="flowCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <h1>Perlin Flow</h1>
+            <h2>柏林流場</h2>
+
+            <div class="control-group">
+                <label for="particleCount">粒子數量: <span id="particleCountValue">3000</span></label>
+                <input type="range" id="particleCount" min="1000" max="10000" value="3000" step="500">
+            </div>
+
+            <div class="control-group">
+                <label for="noiseScale">噪聲尺度: <span id="noiseScaleValue">0.003</span></label>
+                <input type="range" id="noiseScale" min="0.001" max="0.01" value="0.003" step="0.001">
+            </div>
+
+            <div class="control-group">
+                <label for="speed">流動速度: <span id="speedValue">2</span></label>
+                <input type="range" id="speed" min="0.5" max="5" value="2" step="0.5">
+            </div>
+
+            <div class="control-group">
+                <label for="fadeSpeed">軌跡長度: <span id="fadeSpeedValue">0.03</span></label>
+                <input type="range" id="fadeSpeed" min="0.01" max="0.1" value="0.03" step="0.01">
+            </div>
+
+            <div class="control-group">
+                <label for="colorMode">顏色模式:</label>
+                <select id="colorMode">
+                    <option value="rainbow">彩虹</option>
+                    <option value="ocean">海洋</option>
+                    <option value="fire">火焰</option>
+                    <option value="aurora">極光</option>
+                    <option value="monochrome">單色</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="clearBtn">清除畫布</button>
+                <button id="randomizeBtn">隨機種子</button>
+            </div>
+
+            <p class="hint">粒子沿著 Perlin 噪聲流場移動，產生絲綢般的軌跡藝術</p>
+        </div>
+
+        <!-- 資訊面板 -->
+        <div class="info-panel">
+            <span>粒子: <span id="particleDisplay">3000</span></span>
+            <span>FPS: <span id="fpsDisplay">60</span></span>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Perlin Flow 柏林流場
+ * Web Toys #021
+ *
+ * 粒子沿著 Perlin 噪聲流場移動，產生如絲綢般的軌跡藝術
+ *
+ * 技術重點：
+ * - Perlin Noise 演算法
+ * - 向量場視覺化
+ * - 粒子軌跡渲染
+ */
+
+// ==================== 畫布設定 ====================
+
+const canvas = document.getElementById('flowCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== Perlin Noise 實現 ====================
+
+class PerlinNoise {
+    constructor(seed = Math.random() * 10000) {
+        this.seed = seed;
+        this.permutation = this.generatePermutation();
+    }
+
+    generatePermutation() {
+        const p = [];
+        for (let i = 0; i < 256; i++) {
+            p[i] = i;
+        }
+
+        // Fisher-Yates shuffle with seed
+        let n = 256;
+        const random = this.seededRandom(this.seed);
+        while (n > 1) {
+            const k = Math.floor(random() * n);
+            n--;
+            [p[n], p[k]] = [p[k], p[n]];
+        }
+
+        // 複製陣列以避免索引溢出
+        return [...p, ...p];
+    }
+
+    seededRandom(seed) {
+        return function() {
+            seed = (seed * 9301 + 49297) % 233280;
+            return seed / 233280;
+        };
+    }
+
+    fade(t) {
+        return t * t * t * (t * (t * 6 - 15) + 10);
+    }
+
+    lerp(a, b, t) {
+        return a + t * (b - a);
+    }
+
+    grad(hash, x, y) {
+        const h = hash & 3;
+        const u = h < 2 ? x : y;
+        const v = h < 2 ? y : x;
+        return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+    }
+
+    noise(x, y) {
+        const X = Math.floor(x) & 255;
+        const Y = Math.floor(y) & 255;
+
+        x -= Math.floor(x);
+        y -= Math.floor(y);
+
+        const u = this.fade(x);
+        const v = this.fade(y);
+
+        const p = this.permutation;
+        const A = p[X] + Y;
+        const B = p[X + 1] + Y;
+
+        return this.lerp(
+            this.lerp(this.grad(p[A], x, y), this.grad(p[B], x - 1, y), u),
+            this.lerp(this.grad(p[A + 1], x, y - 1), this.grad(p[B + 1], x - 1, y - 1), u),
+            v
+        );
+    }
+
+    // 多重八度噪聲
+    octaveNoise(x, y, octaves = 4, persistence = 0.5) {
+        let total = 0;
+        let frequency = 1;
+        let amplitude = 1;
+        let maxValue = 0;
+
+        for (let i = 0; i < octaves; i++) {
+            total += this.noise(x * frequency, y * frequency) * amplitude;
+            maxValue += amplitude;
+            amplitude *= persistence;
+            frequency *= 2;
+        }
+
+        return total / maxValue;
+    }
+}
+
+// ==================== 配置參數 ====================
+
+let config = {
+    particleCount: 3000,
+    noiseScale: 0.003,
+    speed: 2,
+    fadeSpeed: 0.03,
+    colorMode: 'rainbow'
+};
+
+let perlin = new PerlinNoise();
+let particles = [];
+let time = 0;
+
+// ==================== 顏色方案 ====================
+
+const colorSchemes = {
+    rainbow: (angle, speed) => {
+        const hue = (angle / Math.PI / 2 * 360 + time * 10) % 360;
+        return `hsla(${hue}, 80%, 60%, ${0.3 + speed * 0.1})`;
+    },
+    ocean: (angle, speed) => {
+        const hue = 180 + Math.sin(angle) * 40;
+        return `hsla(${hue}, 70%, ${40 + speed * 10}%, ${0.3 + speed * 0.1})`;
+    },
+    fire: (angle, speed) => {
+        const hue = 20 + Math.sin(angle) * 30;
+        return `hsla(${hue}, 90%, ${50 + speed * 10}%, ${0.3 + speed * 0.1})`;
+    },
+    aurora: (angle, speed) => {
+        const hue = 120 + Math.sin(angle + time * 0.5) * 60;
+        return `hsla(${hue}, 70%, ${50 + speed * 10}%, ${0.2 + speed * 0.1})`;
+    },
+    monochrome: (angle, speed) => {
+        const brightness = 50 + speed * 20;
+        return `hsla(200, 10%, ${brightness}%, ${0.3 + speed * 0.1})`;
+    }
+};
+
+// ==================== 粒子類別 ====================
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.prevX = this.x;
+        this.prevY = this.y;
+        this.life = Math.random() * 100 + 100;
+        this.maxLife = this.life;
+    }
+
+    update() {
+        this.prevX = this.x;
+        this.prevY = this.y;
+
+        // 取得流場角度
+        const noiseValue = perlin.octaveNoise(
+            this.x * config.noiseScale,
+            this.y * config.noiseScale + time * 0.0001,
+            4,
+            0.5
+        );
+        const angle = noiseValue * Math.PI * 4;
+
+        // 移動粒子
+        this.x += Math.cos(angle) * config.speed;
+        this.y += Math.sin(angle) * config.speed;
+
+        this.life--;
+
+        // 檢查邊界或生命結束
+        if (this.x < 0 || this.x > canvas.width ||
+            this.y < 0 || this.y > canvas.height ||
+            this.life <= 0) {
+            this.reset();
+        }
+    }
+
+    draw(ctx) {
+        const dx = this.x - this.prevX;
+        const dy = this.y - this.prevY;
+        const speed = Math.sqrt(dx * dx + dy * dy);
+        const angle = Math.atan2(dy, dx);
+
+        const colorFn = colorSchemes[config.colorMode];
+        ctx.strokeStyle = colorFn(angle, speed / config.speed);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(this.prevX, this.prevY);
+        ctx.lineTo(this.x, this.y);
+        ctx.stroke();
+    }
+}
+
+// ==================== 初始化 ====================
+
+function initParticles() {
+    particles = [];
+    for (let i = 0; i < config.particleCount; i++) {
+        particles.push(new Particle());
+    }
+    document.getElementById('particleDisplay').textContent = config.particleCount;
+}
+
+function clearCanvas() {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+// ==================== 動畫迴圈 ====================
+
+let lastTime = 0;
+let frameCount = 0;
+let fpsTime = 0;
+
+function animate(currentTime) {
+    const deltaTime = currentTime - lastTime;
+    lastTime = currentTime;
+    time++;
+
+    // FPS 計算
+    frameCount++;
+    fpsTime += deltaTime;
+    if (fpsTime >= 1000) {
+        document.getElementById('fpsDisplay').textContent = frameCount;
+        frameCount = 0;
+        fpsTime = 0;
+    }
+
+    // 淡化背景以產生軌跡效果
+    ctx.fillStyle = `rgba(0, 0, 0, ${config.fadeSpeed})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 更新和繪製粒子
+    particles.forEach(particle => {
+        particle.update();
+        particle.draw(ctx);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+// ==================== 畫布大小調整 ====================
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    clearCanvas();
+}
+
+// ==================== 事件處理 ====================
+
+window.addEventListener('resize', resizeCanvas);
+
+document.getElementById('particleCount').addEventListener('input', (e) => {
+    config.particleCount = parseInt(e.target.value);
+    document.getElementById('particleCountValue').textContent = config.particleCount;
+    initParticles();
+});
+
+document.getElementById('noiseScale').addEventListener('input', (e) => {
+    config.noiseScale = parseFloat(e.target.value);
+    document.getElementById('noiseScaleValue').textContent = config.noiseScale.toFixed(3);
+});
+
+document.getElementById('speed').addEventListener('input', (e) => {
+    config.speed = parseFloat(e.target.value);
+    document.getElementById('speedValue').textContent = config.speed;
+});
+
+document.getElementById('fadeSpeed').addEventListener('input', (e) => {
+    config.fadeSpeed = parseFloat(e.target.value);
+    document.getElementById('fadeSpeedValue').textContent = config.fadeSpeed.toFixed(2);
+});
+
+document.getElementById('colorMode').addEventListener('change', (e) => {
+    config.colorMode = e.target.value;
+});
+
+document.getElementById('clearBtn').addEventListener('click', clearCanvas);
+
+document.getElementById('randomizeBtn').addEventListener('click', () => {
+    perlin = new PerlinNoise();
+    clearCanvas();
+});
+
+// ==================== 啟動 ====================
+
+resizeCanvas();
+initParticles();
+requestAnimationFrame(animate);
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
