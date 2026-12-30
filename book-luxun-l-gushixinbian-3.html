@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>故事新编 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-luxun.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">故事新编（第3页） · 鲁迅 著</span>
+  <a class="pglink" href="book-luxun-l-gushixinbian-2.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-luxun-l-gushixinbian-4.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-luxun-l-gushixinbian.html">第 1 / 9 页</option><option value="book-luxun-l-gushixinbian-2.html">第 2 / 9 页</option><option value="book-luxun-l-gushixinbian-3.html" selected>第 3 / 9 页</option><option value="book-luxun-l-gushixinbian-4.html">第 4 / 9 页</option><option value="book-luxun-l-gushixinbian-5.html">第 5 / 9 页</option><option value="book-luxun-l-gushixinbian-6.html">第 6 / 9 页</option><option value="book-luxun-l-gushixinbian-7.html">第 7 / 9 页</option><option value="book-luxun-l-gushixinbian-8.html">第 8 / 9 页</option><option value="book-luxun-l-gushixinbian-9.html">第 9 / 9 页</option></select>
+</div><div class="read-box"><p class="bk-p">传说也不少：有的说，周师到了牧野，和纣王的兵大战，杀得他们尸横遍野，血流成河，连木棍也浮起来，仿佛水上的草梗一样；（15）有的却道纣王的兵虽然有七十万，其实并没有战，一望见姜太公带着大军前来，便回转身，反替武王开路了。（16）这两种传说，固然略有些不同，但打了胜仗，却似乎确实的。此后又时时听到运来了鹿台的宝贝，巨桥的白米（17），就更加证明了得胜的确实。伤兵也陆陆续续的回来了，又好像还是打过大仗似的。凡是能够勉强走动的伤兵，大抵在茶馆，酒店，理发铺，以及人家的檐前或门口闲坐，讲述战争的故事，无论那里，总有一群人眉飞色舞的在听他。春天到了，露天下也不再觉得怎么凉，往往到夜里还讲得很起劲。</p><p class="bk-p">伯夷和叔齐都消化不良，每顿总是吃不完应得的烙饼；睡觉还照先前一样，天一暗就上床，然而总是睡不着。伯夷只在翻来复去，叔齐听了，又烦躁，又心酸，这时候，他常是重行起来，穿好衣服，到院子里去走走，或者练一套太极拳。</p><p class="bk-p">有一夜，是有星无月的夜。大家都睡得静静的了，门口却还有人在谈天。叔齐是向来不偷听人家谈话的，这一回可不知怎的，竟停了脚步，同时也侧着耳朵。</p><p class="bk-p">“妈的纣王，一败，就奔上鹿台去了，”说话的大约是回来的伤兵。“妈的，他堆好宝贝，自己坐在中央，就点起火来。”</p><p class="bk-p">“阿唷，这可多么可惜呀！”这分明是管门人的声音。</p><p class="bk-p">“不慌！只烧死了自己，宝贝可没有烧哩。咱们大王就带着诸侯，进了商国。他们的百姓都在郊外迎接，大王叫大人们招呼他们道：‘纳福呀！’他们就都磕头。一直进去，但见门上都贴着两个大字道：‘顺民’。大王的车子一径走向鹿台，找到纣王自寻短见的处所，射了三箭……”</p><p class="bk-p">“为什么呀？怕他没有死吗？”别一人问道。</p><p class="bk-p">“谁知道呢。可是射了三箭，又拔出轻剑来，一砍，这才拿了黄斧头，嚓！砍下他的脑袋来，挂在大白旗上。”</p><p class="bk-p">叔齐吃了一惊。</p><p class="bk-p">“之后就去找纣王的两个小老婆。哼，早已统统吊死了。大王就又射了三箭，拔出剑来，一砍，这才拿了黑斧头，割下她们的脑袋，挂在小白旗上。这么一来……”（18）“那两个姨太太真的漂亮吗？”管门人打断了他的话。</p><p class="bk-p">“知不清。旗杆子高，看的人又多，我那时金创还很疼，没有挤近去看。”</p><p class="bk-p">“他们说那一个叫作妲己（19）的是狐狸精，只有两只脚变不成人样，便用布条子裹起来：真的？”</p><p class="bk-p">“谁知道呢。我也没有看见她的脚。可是那边的娘儿们却真有许多把脚弄得好像猪蹄子的。”</p><p class="bk-p">叔齐是正经人，一听到他们从皇帝的头，谈到女人的脚上去了，便双眉一皱，连忙掩住耳朵，返身跑进房里去。伯夷也还没有睡着，轻轻的问道：</p><p class="bk-p">“你又去练拳了么？”</p><p class="bk-p">叔齐不回答，慢慢的走过去，坐在伯夷的床沿上，弯下腰，告诉了他刚才听来的一些话。这之后，两人都沉默了许多时，终于是叔齐很困难的叹一口气，悄悄的说道：</p><p class="bk-p">“不料竟全改了文王的规矩……你瞧罢，不但不孝，也不仁……这样看来，这里的饭是吃不得了。”</p><p class="bk-p">“那么，怎么好呢？”伯夷问。</p><p class="bk-p">“我看还是走……”</p><p class="bk-p">于是两人商量了几句，就决定明天一早离开这养老堂，不再吃周家的大饼；东西是什么也不带。兄弟俩一同走到华山去，吃些野果和树叶来送自己的残年。况且“天道无亲，常与善人”（20），或者竟会有苍术和茯苓之类也说不定。</p><p class="bk-p">打定主意之后，心地倒十分轻松了。叔齐重复解衣躺下，不多久，就听到伯夷讲梦话；自己也觉得很有兴致，而且仿佛闻到茯苓的清香，接着也就在这茯苓的清香中，沉沉睡去了。</p><p class="bk-p">四</p><p class="bk-p">第二天，兄弟俩都比平常醒得早，梳洗完毕，毫不带什么东西，其实也并无东西可带，只有一件老羊皮长袍舍不得，仍旧穿在身上，拿了拄杖，和留下的烙饼，推称散步，一径走出养老堂的大门；心里想，从此要长别了，便似乎还不免有些留恋似的，回过头来看了几眼。</p><p class="bk-p">街道上行人还不多；所遇见的不过是睡眼惺忪的女人，在井边打水。将近郊外，太阳已经高升，走路的也多起来了，虽然大抵昂看头，得意洋洋的，但一看见他们，却还是照例的让路。树木也多起来了，不知名的落叶树上，已经吐着新芽，一望好像灰绿的轻烟，其间夹着松柏，在蒙胧中仍然显得很苍翠。</p><p class="bk-p">满眼是阔大，自由，好看，伯夷和叔齐觉得仿佛年青起来，脚步轻松，心里也很舒畅了。</p><p class="bk-p">到第二天的午后，迎面遇见了几条岔路，他们决不定走那一条路近，便检了一个对面走来的老头子，很和气的去问他。</p><p class="bk-p">“阿呀，可惜，”那老头子说。“您要是早一点，跟先前过去的那队马跑就好了。现在可只得先走这条路。前面岔路还多，再问罢。”</p><p class="bk-p">叔齐就记得了正午时分，他们的确遇见过几个废兵，赶着一大批老马，瘦马，跛脚马，癞皮马，从背后冲上来，几乎把他们踏死，这时就趁便问那老人，这些马是赶去做什么的。</p><p class="bk-p">“您还不知道吗？”那人答道。“我们大王已经‘恭行天罚’，用不着再来兴师动众，所以把马放到华山脚下去的。这就是‘归马于华山之阳’呀，您懂了没有？我们还在‘放牛于桃林之野’（21）哩！吓，这回可真是大家要吃太平饭了。”</p><p class="bk-p">然而这竟是兜头一桶冷水，使两个人同时打了一个寒噤，但仍然不动声色，谢过老人，向着他所指示的路前行。无奈这“归马于华山之阳”，竟踏坏了他们的梦境，使两个人的心里，从此都有些七上八下起来。</p><p class="bk-p">心里忐忑，嘴里不说，仍是走，到得傍晚，临近了一座并不很高的黄土冈，上面有一些树林，几间土屋，他们便在途中议定，到这里去借宿。</p><p class="bk-p">离土冈脚还有十几步，林子里便窜出五个彪形大汉来，头包白布，身穿破衣，为首的拿一把大刀，另外四个都是木棍。一到冈下，便一字排开，拦住去路，一同恭敬的点头，大声吆喝道：</p><p class="bk-p">“老先生，您好哇！”</p><p class="bk-p">他们俩都吓得倒退了几步，伯夷竟发起抖来，还是叔齐能干，索性走上前，问他们是什么人，有什么事。</p><p class="bk-p">“小人就是华山大王小穷奇（22），”那拿刀的说，“带了兄弟们在这里，要请您老赏一点买路钱！”</p><p class="bk-p">“我们那里有钱呢，大王。”叔齐很客气的说。“我们是从养老堂里出来的。”</p><p class="bk-p">“阿呀！”小穷奇吃了一惊，立刻肃然起敬，“那么，您两位一定是‘天下之大老也’（23）了。小人们也遵先王遗教，非常敬老，所以要请您老留下一点纪念品……”他看见叔齐没有回答，便将大刀一挥，提高了声音道：“如果您老还要谦让，那可小人们只好恭行天搜，瞻仰一下您老的贵体了！”</p><p class="bk-p">伯夷叔齐立刻擎起了两只手；一个拿木棍的就来解开他们的皮袍，棉袄，小衫，细细搜检了一遍。</p><p class="bk-p">“两个穷光蛋，真的什么也没有！”他满脸显出失望的颜色，转过头去，对小穷奇说。</p><p class="bk-p">小穷奇看出了伯夷在发抖，便上前去，恭敬的拍拍他肩膀，说道：</p><p class="bk-p">“老先生，请您不要怕。海派会‘剥猪猡’（24），我们是文明人，不干这玩意儿的。什么纪念品也没有，只好算我们自己晦气。现在您只要滚您的蛋就是了！”</p><p class="bk-p">伯夷没有话好回答，连衣服也来不及穿好，和叔齐迈开大步，眼看着地，向前便跑。这时五个人都已经站在旁边，让出路来了。看见他们在面前走过，便恭敬的垂下双手，同声问道：</p><p class="bk-p">“您走了？您不喝茶了么？”</p><p class="bk-p">“不喝了，不喝了……”伯夷和叔齐且走且说，一面不住的点着头。</p><p class="bk-p">五</p><p class="bk-p">“归马于华山之阳”和华山大王小穷奇，都使两位义士对华山害怕，于是从新商量，转身向北，讨着饭，晓行夜宿，终于到了首阳山（25）。</p><p class="bk-p">这确是一座好山。既不高，又不深，没有大树林，不愁虎狼，也不必防强盗：是理想的幽栖之所。两人到山脚下一看，只见新叶嫩碧，土地金黄，野草里开着些红红白白的小花，真是连看看也赏心悦目。他们就满心高兴，用拄杖点着山径，一步一步的挨上去，找到上面突出一片石头，好像岩洞的处所，坐了下来，一面擦着汗，一面喘着气。</p><p class="bk-p">这时候，太阳已经西沉，倦鸟归林，啾啾唧唧的叫着，没有上山时候那么清静了，但他们倒觉得也还新鲜，有趣。在铺好羊皮袍，准备就睡之前，叔齐取出两个大饭团，和伯夷吃了一饱。这是沿路讨来的残饭，因为两人曾经议定，“不食周粟”，只好进了首阳山之后开始实行，所以当晚把它吃完，从明天起，就要坚守主义，绝不通融了。</p><p class="bk-p">他们一早就被乌老鸦闹醒，后来重又睡去，醒来却已是上午时分。伯夷说腰痛腿酸，简直站不起；叔齐只得独自去走走，看可有可吃的东西。他走了一些时，竟发见这山的不高不深，没有虎狼盗贼，固然是其所长，然而因此也有了缺点：下面就是首阳村，所以不但常有砍柴的老人或女人，并且有进来玩耍的孩子，可吃的野果子之类，一颗也找不出，大约早被他们摘去了。</p><p class="bk-p">他自然就想到茯苓。但山上虽然有松树，却不是古松，都好像根上未必有茯苓；即使有，自己也不带锄头，没有法子想。接着又想到苍术，然而他只见过苍术的根，毫不知道那叶子的形状，又不能把满山的草都拔起来看一看，即使苍术生在眼前，也不能认识。心里一暴躁，满脸发热，就乱抓了一通头皮。</p><p class="bk-p">但是他立刻平静了，似乎有了主意，接着就走到松树旁边，摘了一衣兜的松针，又往溪边寻了两块石头，砸下松针外面的青皮，洗过，又细细的砸得好像面饼，另寻一片很薄的石片，拿着回到石洞去了。</p><p class="bk-p">“三弟，有什么捞儿（26）没有？我是肚子饿的咕噜咕噜响了好半天了。”伯夷一望见他，就问。</p><p class="bk-p">“大哥，什么也没有。试试这玩意儿罢。”</p><p class="bk-p">他就近拾了两块石头，支起石片来，放上松针面，聚些枯枝，在下面生了火。实在是许多工夫，才听得湿的松针面有些吱吱作响，可也发出一点清香，引得他们俩咽口水。叔齐高兴得微笑起来了，这是姜太公做八十五岁生日的时候，他去拜寿，在寿筵上听来的方法。</p><p class="bk-p">发香之后，就发泡，眼见它渐渐的干下去，正是一块糕。叔齐用皮袍袖子裹着手，把石片笑嘻嘻的端到伯夷的面前。伯夷一面吹，一面拗，终于拗下一角来，连忙塞进嘴里去。</p><p class="bk-p">他愈嚼，就愈皱眉，直着脖子咽了几咽，倒哇的一声吐出来了，诉苦似的看着叔齐道：</p><p class="bk-p">“苦……粗……”</p><p class="bk-p">这时候，叔齐真好像落在深潭里，什么希望也没有了。抖抖的也拗了一角，咀嚼起来，可真也毫没有可吃的样子：苦……粗……</p><p class="bk-p">叔齐一下子失了锐气，坐倒了，垂了头。然而还在想，挣扎的想，仿佛是在爬出一个深潭去。爬着爬着，只向前。终于似乎自己变了孩子，还是孤竹君的世子，坐在保姆的膝上了。这保姆是乡下人，在和他讲故事：黄帝打蚩尤，大禹捉无支祁，还有乡下人荒年吃薇菜。</p><p class="bk-p">他又记得了自己问过薇菜的样子，而且山上正见过这东西。他忽然觉得有了气力，立刻站起身，跨进草丛，一路寻过去。</p><p class="bk-p">果然，这东西倒不算少，走不到一里路，就摘了半衣兜。他还是在溪水里洗了一洗，这才拿回来；还是用那烙过松针面的石片，来烤薇菜。叶子变成暗绿，熟了。但这回再不敢先去敬他的大哥了，撮起一株来，放在自己的嘴里，闭着眼睛，只是嚼。</p><p class="bk-p">“怎么样？”伯夷焦急的问。</p><p class="bk-p">“鲜的！”</p><p class="bk-p">两人就笑嘻嘻的来尝烤薇菜；伯夷多吃了两撮，因为他是大哥。</p><p class="bk-p">他们从此天天采薇菜。先前是叔齐一个人去采，伯夷煮；后来伯夷觉得身体健壮了一些，也出去采了。做法也多起来：薇汤，薇羹，薇酱，清炖薇，原汤焖薇芽，生晒嫩薇叶……</p><p class="bk-p">然而近地的薇菜，却渐渐的采完，虽然留着根，一时也很难生长，每天非走远路不可了。搬了几回家，后来还是一样的结果。而且新住处也逐渐的难找了起来，因为既要薇菜多，又要溪水近，这样的便当之处，在首阳山上实在也不可多得的。叔齐怕伯夷年纪太大了，一不小心会中风，便竭力劝他安坐在家里，仍旧单是担任煮，让自己独自去采薇。</p><p class="bk-p">伯夷逊让了一番之后，倒也应允了，从此就较为安闲自在，然而首阳山上是有人迹的，他没事做，脾气又有些改变，从沉默成了多话，便不免和孩子去搭讪，和樵夫去扳谈。也许是因为一时高兴，或者有人叫他老乞丐的缘故罢，他竟说出了他们俩原是辽西的孤竹君的儿子，他老大，那一个是老三。父亲在日原是说要传位给老三的，一到死后，老三却一定向他让。他遵父命，省得麻烦，逃走了。不料老三也逃走了。两人在路上遇见，便一同来找西伯——文王，进了养老堂。又不料现在的周王竟“以臣弑君”起来，所以只好不食周粟，逃上首阳山，吃野菜活命……等到叔齐知道，怪他多嘴的时候，已经传播开去，没法挽救了。但也不敢怎么埋怨他；只在心里想：父亲不肯把位传给他，可也不能不说很有些眼力。</p><p class="bk-p">叔齐的预料也并不错：这结果坏得很，不但村里时常讲到他们的事，也常有特地上山来看他们的人。有的当他们名人，有的当他们怪物，有的当他们古董。甚至于跟着看怎样采，围着看怎样吃，指手画脚，问长问短，令人头昏。而且对付还须谦虚，倘使略不小心，皱一皱眉，就难免有人说是“发脾气”。</p><p class="bk-p">不过舆论还是好的方面多。后来连小姐太太，也有几个人来看了，回家去都摇头，说是“不好看”，上了一个大当。</p><p class="bk-p">终于还引动了首阳村的第一等高人小丙君（27）。他原是妲己的舅公的干女婿，做着祭酒（28），因为知道天命有归，便带着五十车行李和八百个奴婢，来投明主了。可惜已在会师盟津的前几天，兵马事忙，来不及好好的安插，便留下他四十车货物和七百五十个奴婢，另外给子两顷首阳山下的肥田，叫他在村里研究八卦学。他也喜欢弄文学，村中都是文盲，不懂得文学概论，气闷已久，便叫家丁打轿，找那两个老头子，谈谈文学去了；尤其是诗歌，因为他也是诗人，已经做好一本诗集子。</p><p class="bk-p">然而谈过之后，他一上轿就摇头，回了家，竟至于很有些气愤。他以为那两个家伙是谈不来诗歌的。第一、是穷：谋生之不暇，怎么做得出好诗？第二、是“有所为”，失了诗的“敦厚”；第三、是有议论，失了诗的“温柔”。（29）尤其可议的是他们的品格，通体都是矛盾。于是他大义凛然的斩钉截铁的说道：</p><p class="bk-p">“‘普天之下，莫非王土’（30），难道他们在吃的薇，不是我们圣上的吗！”</p><p class="bk-p">这时候，伯夷和叔齐也在一天一天的瘦下去了。这并非为了忙于应酬，因为参观者倒在逐渐的减少。所苦的是薇菜也已经逐渐的减少，每天要找一捧，总得费许多力，走许多路。</p><p class="bk-p">然而祸不单行。掉在井里面的时候，上面偏又来了一块大石头。</p><p class="bk-p">有一天，他们俩正在吃烤薇菜，不容易找，所以这午餐已在下午了。忽然走来了一个二十来岁的女人，先前是没有见过的，看她模样，好像是阔人家里的婢女。</p><p class="bk-p">“您吃饭吗？”她问。</p><p class="bk-p">叔齐仰起脸来，连忙陪笑，点点头。</p><p class="bk-p">“这是什么玩意儿呀？”她又问。</p><p class="bk-p">“薇。”伯夷说。</p><p class="bk-p">“怎么吃着这样的玩意儿的呀？”</p><p class="bk-p">“因为我们是不食周粟……”</p><p class="bk-p">伯夷刚刚说出口，叔齐赶紧使一个眼色，但那女人好像聪明得很，已经懂得了。她冷笑了一下，于是大义凛然的斩钉截铁的说道：</p><p class="bk-p">“‘普天之下，莫非王土’，你们在吃的薇，难道不是我们圣上的吗！”（31）伯夷和叔齐听得清清楚楚，到了末一句，就好像一个大霹雳，震得他们发昏；待到清醒过来，那鸦头已经不见了。薇，自然是不吃，也吃不下去了，而且连看看也害羞，连要去搬开它，也抬不起手来，觉得仿佛有好几百斤重。</p><p class="bk-p">六</p><p class="bk-p">樵夫偶然发见了伯夷和叔齐都缩做一团，死在山背后的石洞里，是大约这之后的二十天。并没有烂，虽然因为瘦，但也可见死的并不久；老羊皮袍却没有垫着，不知道弄到那里去了。这消息一传到村子里，又哄动了一大批来看的人，来来往往，一直闹到夜。结果是有几个多事的人，就地用黄土把他们埋起来，还商量立一块石碑，刻上几个字，给后来好做古迹。</p><p class="bk-p">然而合村里没有人能写字，只好去求小丙君。</p><p class="bk-p">然而小丙君不肯写。</p><p class="bk-p">“他们不配我来写，”他说。“都是昏蛋。跑到养老堂里来，倒也罢了，可又不肯超然；跑到首阳山里来，倒也罢了，可是还要做诗；做诗倒也罢了，可是还要发感慨，不肯安分守己，‘为艺术而艺术’。你瞧，这样的诗，可是有永久性的：上那西山呀采它的薇菜，强盗来代强盗呀不知道这的不对。神农虞夏一下子过去了，我又那里去呢？唉唉死罢，命里注定的晦气！</p><p class="bk-p">“你瞧，这是什么话？温柔敦厚的才是诗。他们的东西，却不但‘怨’，简直‘骂’了。没有花，只有刺，尚且不可，何况只有骂。即使放开文学不谈，他们撇下祖业，也不是什么孝子，到这里又讥讪朝政，更不像一个良民……我不写！……”</p><p class="bk-p">文盲们不大懂得他的议论，但看见声势汹汹，知道一定是反对的意思，也只好作罢了。伯夷和叔齐的丧事，就这样的算是告了一段落。</p><p class="bk-p">然而夏夜纳凉的时候，有时还谈起他们的事情来。有人说是老死的，有人说是病死的，有人说是给抢羊皮袍子的强盗杀死的。后来又有人说其实恐怕是故意饿死的，因为他从小丙君府上的鸦头阿金姐（32）那里听来：这之前的十多天，她曾经上山去奚落他们了几句，傻瓜总是脾气大，大约就生气了，绝了食撒赖，可是撒赖只落得一个自己死。</p><p class="bk-p">于是许多人就非常佩服阿金姐，说她很聪明，但也有些人怪她太刻薄。</p><p class="bk-p">阿金姐却并不以为伯夷叔齐的死掉，是和她有关系的。自然，她上山去开了几句玩笑，是事实，不过这仅仅是推笑。那两个傻瓜发脾气，因此不吃薇菜了，也是事实，不过并没有死，倒招来了很大的运气。</p><p class="bk-p">“老天爷的心肠是顶好的，”她说。“他看见他们的撒赖，快要饿死了，就吩咐母鹿，用它的奶去喂他们。您瞧，这不是顶好的福气吗？用不着种地，用不着砍柴，只要坐着，就天天有鹿奶自己送到你嘴里来。可是贱骨头不识抬举，那老三，他叫什么呀，得步进步，喝鹿奶还不够了。他喝着鹿奶，心里想，‘这鹿有这么胖，杀它来吃，味道一定是不坏的。’一面就慢慢的伸开臂膊，要去拿石片。可不知道鹿是通灵的东西，它已经知道了人的心思，立刻一溜烟逃走了。老天爷也讨厌他们的贪嘴，叫母鹿从此不要去。（33）您瞧，他们还不只好饿死吗？那里是为了我的话，倒是为了自己的贪心，贪嘴呵！……”</p><p class="bk-p">听到这故事的人们，临末都深深的叹一口气，不知怎的，连自己的肩膀也觉得轻松不少了。即使有时还会想起伯夷叔齐来，但恍恍忽忽，好像看见他们蹲在石壁下，正在张开白胡子的大口，拚命的吃鹿肉。</p><p class="bk-p">一九三五年十二月作。</p><p class="bk-p">（1）本篇在收入本书前没有在报刊上发表过。</p><p class="bk-p">（2）关于伯夷和叔齐，《史记·伯夷列传》中有如下的记载：“伯夷、叔齐，孤竹君之二子也。父欲立叔齐，及父卒，叔齐让伯夷。伯夷曰：‘父命也。’遂逃去。叔齐亦不肯立而逃之。国人立其中子。于是伯夷、叔齐闻西伯昌善养老，盍往归焉。及至，西伯卒。武王载木主，号为文王，东伐纣。伯夷、叔齐叩马而谏曰：‘父死不葬，爰及干戈，可谓孝乎？以臣弑君，可谓仁乎？’左右欲兵之，太公曰：‘此义人也。’扶而去之。武王已平殷乱，天下宗周，而伯夷、叔齐耻之，义不食周粟，隐于首阳山，采薇而食之。及饿且死，作歌，其辞曰：‘登彼西山兮，采其薇矣。以暴易暴兮，不知其非矣。神农虞夏忽焉没兮，我安适归矣？于嗟徂兮，命之衰矣！’遂饿死于首阳山。”</p><p class="bk-p">（3）商王指商纣，姓子名受，是商代最末的一个帝王。</p><p class="bk-p">（4）散宜生周初功臣。商代末年往归西伯（周文王），以后曾似武王伐纣。</p><p class="bk-p">（5）关于太师疵和少师强，《史记·周本纪》载：“纣昏乱暴虐滋甚，杀王子比干，囚箕子；太师疵、少师□（强）抱其乐器而奔周。”太师、少师都是乐官名。据《周礼·春官》郑玄注，凡担任这种官职的，都是盲人。</p><p class="bk-p">（6）关于纣王砍脚、剖心的事，《尚书·泰誓》有如下记载：“今商王受……□（斫）朝善之胫，剖贤人之心。”《太平御览》卷八十三引《帝王世纪》：“帝纣□朝善之胫而视其髓。”又《史记·殷本纪》也记有比干被剖心的事：“纣愈淫乱不止。……比干曰：‘为人臣者，不得不以死争。’□强谏纣。纣怒曰：‘吾闻圣人心有七窍。’剖比干，观其心。”</p><p class="bk-p">（7）西伯肯养老西伯即周文王姬昌；商纣时为西伯，死后谥为文王。《史记》的《周本纪》和《伯夷列传》都说“西伯善养老”。《周本纪》说他“笃仁、敬老、慈少”。</p><p class="bk-p">（8）大告示《史记·周本纪》载武王率师渡过盟津以后，曾发布誓师辞，即所谓《太（泰）誓》。这里的“告示”，除首尾“照得”“此示”数字外，都是《太誓》的原文。“毁坏其三正，离□其王父母弟”，意思是毁坏了天、地、人的正道，抛弃他的祖辈和弟兄不用。</p><p class="bk-p">（9）九旒云罕旗《史记·周本纪》载武王克商后举行祭社典礼，有“百夫荷罕旗以先驱”的记载；南朝宋裴骃《集解》说：“蔡邕《独断》曰：‘前驱有九旒云罕。’”据《文选·东京赋》薛综注，云罕和九旒，都是旌旗的名称。</p><p class="bk-p">（10）周王发即周武王姬发，文王之子。《史记·周本纪》记有武王出兵的情形：“武王即位，太公望为师，周公旦为辅。……九年，武王上祭于毕，东观兵，至于盟津，为文王木主，载以车，中军。武王自称太子发，言奉文王以伐，不敢自专。……是时，诸侯不期而会盟津者，八百诸侯。诸侯皆曰：‘纣可伐矣。’武王曰：‘女（汝）未知天命，未可也。’乃还师归。居二年，闻纣昏乱暴虐滋甚，……于是武王遍告诸侯曰：‘殷有重罪，不可以不毕伐。’乃遵文王，遂率戎车三百乘，虎贲三千人，甲士四万五千人，以东伐纣。”又以下记牧野誓师时情形，有“武王左杖黄钺（黄斧头），右秉白旄（白牛尾）”的句子。</p><p class="bk-p">（11）姜太公即姜尚。《史记·齐世家》说文王在渭水之滨遇见姜尚：“与语大悦，曰：‘自吾先君太公曰：“当有圣人适周，周以兴。”子真是邪？吾太公望子久矣！’故号之曰‘太公望’。”文王死后，他佐武王灭纣，封于齐。</p><p class="bk-p">（12）周尺一丈约当现在的七市尺。</p><p class="bk-p">（13）关于周师渡盟津，《史记·周本纪》载：“十一年十二月戊午，师毕渡盟津，诸侯咸会。”按盟津亦名孟津，在今河南孟县南。武王伐纣，由陕西进入河南，在此渡过黄河，至朝歌近郊牧野，击败纣兵，便占领了纣的都城朝歌（故城在今河南汤阴县）。</p><p class="bk-p">（14）“自弃其先祖肆祀不答”等语；见《史记·周本纪》：“二月甲子昧爽，武王朝至于商郊牧野，乃誓。……王曰：‘古人有言，“牝鸡无晨。牝鸡之晨，惟家之索。”今殷王纣维妇人言是用，自弃其先祖肆祀不答，昏弃其家国，遗其王父母弟不用。’”按小说中所说的《太誓》，应为《牧誓》；《尚书·牧誓》作：“昏弃厥肆祀弗答，昏弃厥遗王父母弟不迪。”</p><p class="bk-p">（15）关于牧野大战的情况，《尚书·武成》中有如下的记载：“甲子昧爽，受率其旅若林，会于牧野。罔有敌于我师，前徒倒戈，攻于后以北，血流漂杵。”</p><p class="bk-p">（16）关于纣兵倒戈的事，《史记·周本纪》中有如下的记载：“帝纣闻武王来，亦发兵七十万人距武王。武王使师尚父与百夫致师，以大卒驰帝纣师。纣师虽众，皆无战之心，心欲武王亟入。纣师皆倒兵以战，以开武王。”</p><p class="bk-p">（17）鹿台和巨（钜）桥，都是商纣的仓库。前者贮藏珠玉钱帛，故址在今河南汤阴朝歌镇南；后者贮藏米谷，故址在今河北曲周东北古衡章水东岸。《史记·殷本纪》：“帝纣……厚赋税以实鹿台之钱，而盈钜桥之粟。”</p><p class="bk-p">（18）关于纣王自焚和武王入商等情形，《史记·周本纪》中有如下的记载：“纣走反入，登于鹿台之上，蒙衣其殊玉，自燔于火而死。武王持大白旗以麾诸侯，诸侯毕拜武王，武王乃揖诸侯，诸侯毕从；武王至商国，商国百姓咸待于郊，于是武王使群臣告语商百姓曰：‘上天降休！’商人皆再拜稽首，武王亦答拜。遂入，至纣死所，武王自射之，三发而后下车，以轻剑击之，以黄钺斩纣头，县大白之旗；已而至纣之嬖妾二女，二女皆经自杀。武王又射三发，击以剑，斩以玄钺，县其头小白之旗。”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
