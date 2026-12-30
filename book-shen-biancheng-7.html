@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>边城 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-shencongwen.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">边城（第7页） · 沈从文 著</span>
+  <a class="pglink" href="book-shen-biancheng-6.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-shen-biancheng-8.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-shen-biancheng.html">第 1 / 13 页</option><option value="book-shen-biancheng-2.html">第 2 / 13 页</option><option value="book-shen-biancheng-3.html">第 3 / 13 页</option><option value="book-shen-biancheng-4.html">第 4 / 13 页</option><option value="book-shen-biancheng-5.html">第 5 / 13 页</option><option value="book-shen-biancheng-6.html">第 6 / 13 页</option><option value="book-shen-biancheng-7.html" selected>第 7 / 13 页</option><option value="book-shen-biancheng-8.html">第 8 / 13 页</option><option value="book-shen-biancheng-9.html">第 9 / 13 页</option><option value="book-shen-biancheng-10.html">第 10 / 13 页</option><option value="book-shen-biancheng-11.html">第 11 / 13 页</option><option value="book-shen-biancheng-12.html">第 12 / 13 页</option><option value="book-shen-biancheng-13.html">第 13 / 13 页</option></select>
+</div><div class="read-box"><p class="bk-p">撑渡船的笑了。“口气同哥哥一样，倒爽快呢。”这样想着，却那么说：“二老，这地方配受人称赞的只有你，人家都说你好看！‘八面山的豹子，地地溪的锦鸡，’全是特为颂扬你这个人好处的警句！”</p><p class="bk-p">“但是，这很不公平。”</p><p class="bk-p">“很公平的！我听船上人说，你上次押船，船到三门下面白鸡关滩出了事，从急浪中你援救过三个人。你们在滩上过夜，被村子里女人见着了，人家在你棚子边唱歌一整夜，是不是真有其事？”</p><p class="bk-p">“不是女人唱歌一夜，是狼嗥。那地方著名多狼，只想得机会吃我们！我们烧了一大堆火，吓住了它们，才不被吃掉！”</p><p class="bk-p">老船夫笑了，“那更妙！人家说的话还是很对的。狼是只吃姑娘，吃小孩，吃十八岁标致青年，象我这种老骨头，它不要吃的！”</p><p class="bk-p">那二老说：“伯伯，你到这里见过两万个日头，别人家全说我们这个地方风水好，出大人，不知为什么原因，如今还不出大人？”</p><p class="bk-p">“你是不是说风水好应出有大名头的人？我以为这种人不生在我们这个小地方，也不碍事。我们有聪明，正直，勇敢，耐劳的年青人，就够了。象你们父子兄弟，为本地也增光彩已经很多很多！”</p><p class="bk-p">“伯伯，你说得好，我也是那么想。地方不出坏人出好人，如伯伯那么样子，人虽老了，还硬朗得同棵楠木树一样，稳稳当当的活到这块地面，又正经，又大方，难得的咧。”</p><p class="bk-p">“我是老骨头了，还说什么。日头，雨水，走长路，挑分量沉重的担子，大吃大喝，挨饿受寒，自己分上的都拿过了，不久就会躺到这冰凉土地上喂蛆吃的。这世界有得是你们小伙子分上的一切，好好的干，日头不辜负你们，你们也莫辜负日头！”</p><p class="bk-p">“伯伯，看你那么勤快，我们年青人不敢辜负日头！”</p><p class="bk-p">说了一阵，二老想走了，老船夫便站到门口去喊叫翠翠，要她到屋里来烧水煮饭，掉换他自己看船。翠翠不肯上岸，客人却已下船了，翠翠把船拉动时，祖父故意装作埋怨神气说： “翠翠，你不上来，难道要我在家里做媳妇煮饭吗？”</p><p class="bk-p">翠翠斜睨了客人一眼，见客人正盯着她，便把脸背过去，抿着嘴儿，很自负的拉着那条横缆，船慢慢拉过对岸了。客人站在船头同翠翠说话： “翠翠，吃了饭，同你爷爷去看划船吧？”</p><p class="bk-p">翠翠不好意思不说话，便说：“爷爷说不去，去了无人守这个船！”</p><p class="bk-p">“你呢？”</p><p class="bk-p">“爷爷不去我也不去。”</p><p class="bk-p">“你也守船吗？”</p><p class="bk-p">“我陪我爷爷。”</p><p class="bk-p">“我要一个人来替你们守渡船，好不好？”</p><p class="bk-p">砰的一下船头已撞到岸边土坎上了，船拢岸了。二老向岸上一跃，站在斜坡上说： “翠翠，难为你！……我回去就要人来替你们，你们快吃饭，一同到我家里去看船，今天人多咧，热闹咧！”</p><p class="bk-p">翠翠不明白这陌生人的好意，不懂得为什么一定要到他家中去看船，抿着小嘴笑笑，就把船拉回去了。到了家中一边溪岸后，只见那个人还正在对溪小山上，好象等待什么，不即走开。翠翠回转家中，到灶口边去烧火，一面把带点湿气的草塞进灶里去，一面向正在把客人带回的那一葫芦酒试着的祖父询问： “爷爷，那人说回去就要人来替你，要我们两人去看船，你去不去？”</p><p class="bk-p">“你高兴去吗？”</p><p class="bk-p">“两人同去我高兴。那个人很好，我象认得他，他是谁？”</p><p class="bk-p">祖父心想：“这倒对了，人家也觉得你好！”祖父笑着说： “翠翠，你不记得你前年在大河边时，有个人说要让大鱼咬你吗？”</p><p class="bk-p">翠翠明白了，却仍然装不明白问：“他是谁？”</p><p class="bk-p">“你想想看，猜猜看。”</p><p class="bk-p">“一本《百家姓》好多人，我猜不着他是张三李四。”</p><p class="bk-p">“顺顺船总家的二老，他认识你你不认识他啊！”他抿了一口酒，象赞美酒又象赞美人，低低的说： “好的，妙的，这是难得的。”</p><p class="bk-p">过渡的人在门外坎下叫唤着，老祖父口中还是“好的，妙的……”匆匆下船做事去了。十 吃饭时隔溪有人喊过渡，翠翠抢着下船，到了那边，方知道原来过渡的人，便是船总顺顺家派来作替手的水手，一见翠翠就说道：“二老要你们一吃了饭就去，他已下河了。”见了祖父又说：“二老要你们吃了饭就去，他已下河了。”</p><p class="bk-p">张耳听听，便可听出远处鼓声已较密，从鼓声里使人想到那些极狭的船，在长潭中笔直前进时，水面上画着如何美丽的长长的线路！ 新来的人茶也不吃，便在船头站妥了，翠翠同祖父吃饭时，邀他喝一杯，只是摇头推辞。祖父说： “翠翠，我不去，你同小狗去好不好？”</p><p class="bk-p">“要不去，我也不想去！”</p><p class="bk-p">“我去呢？”</p><p class="bk-p">“我本来也不想去，但我愿意陪你去。”</p><p class="bk-p">祖父微笑着，“翠翠，翠翠，你陪我去，好的，你陪我去！”</p><p class="bk-p">祖父同翠翠到城里大河边时河边早站满了人。细雨已经停止，地面还是湿湿的。 祖父要翠翠过河街船总家吊脚楼上去看船，翠翠却以为站在河边较好。两人在河边站定不多久，顺顺便派人把他们请去了。吊脚楼上已有了很多的人。早上过渡时，为翠翠所注意的乡绅妻女，受顺顺家的款待，占据了最好窗口，一见到翠翠，那女孩子就说：“你来，你来！”翠翠带着点儿羞怯走去，坐在他们身后条凳上，祖父便走开了。 祖父并不看龙船竞渡，却为一个熟人拉到河上游半里路远近，到一个新碾坊看水碾子去了。老船夫对于水碾子原来就极有兴味的。倚山滨水来一座小小茅屋，屋中有那么一个圆石片子，固定在一个横轴上，斜斜的搁在石槽里。当水闸门抽去时，流水冲激地下的暗轮，上面的石片便飞转起来。作主人的管理这个东西，把毛谷倒进石槽中去，把碾好的米弄出放在屋角隅筛子里，再筛去糠灰。地上全是糠灰，主人头上包着块白布帕子，头上肩上也全是糠灰。天气好时就在碾坊前后隙地里种些萝卜、青菜、大蒜、四季葱。水沟坏了，就把裤子脱去，到河里去堆砌石头修理泄水处。水碾坝若修筑得好，还可装个小小鱼梁，涨小水时就自会有鱼上梁来，不劳而获！在河边管理一个碾坊比管理一只渡船多变化有趣味，情形一看也就明白了。 但一个撑渡船的若想有座碾坊，那简直是不可能的妄想。凡碾坊照例是属于当地小财主的产业。那熟人把老船夫带到碾坊边时，就告给他这碾坊业主为谁。两人一面各处视察一面说话。 那熟人用脚踢着新碾盘说： “中寨人自己坐在高山砦子上，却欢喜来到这大河边置产业；这是中寨王团总的，大钱七百吊！”</p><p class="bk-p">老船夫转着那双小眼睛，很羡慕的去欣赏一切，估计一切，把头点着，且对于碾坊中物件一一加以很得体的批评。后来两人就坐到那还未完工的白木条凳上去，熟人又说到这碾坊的将来，似乎是团总女儿陪嫁的妆奁。那人于是想起了翠翠，且记起大老托过他的事情来了，便问道： “伯伯，你翠翠今年十几岁？”</p><p class="bk-p">“满十四进十五岁。”老船夫说过这句话后，便接着在心中计算过去的年月。 “十四岁多能干！将来谁得她真有福气！”</p><p class="bk-p">“有什么福气？又无碾坊陪嫁，一个光人。”</p><p class="bk-p">“别说一个光人，一个有用的人，两只手抵得五座碾坊！洛阳桥也是鲁般两只手造的！……”这样那样的说着，说到后来，那人笑了。 老船夫也笑了，心想：“翠翠有两只手将来也去造洛阳桥吧，新鲜事！”</p><p class="bk-p">那人过了一会又说： “茶峒人年青男子眼睛光，选媳妇也极在行。伯伯，你若不多我的心时，我就说个笑话给你听。”</p><p class="bk-p">老船夫问：“是什么笑话。”</p><p class="bk-p">那人说：“伯伯你若不多心时，这笑话也可以当真话去听咧。”</p><p class="bk-p">接着说的下去就是顺顺家大老如何在人家赞美翠翠，且如何托他来探听老船夫口气那么一件事。末了同老船夫来转述另一回会话的情形。“我问他：‘大老，大老，你是说真话还是说笑话？’他就说：‘你为我去探听探听那老的，我欢喜翠翠，想要翠翠，是真话！’我说：‘我这口钝得很，说出了口老的一巴掌打来呢？’他说：‘你怕打，你先当笑话去说，不会挨打的！’所以，伯伯，我就把这件真事情当笑话来同你说了。你试想想，他初九从川东回来见我时，我应当如何回答他？”</p><p class="bk-p">老船夫记前一次大老亲口所说的话，知道大老的意思很真，且知道顺顺也欢喜欢翠翠，心里很高兴。但这件事照规矩得这个人带封点心亲自到碧溪岨家中去说，方见得慎重起事，老船夫就说：“等他来时你说：老家伙听过了笑话后，自己也说了个笑话，他说，‘车是车路，马是马路，各有走法。大老走的是车路，应当由大老爹爹作主，请了媒人来正正经经同我说。走的是马路，应当自己作主，站在渡口对溪高崖上，为翠翠唱三年六个月的歌。’”</p><p class="bk-p">“伯伯，若唱三年六个月的歌动得了翠翠的心，我赶明天就自己来唱歌了。”</p><p class="bk-p">“你以为翠翠肯了我还会不肯吗？”</p><p class="bk-p">“不咧，人家以为这件事你老人家肯了，翠翠便无有不肯呢。”</p><p class="bk-p">“不能那么说，这是她的事呵！”</p><p class="bk-p">“便是她的事，可是必需老的作主，人家也仍然以为在日头月光下唱三年六个月的歌，还不如得伯伯说一句话好！”</p><p class="bk-p">“那么，我说，我们就这样办，等他从川东回来时要他同顺顺去说明白。我呢，我也先问问翠翠；苦以为听了三年六个月的歌再跟那唱歌人走去有意思些，我就请你劝大老走他那弯弯曲曲的马路。”</p><p class="bk-p">“那好的。见了他我就说：‘大老，笑话吗，我已说过了。真话呢，看你自己的命运去了。’当真看他的命运去了，不过我明白他的命运，还是在你老人家手上捏着的。”</p><p class="bk-p">“不是那么说！我若捏得定这件事，我马上就答应了。”</p><p class="bk-p">这里两人把话说妥后，就过另一处看一只顺顺新近买来的三舱船去了。河街上顺顺吊脚楼方面，却有了如下事情。 翠翠虽被那乡绅女孩喊到身边去坐，地位非常之好，从窗口望出去，河中一切朗然在望，然而心中可不安宁。挤在其他几个窗口看热闹的人，似乎皆常常把眼光从河中景物挪到这边几个人身上来。还有些人故意装成有别的事情样子，从楼这边走过那一边，事实上却全为得是好仔细看看翠翠这方面几个人。翠翠心中老不自在，只想借故跑去。一会儿河下的炮声响了，几只从对河取齐的船只，直向这方面划来。 先是四条船皆相去不远，如四枝箭在水面射着，到了一半，已有两只船占先了些，再过一会子，那两只船中间便又有一只超过了并进的船只而前。看看船到了税局门前时，第二次炮声又响，那船便胜利了。这时节胜利的已判明属于河街人所划的一只，各处便皆响着庆祝的小鞭炮。那船于是沿了河街吊脚楼划去，鼓声蓬蓬作响，河边与吊脚楼各处，都同时呐喊表示快乐的祝贺。翠翠眼见在船头站定摇动小旗指挥进退头上包着红布的那个年青人，便是送酒葫芦到碧溪岨的二老，心中便印着三年前的旧事，“大鱼吃掉你！”“吃掉不吃掉，不用你管！”“狗，狗，你也看人叫！”想起狗，翠翠才注意到自己身边那只黄狗，已不知跑到什么地方去，便离了座位，在楼上各处找寻她的黄狗，把船头人忘掉了。 她一面在人丛里找寻黄狗，一面听人家正说些什么话。 一个大脸妇人问：“是谁家的人，坐到顺顺家当中窗口前的那块好地方？”</p><p class="bk-p">一个妇人就说：“是砦子上王乡绅家大姑娘，今天说是来看船，其实来看人，同时也让人看！人家命好，有福分坐那好地方！”</p><p class="bk-p">“看谁人？被谁看？”</p><p class="bk-p">“嗨，你还不明白，那乡绅想同顺顺打亲家呢。”</p><p class="bk-p">“那姑娘配什么人？是大老，还是二老？”</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
