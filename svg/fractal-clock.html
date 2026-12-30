@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Fractal Clock · XinxingStudio</title>
+    <meta name="description" content="分形時鐘 - 時鐘指針由分形樹枝構成，即時顯示時間，分形隨時間緩慢演化">
+    <style>
+/**
+ * Fractal Clock 分形時鐘 - 樣式表
+ *
+ * 設計原則：
+ * - 時鐘主題的優雅設計
+ * - 深色背景突顯分形細節
+ * - 指針使用漸層色彩
+ */
+
+/* === 重置與基礎樣式 === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a12;
+}
+
+/* === 主畫布 === */
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #12121f 0%, #0a0a12 100%);
+}
+
+/* === 數位時間顯示 === */
+#digital-time {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 18, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 12px 24px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    z-index: 50;
+}
+
+#time-display {
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 2rem;
+    font-weight: 300;
+    color: #a5b4fc;
+    letter-spacing: 0.1em;
+}
+
+/* === 控制面板 === */
+#controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(10, 10, 18, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px;
+    color: #fff;
+    width: 280px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+#controls h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #a5b4fc;
+}
+
+/* === 控制項群組 === */
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group > label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+}
+
+.control-group > label span {
+    color: #a5b4fc;
+    font-weight: 600;
+}
+
+.section-label {
+    font-size: 0.8rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px !important;
+}
+
+/* === 滑桿 === */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #6366f1;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #6366f1;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+/* === 顏色選項 === */
+.color-options {
+    display: flex;
+    gap: 8px;
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    padding: 3px;
+    transition: all 0.2s ease;
+}
+
+.color-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-btn.active {
+    border-color: #6366f1;
+}
+
+.color-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.color-preview.classic {
+    background: linear-gradient(135deg, #6366f1 0%, #a5b4fc 50%, #e0e7ff 100%);
+}
+
+.color-preview.neon {
+    background: linear-gradient(135deg, #f472b6 0%, #06b6d4 50%, #a3e635 100%);
+}
+
+.color-preview.nature {
+    background: linear-gradient(135deg, #78350f 0%, #22c55e 50%, #86efac 100%);
+}
+
+.color-preview.sunset {
+    background: linear-gradient(135deg, #dc2626 0%, #f97316 50%, #fcd34d 100%);
+}
+
+/* === 切換開關 === */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .toggle-slider {
+    background: #6366f1;
+}
+
+.toggle input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+/* === 統計資訊 === */
+.stats {
+    padding-top: 12px;
+    border-top: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.stat-row strong {
+    color: #a5b4fc;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+}
+
+/* === 說明面板 === */
+#info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(10, 10, 18, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #fff;
+    max-width: 260px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    z-index: 100;
+}
+
+#info-panel h2 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #c7d2fe;
+    margin-bottom: 10px;
+}
+
+#info-panel p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.hand-legend {
+    margin: 10px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6px;
+}
+
+.legend-color {
+    width: 16px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.legend-color.hour {
+    background: #6366f1;
+    height: 6px;
+}
+
+.legend-color.minute {
+    background: #a5b4fc;
+}
+
+.legend-color.second {
+    background: #f472b6;
+    height: 2px;
+}
+
+#info-panel .tip {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(99, 102, 241, 0.2);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* === 響應式設計 === */
+@media (max-width: 768px) {
+    #controls {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        width: auto;
+        padding: 16px;
+    }
+
+    #controls h1 {
+        font-size: 1rem;
+    }
+
+    #digital-time {
+        bottom: 20px;
+        padding: 8px 16px;
+    }
+
+    #time-display {
+        font-size: 1.5rem;
+    }
+
+    #info-panel {
+        display: none;
+    }
+}
+
+@media (max-height: 700px) {
+    #info-panel {
+        display: none;
+    }
+}
+
+/* === 動畫 === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#controls, #info-panel, #digital-time {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#time-display {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ---- FULLSCREEN OVERRIDE (xiaohu 1230) ---- */
+html,body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+body>.container,.container{max-width:none!important;width:100vw!important;height:100vh!important;margin:0!important;padding:0!important;display:block!important}
+.container>h1,.controls>h1,.controls>h2,#controls>h1,.hint,.info-panel,.footer,.demo-note,.stats,.interaction-hints{display:none!important}
+.controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.72)!important;padding:8px 12px!important;border-radius:12px!important;flex-wrap:wrap;max-width:calc(100vw - 30px);max-height:58vh;overflow-y:auto;gap:6px 14px}
+.controls label,.controls h2{color:#cfd8e0;font-size:12px}
+.controls input[type=range]{width:110px}
+#controls{position:fixed!important;left:12px!important;bottom:10px!important;top:auto!important;right:auto!important;z-index:99999;background:rgba(20,26,33,.78)!important;border-radius:12px!important;padding:10px 14px!important;max-width:300px;max-height:58vh;overflow-y:auto}
+#controls .control-group{margin:6px 0}
+body>canvas,#canvas,.container>canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block}
+.demo-wrap,.demo-area{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+
+</style>
+</head>
+<body>
+    <!-- 主畫布 -->
+    <canvas id="canvas"></canvas>
+
+    <!-- 數位時間顯示 -->
+    <div id="digital-time">
+        <span id="time-display">00:00:00</span>
+    </div>
+
+    <!-- 控制面板 -->
+    <div id="controls">
+        <h1>🕐 分形時鐘 Fractal Clock</h1>
+
+        <div class="control-group">
+            <label>分形深度: <span id="depth-display">6</span></label>
+            <input type="range" id="depth-slider" min="2" max="10" value="6" step="1">
+        </div>
+
+        <div class="control-group">
+            <label>分支角度: <span id="angle-display">25</span>°</label>
+            <input type="range" id="angle-slider" min="10" max="60" value="25" step="1">
+        </div>
+
+        <div class="control-group">
+            <label>縮放比例: <span id="scale-display">0.7</span></label>
+            <input type="range" id="scale-slider" min="0.5" max="0.85" value="0.7" step="0.01">
+        </div>
+
+        <!-- 顏色主題 -->
+        <div class="control-group">
+            <label class="section-label">顏色主題</label>
+            <div class="color-options">
+                <button class="color-btn active" data-color="classic" title="經典">
+                    <span class="color-preview classic"></span>
+                </button>
+                <button class="color-btn" data-color="neon" title="霓虹">
+                    <span class="color-preview neon"></span>
+                </button>
+                <button class="color-btn" data-color="nature" title="自然">
+                    <span class="color-preview nature"></span>
+                </button>
+                <button class="color-btn" data-color="sunset" title="日落">
+                    <span class="color-preview sunset"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 演化設定 -->
+        <div class="control-group">
+            <label class="section-label">分形演化</label>
+            <div class="toggle-row">
+                <span>動態演化</span>
+                <label class="toggle">
+                    <input type="checkbox" id="evolve-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span>顯示刻度</span>
+                <label class="toggle">
+                    <input type="checkbox" id="ticks-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-row">
+                <span>分支總數:</span>
+                <strong id="branch-display">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- 說明面板 -->
+    <div id="info-panel">
+        <h2>分形時鐘</h2>
+        <p>每根指針都是一棵分形樹：</p>
+        <div class="hand-legend">
+            <div class="legend-item">
+                <span class="legend-color hour"></span>
+                <span>時針 - 粗壯的主幹</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color minute"></span>
+                <span>分針 - 細長的枝條</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color second"></span>
+                <span>秒針 - 纖細的嫩枝</span>
+            </div>
+        </div>
+        <p class="tip">💡 開啟動態演化，分形會隨時間緩慢變化</p>
+    </div>
+
+    <script>
+/**
+ * Fractal Clock 分形時鐘
+ *
+ * 時鐘指針由分形樹枝構成
+ * - 時針、分針、秒針各為一棵分形樹
+ * - 即時顯示時間
+ * - 分形可隨時間緩慢演化
+ *
+ * @author Awesome Web Toys 1000
+ * @version 1.0.0
+ */
+
+(function() {
+    'use strict';
+
+    // ==================== 常數設定 ====================
+
+    const CONFIG = {
+        DEFAULT_DEPTH: 6,
+        DEFAULT_ANGLE: 25,
+        DEFAULT_SCALE: 0.7,
+        CLOCK_RADIUS_RATIO: 0.38,  // 時鐘半徑佔畫面的比例
+        HOUR_LENGTH_RATIO: 0.5,    // 時針長度比例
+        MINUTE_LENGTH_RATIO: 0.7,  // 分針長度比例
+        SECOND_LENGTH_RATIO: 0.8   // 秒針長度比例
+    };
+
+    // 顏色主題
+    const COLOR_THEMES = {
+        classic: {
+            hour: { base: '#6366f1', tip: '#a5b4fc' },
+            minute: { base: '#818cf8', tip: '#c7d2fe' },
+            second: { base: '#f472b6', tip: '#fbcfe8' },
+            ticks: '#4338ca',
+            center: '#6366f1'
+        },
+        neon: {
+            hour: { base: '#06b6d4', tip: '#67e8f9' },
+            minute: { base: '#a3e635', tip: '#d9f99d' },
+            second: { base: '#f472b6', tip: '#fbcfe8' },
+            ticks: '#0891b2',
+            center: '#06b6d4'
+        },
+        nature: {
+            hour: { base: '#78350f', tip: '#a16207' },
+            minute: { base: '#166534', tip: '#22c55e' },
+            second: { base: '#86efac', tip: '#bbf7d0' },
+            ticks: '#14532d',
+            center: '#166534'
+        },
+        sunset: {
+            hour: { base: '#dc2626', tip: '#f87171' },
+            minute: { base: '#f97316', tip: '#fdba74' },
+            second: { base: '#fcd34d', tip: '#fef08a' },
+            ticks: '#9a3412',
+            center: '#ea580c'
+        }
+    };
+
+    // ==================== 全域狀態 ====================
+
+    const state = {
+        canvas: null,
+        ctx: null,
+        width: 0,
+        height: 0,
+        centerX: 0,
+        centerY: 0,
+        clockRadius: 0,
+
+        // 分形參數
+        depth: CONFIG.DEFAULT_DEPTH,
+        branchAngle: CONFIG.DEFAULT_ANGLE,
+        scaleFactor: CONFIG.DEFAULT_SCALE,
+
+        // 顏色主題
+        colorTheme: 'classic',
+
+        // 選項
+        evolving: true,
+        showTicks: true,
+
+        // 動畫
+        animationId: null,
+        evolveOffset: 0,
+
+        // 統計
+        branchCount: 0
+    };
+
+    // ==================== 初始化 ====================
+
+    function init() {
+        state.canvas = document.getElementById('canvas');
+        state.ctx = state.canvas.getContext('2d');
+
+        resizeCanvas();
+        bindEvents();
+        animate();
+    }
+
+    /**
+     * 調整畫布尺寸
+     */
+    function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+
+        state.canvas.width = state.width * dpr;
+        state.canvas.height = state.height * dpr;
+        state.canvas.style.width = state.width + 'px';
+        state.canvas.style.height = state.height + 'px';
+
+        state.ctx.scale(dpr, dpr);
+
+        // 計算時鐘中心和半徑
+        state.centerX = state.width / 2;
+        state.centerY = state.height / 2;
+        state.clockRadius = Math.min(state.width, state.height) * CONFIG.CLOCK_RADIUS_RATIO;
+    }
+
+    // ==================== 事件綁定 ====================
+
+    function bindEvents() {
+        window.addEventListener('resize', debounce(resizeCanvas, 200));
+
+        // 深度滑桿
+        document.getElementById('depth-slider').addEventListener('input', (e) => {
+            state.depth = parseInt(e.target.value, 10);
+            document.getElementById('depth-display').textContent = state.depth;
+        });
+
+        // 角度滑桿
+        document.getElementById('angle-slider').addEventListener('input', (e) => {
+            state.branchAngle = parseInt(e.target.value, 10);
+            document.getElementById('angle-display').textContent = state.branchAngle;
+        });
+
+        // 縮放比例滑桿
+        document.getElementById('scale-slider').addEventListener('input', (e) => {
+            state.scaleFactor = parseFloat(e.target.value);
+            document.getElementById('scale-display').textContent = state.scaleFactor.toFixed(2);
+        });
+
+        // 顏色按鈕
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.colorTheme = btn.dataset.color;
+            });
+        });
+
+        // 演化切換
+        document.getElementById('evolve-toggle').addEventListener('change', (e) => {
+            state.evolving = e.target.checked;
+        });
+
+        // 刻度切換
+        document.getElementById('ticks-toggle').addEventListener('change', (e) => {
+            state.showTicks = e.target.checked;
+        });
+    }
+
+    // ==================== 繪製 ====================
+
+    /**
+     * 清除畫布
+     */
+    function clearCanvas() {
+        state.ctx.fillStyle = '#0a0a12';
+        state.ctx.fillRect(0, 0, state.width, state.height);
+    }
+
+    /**
+     * 繪製時鐘刻度
+     */
+    function drawClockFace() {
+        const ctx = state.ctx;
+        const theme = COLOR_THEMES[state.colorTheme];
+
+        // 繪製外圈
+        ctx.beginPath();
+        ctx.arc(state.centerX, state.centerY, state.clockRadius + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.1)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (!state.showTicks) return;
+
+        // 繪製刻度
+        for (let i = 0; i < 60; i++) {
+            const angle = (i / 60) * Math.PI * 2 - Math.PI / 2;
+            const isHour = i % 5 === 0;
+
+            const innerRadius = state.clockRadius - (isHour ? 20 : 10);
+            const outerRadius = state.clockRadius;
+
+            const x1 = state.centerX + Math.cos(angle) * innerRadius;
+            const y1 = state.centerY + Math.sin(angle) * innerRadius;
+            const x2 = state.centerX + Math.cos(angle) * outerRadius;
+            const y2 = state.centerY + Math.sin(angle) * outerRadius;
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = theme.ticks;
+            ctx.lineWidth = isHour ? 3 : 1;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        // 繪製中心點
+        ctx.beginPath();
+        ctx.arc(state.centerX, state.centerY, 8, 0, Math.PI * 2);
+        ctx.fillStyle = theme.center;
+        ctx.fill();
+    }
+
+    /**
+     * 繪製分形樹枝（遞迴）
+     */
+    function drawFractalBranch(x, y, length, angle, depth, lineWidth, colors, evolveAmount) {
+        if (depth <= 0 || length < 1) return;
+
+        state.branchCount++;
+
+        const ctx = state.ctx;
+
+        // 計算終點
+        const endX = x + Math.cos(angle) * length;
+        const endY = y + Math.sin(angle) * length;
+
+        // 計算顏色漸層
+        const t = 1 - depth / state.depth;
+        const color = lerpColor(colors.base, colors.tip, t);
+
+        // 繪製分支
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(endX, endY);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // 計算演化後的分支角度
+        const evolvedAngle = state.branchAngle + evolveAmount;
+        const angleRad = (evolvedAngle * Math.PI) / 180;
+
+        // 計算下一層參數
+        const nextLength = length * state.scaleFactor;
+        const nextWidth = Math.max(0.5, lineWidth * 0.7);
+
+        // 遞迴繪製左右分支
+        drawFractalBranch(
+            endX, endY,
+            nextLength,
+            angle - angleRad,
+            depth - 1,
+            nextWidth,
+            colors,
+            evolveAmount
+        );
+
+        drawFractalBranch(
+            endX, endY,
+            nextLength,
+            angle + angleRad,
+            depth - 1,
+            nextWidth,
+            colors,
+            evolveAmount
+        );
+    }
+
+    /**
+     * 繪製時鐘指針（分形樹）
+     */
+    function drawClockHand(angle, length, baseWidth, colors, depth, evolveAmount) {
+        // 從中心開始繪製
+        const startX = state.centerX;
+        const startY = state.centerY;
+
+        // 角度轉換（12 點鐘方向為 0）
+        const radAngle = angle - Math.PI / 2;
+
+        // 繪製主幹
+        const mainEndX = startX + Math.cos(radAngle) * length * 0.3;
+        const mainEndY = startY + Math.sin(radAngle) * length * 0.3;
+
+        state.ctx.beginPath();
+        state.ctx.moveTo(startX, startY);
+        state.ctx.lineTo(mainEndX, mainEndY);
+        state.ctx.strokeStyle = colors.base;
+        state.ctx.lineWidth = baseWidth;
+        state.ctx.lineCap = 'round';
+        state.ctx.stroke();
+
+        // 從主幹末端開始分形
+        drawFractalBranch(
+            mainEndX, mainEndY,
+            length * 0.7,
+            radAngle,
+            depth,
+            baseWidth * 0.8,
+            colors,
+            evolveAmount
+        );
+    }
+
+    /**
+     * 繪製整個時鐘
+     */
+    function drawClock() {
+        const now = new Date();
+        const hours = now.getHours() % 12;
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const milliseconds = now.getMilliseconds();
+
+        // 計算精確角度（帶平滑過渡）
+        const secondAngle = ((seconds + milliseconds / 1000) / 60) * Math.PI * 2;
+        const minuteAngle = ((minutes + seconds / 60) / 60) * Math.PI * 2;
+        const hourAngle = ((hours + minutes / 60) / 12) * Math.PI * 2;
+
+        // 更新數位時間
+        updateDigitalTime(hours, minutes, seconds);
+
+        // 清除畫布
+        clearCanvas();
+
+        // 重置分支計數
+        state.branchCount = 0;
+
+        // 計算演化偏移（如果啟用）
+        let evolveAmount = 0;
+        if (state.evolving) {
+            state.evolveOffset += 0.01;
+            evolveAmount = Math.sin(state.evolveOffset) * 5;
+        }
+
+        // 繪製時鐘面
+        drawClockFace();
+
+        const theme = COLOR_THEMES[state.colorTheme];
+
+        // 繪製時針（最粗，深度較淺）
+        drawClockHand(
+            hourAngle,
+            state.clockRadius * CONFIG.HOUR_LENGTH_RATIO,
+            6,
+            theme.hour,
+            Math.max(2, state.depth - 2),
+            evolveAmount
+        );
+
+        // 繪製分針
+        drawClockHand(
+            minuteAngle,
+            state.clockRadius * CONFIG.MINUTE_LENGTH_RATIO,
+            4,
+            theme.minute,
+            Math.max(2, state.depth - 1),
+            evolveAmount * 1.2
+        );
+
+        // 繪製秒針（最細，深度最深）
+        drawClockHand(
+            secondAngle,
+            state.clockRadius * CONFIG.SECOND_LENGTH_RATIO,
+            2,
+            theme.second,
+            state.depth,
+            evolveAmount * 1.5
+        );
+
+        // 更新統計
+        updateStats();
+    }
+
+    // ==================== 動畫迴圈 ====================
+
+    function animate() {
+        drawClock();
+        state.animationId = requestAnimationFrame(animate);
+    }
+
+    // ==================== UI 更新 ====================
+
+    function updateDigitalTime(hours, minutes, seconds) {
+        const h = String(hours || 12).padStart(2, '0');
+        const m = String(minutes).padStart(2, '0');
+        const s = String(seconds).padStart(2, '0');
+        document.getElementById('time-display').textContent = `${h}:${m}:${s}`;
+    }
+
+    function updateStats() {
+        let branchStr;
+        if (state.branchCount >= 1000) {
+            branchStr = (state.branchCount / 1000).toFixed(1) + 'K';
+        } else {
+            branchStr = state.branchCount.toString();
+        }
+        document.getElementById('branch-display').textContent = branchStr;
+    }
+
+    // ==================== 工具函數 ====================
+
+    /**
+     * 顏色線性插值
+     */
+    function lerpColor(color1, color2, t) {
+        // 解析 hex 顏色
+        const c1 = hexToRgb(color1);
+        const c2 = hexToRgb(color2);
+
+        const r = Math.round(c1.r + (c2.r - c1.r) * t);
+        const g = Math.round(c1.g + (c2.g - c1.g) * t);
+        const b = Math.round(c1.b + (c2.b - c1.b) * t);
+
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function hexToRgb(hex) {
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        } : { r: 0, g: 0, b: 0 };
+    }
+
+    function debounce(func, wait) {
+        let timeout;
+        return function(...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func(...args), wait);
+        };
+    }
+
+    // ==================== 啟動 ====================
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+
+</script>
+<div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 Microsoft YaHei,sans-serif;color:rgba(128,128,128,.55);pointer-events:none">互动玩具改编自 stephen-taipei/awesome-web-toys-1000（未声明许可，署名收藏）· 小鹈全屏单文件版</div>
+</body>
+</html>
