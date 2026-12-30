@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猫城记 · 馨星映画 XinxingStudio</title>
+<style>
+
+:root{--bg:#0d0f14;--card:#161a22;--line:#242a36;--txt:#eef1f6;--dim:#9aa3b2;--acc:#ff4d3d;--acc2:#3d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--acc2);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:#ff4d5e}
+nav{display:flex;gap:6px;margin-left:0}
+nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+nav button.on{color:#fff;border-color:var(--line);background:var(--card)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.sec{display:none}.sec.on{display:block}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:22px}
+.shead .sub{color:var(--dim);font-size:13px}
+.tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.mv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.mv .ph{aspect-ratio:2/3;background:#0a0c10 center/cover no-repeat;display:block}
+.mv .meta{padding:8px 10px}
+.mv .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .y{font-size:11px;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .d{flex:none;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.row .t{flex:1;min-width:200px;font-weight:600}
+.row .go{flex:none;background:var(--acc);color:#fff;border:none;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.row .go.alt{background:var(--acc2)}
+.note{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.7}
+#lb{position:fixed;inset:0;background:rgba(5,6,9,.94);z-index:50;display:none;overflow:auto;padding:30px 16px}
+#lb.on{display:block}
+#lb .in{max-width:1000px;margin:0 auto}
+#lb .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#lb .top h3{font-size:18px;flex:1}
+#lb .x{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 14px;cursor:pointer}
+#lb .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+#lb .imgs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb .imgs img{width:100%;display:block}
+#lb .imgs figcaption{padding:6px 10px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 20px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hin{gap:10px}nav{margin-left:0}}
+
+
+/* ===== Xinxing Portal 2026-12-29 公共架构样式 ===== */
+html,body{max-width:100%;overflow-x:hidden}
+nav{max-width:100%;min-width:0}
+.hin>nav{min-width:0}
+.igitem{min-width:0}
+nav a.navlink{color:var(--dim);padding:7px 9px;border-radius:9px;font-size:13px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a.navlink:hover{color:var(--txt)}
+@media(max-width:900px){
+  .hin{padding:10px 14px;gap:8px}
+  nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  nav button,nav a.navlink{font-size:13px;padding:6px 10px;flex:none}
+}
+/* 纯标题直达列表（无框编辑式列表） */
+.pfeed{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.prow{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:15px 2px;display:flex;align-items:baseline;gap:14px}
+.prow:hover{background:rgba(255,255,255,.025);border-color:rgba(111,227,255,.22)}
+.prow .stag{flex:none;font-size:11px;color:#7f93a8;background:none;border:none;border-radius:0;padding:0;min-width:42px;white-space:nowrap}
+.prow .stag.cn{color:#6fe3ff}
+.pnew{flex:none;background:#e63946;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;letter-spacing:.5px}
+a.ptitle{flex:1;min-width:0;color:#e6eef7;font-size:15px;line-height:1.7;text-decoration:none;border-bottom:none;word-break:break-word}
+a.ptitle:hover{color:#6fe3ff;text-decoration:underline;text-underline-offset:4px}
+.prow .psrc{flex:none;font-size:12px;color:#6c7d91;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  .prow{padding:13px 2px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  a.ptitle{flex:1 1 calc(100% - 120px);font-size:15px;line-height:1.65}
+  .prow .psrc{display:none}
+}
+/* 页码器：1 2 3 4 5 6 7 ... 上一页 下一页 */
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:26px 0 10px}
+.pager a,.pager span.cur{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#cfdbe8;font-size:14px;text-decoration:none;min-width:38px;text-align:center}
+.pager a:hover{border-color:#6fe3ff;color:#fff}
+.pager span.cur{background:rgba(111,227,255,.14);border-color:rgba(111,227,255,.5);color:#fff;font-weight:600}
+.pager span.dots{border:none;background:none;color:#7f8ea3;padding:6px 2px}
+/* 独立列表页顶部包装 */
+.subwrap{max-width:1200px;margin:0 auto;padding:26px 20px 30px}
+.phead-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.phead-top h1{font-size:24px;margin:0}
+.phead-top .psub{color:var(--dim);font-size:13px}
+.pnotice{font-size:12px;color:#8b98ab;line-height:1.7;margin:10px 0 4px}
+.plat-bar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;padding:12px 14px;background:rgba(22,26,34,.8);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.plat-bar span{color:#8b98ab;font-size:12px;margin-right:4px}
+.plat-bar a{color:#b8d8ee;text-decoration:none}
+.plat-bar a:hover{color:#6fe3ff;text-decoration:underline}
+.backline{display:inline-block;margin-top:6px;font-size:13px;color:#9fb4c4}
+/* 主站首页 Banner 与两大块 */
+.home-banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #243244;background:linear-gradient(120deg,#0f2233 0%,#122a3d 45%,#0d1622 100%);padding:44px 36px 40px;margin-bottom:26px}
+.home-banner.has-img{background-image:var(--banner-img);background-size:cover;background-position:center}
+.home-banner .bk-tag{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:rgba(111,227,255,.78)}
+.home-banner h1{font-size:34px;letter-spacing:1.5px;margin:12px 0 10px;color:#f4fbff}
+.home-banner p{color:#b9cfe0;font-size:15px;max-width:720px;line-height:1.8}
+.home-banner .bbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-banner .bbtns button,.home-banner .bbtns a{display:inline-block;background:rgba(111,227,255,.12);border:1px solid rgba(111,227,255,.45);color:#e8fbff;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;text-decoration:none}
+.home-banner .bbtns button:hover,.home-banner .bbtns a:hover{background:rgba(111,227,255,.22)}
+.arch2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+@media(max-width:900px){.arch2{grid-template-columns:1fr}}
+.arch-block{border-radius:16px;border:1px solid #263445;padding:24px 22px;background:linear-gradient(165deg,rgba(19,29,42,.96),rgba(13,17,24,.98))}
+.arch-block.pay{border-color:rgba(214,178,106,.32);background:linear-gradient(165deg,rgba(36,30,22,.72),rgba(15,16,21,.98))}
+.arch-kicker{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#6fe3ff;margin-bottom:10px}
+.arch-block.pay .arch-kicker{color:#e3c07b}
+.arch-block h2{font-size:22px;margin-bottom:8px}
+.arch-block .adesc{color:#9fb0c2;font-size:13px;line-height:1.7;margin-bottom:16px}
+.aitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;cursor:pointer;text-decoration:none;color:var(--txt)}
+.aitem:hover{border-color:rgba(111,227,255,.42);background:rgba(111,227,255,.05)}
+.aitem .at{font-weight:600;font-size:15px}
+.aitem .ad{font-size:12px;color:#93a5b8;margin-top:3px}
+.aitem .ar{flex:none;font-size:12px;color:#6fe3ff;white-space:nowrap}
+.arch-block.pay .aitem .ar{color:#e3c07b}
+.arch-block.pay .aitem{cursor:default}
+.arch-block.pay .aitem:hover{border-color:rgba(227,192,123,.35)}
+.dual-home{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.dual-home{grid-template-columns:1fr}}
+.mini-feed .prow{padding:10px 13px}
+.mini-feed a.ptitle{font-size:14px;line-height:1.55}
+.more-link{display:inline-block;margin-top:14px;font-size:13px;color:#6fe3ff;text-decoration:none}
+/* 文学著作书卡 */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.cat-tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.cat-tabs button.on{color:#e8fbff;border-color:rgba(111,227,255,.5);background:rgba(111,227,255,.1)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr}}
+.book-card{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(20,30,43,.96),rgba(12,16,24,.98));border:1px solid #273547;border-radius:15px;padding:24px 22px 22px;transition:border-color .2s,transform .2s}
+.book-card:hover{border-color:rgba(111,227,255,.5);transform:translateY(-2px)}
+.book-card .bk-cat{font-size:11px;letter-spacing:2px;color:#6fe3ff;margin-bottom:10px}
+.book-card h3{font-size:22px;line-height:1.35;min-height:30px;margin-bottom:8px;color:#f2f8ff}
+.book-card .bk-author{font-size:13px;color:#a9b8c8;min-height:22px;margin-bottom:12px}
+.book-card p{font-size:13px;color:#96a8ba;line-height:1.75;flex:1}
+.book-card .bk-meta{font-size:12px;color:#7e91a5;margin:14px 0 12px}
+.book-card a.bk-go{display:block;text-align:center;padding:11px 14px;border-radius:10px;background:rgba(111,227,255,.11);border:1px solid rgba(111,227,255,.4);color:#e6fbff;text-decoration:none;font-size:14px;font-weight:600}
+.book-card a.bk-go:hover{background:rgba(111,227,255,.22)}
+/* 书籍阅读页（纯净书页排版） */
+.read-box{max-width:760px;margin:0 auto;background:transparent;border:none;padding:12px 6px 24px;margin-top:12px}
+@media(max-width:640px){.read-box{padding:6px 2px 20px}}
+.read-box h2.bk-ch{font-size:22px;color:#f2f7fd;font-weight:700;margin:8px 0 24px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:1px}
+.read-box h3.bk-it{font-size:17px;color:#d9ecfa;margin:20px 0 10px}
+.read-box .bk-sub{text-align:center;color:#7f93a8;font-size:14px;letter-spacing:4px;margin:22px 0 18px}
+.read-box p.bk-p{font-size:17px;line-height:2.0;color:#e4ecf5;margin:0 0 1.05em;text-align:justify;text-indent:2em;letter-spacing:.2px}
+.read-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#9fb4c4}
+.read-nav select{background:#161c26;color:#dbe7f3;border:1px solid #2a3646;border-radius:8px;padding:6px 10px;font-size:13px}
+/* 页脚官方链接：无框纯链接图标流 */
+.icon-wall{border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:40px auto 0;padding:32px 20px 24px}
+.icon-wall .iw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.icon-wall .iw-head h2{font-size:13px;font-weight:600;color:#cbd5e1;letter-spacing:2px;margin:0}
+.icon-wall .iw-head span{font-size:12px;color:#64748b}
+.irow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:8px}
+.irow:last-child{margin-bottom:0}
+.irow .irow-t{flex:none;width:64px;font-size:12px;color:#6f8196;letter-spacing:1px}
+.irow .ilinks{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+a.ilink{display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:none;border:none;border-radius:0;color:#a3b1c2;font-size:12px;flex:0 0 auto;max-width:100%;line-height:1.4;text-decoration:none;opacity:.88;transition:color .15s,opacity .15s;white-space:nowrap;max-width:100%;min-width:0}a.ilink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.ilink:hover{color:#fff;opacity:1;background:none;border:none;text-decoration:none}
+a.ilink img{width:19px;height:19px;object-fit:contain;display:block}
+@media(max-width:1100px){
+  .irow .ilinks{gap:5px 8px}
+}
+@media(max-width:680px){
+  .irow{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .irow .irow-t{width:auto;font-size:11px}
+  .irow .ilinks{gap:5px 8px}
+  a.ilink{font-size:12px}
+}
+@media(max-width:480px){
+  .irow .ilinks{gap:4px 6px}
+}
+
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Xinxing<b>Studio</b></a>
+  <nav>
+    <a class="navlink" href="index.html#s-home">首页</a>
+    <a class="navlink" href="index.html#s-lit">文学著作</a>
+    <a class="navlink" href="index.html#s-photo">摄影图库</a>
+    <a class="navlink" href="index.html#s-score">音乐乐谱</a><a class="navlink" href="index.html#s-audio">音乐赏析</a>
+    <a class="navlink" href="index.html#s-gal">电影海报</a>
+    <a class="navlink" href="index.html#s-svg">SVG欣赏</a><a class="navlink" href="index.html#s-film">AI短片</a>
+    <a class="navlink" href="news.html">AI资讯</a>
+    <a class="navlink" href="comp.html">AI赛事</a>
+    <a class="navlink" href="index.html#s-dl">精品下载</a>
+    <a class="navlink" href="index.html#s-game">小游戏</a><a class="navlink" href="index.html#s-about">关于本站</a>
+  </nav>
+</div></header>
+<div class="subwrap">
+<div class="read-nav" style="margin-top:0;margin-bottom:18px">
+  <a href="author-laoshe.html" style="color:#6fe3ff;text-decoration:none">← 返回作家页</a>
+  <span style="color:#e8f2fc;font-weight:600;font-size:15px">猫城记（第22页） · 老舍 著</span>
+  <a class="pglink" href="book-laoshe-l-maochengji-21.html" style="color:#6fe3ff">上一页</a><a class="pglink" href="book-laoshe-l-maochengji-23.html" style="color:#6fe3ff">下一页</a>
+  <select onchange="if(this.value)location.href=this.value"><option value="book-laoshe-l-maochengji.html">第 1 / 27 页</option><option value="book-laoshe-l-maochengji-2.html">第 2 / 27 页</option><option value="book-laoshe-l-maochengji-3.html">第 3 / 27 页</option><option value="book-laoshe-l-maochengji-4.html">第 4 / 27 页</option><option value="book-laoshe-l-maochengji-5.html">第 5 / 27 页</option><option value="book-laoshe-l-maochengji-6.html">第 6 / 27 页</option><option value="book-laoshe-l-maochengji-7.html">第 7 / 27 页</option><option value="book-laoshe-l-maochengji-8.html">第 8 / 27 页</option><option value="book-laoshe-l-maochengji-9.html">第 9 / 27 页</option><option value="book-laoshe-l-maochengji-10.html">第 10 / 27 页</option><option value="book-laoshe-l-maochengji-11.html">第 11 / 27 页</option><option value="book-laoshe-l-maochengji-12.html">第 12 / 27 页</option><option value="book-laoshe-l-maochengji-13.html">第 13 / 27 页</option><option value="book-laoshe-l-maochengji-14.html">第 14 / 27 页</option><option value="book-laoshe-l-maochengji-15.html">第 15 / 27 页</option><option value="book-laoshe-l-maochengji-16.html">第 16 / 27 页</option><option value="book-laoshe-l-maochengji-17.html">第 17 / 27 页</option><option value="book-laoshe-l-maochengji-18.html">第 18 / 27 页</option><option value="book-laoshe-l-maochengji-19.html">第 19 / 27 页</option><option value="book-laoshe-l-maochengji-20.html">第 20 / 27 页</option><option value="book-laoshe-l-maochengji-21.html">第 21 / 27 页</option><option value="book-laoshe-l-maochengji-22.html" selected>第 22 / 27 页</option><option value="book-laoshe-l-maochengji-23.html">第 23 / 27 页</option><option value="book-laoshe-l-maochengji-24.html">第 24 / 27 页</option><option value="book-laoshe-l-maochengji-25.html">第 25 / 27 页</option><option value="book-laoshe-l-maochengji-26.html">第 26 / 27 页</option><option value="book-laoshe-l-maochengji-27.html">第 27 / 27 页</option></select>
+</div><div class="read-box"><p class="bk-p">Солнце уже село, загорелась розовая заря, легкий туман еще больше оттенял красоту неба и жалкое безмолвие земли. Стояла полнейшая тишина, лишь ветерок ударял мне то в спину, то в мокрое от слез лицо. Доисторическая пустыня была, наверное, не такой мертвой, как этот огромный город!</p><p class="bk-p">Войдя к Маленькому Скорпиону, я увидел в темноте сидящего человека. Он был явно выше ростом, чем мой приятель.</p><p class="bk-p">–Кто это?– громко спросил незнакомец.</p><p class="bk-p">Уже по его решительному, прямому вопросу я понял, что имею дело не с обычным человеком-кошкой.</p><p class="bk-p">–Иностранец, с Земли.</p><p class="bk-p">–А, земной господин! Садись!– Его приглашение походило на приказ, но опять-таки подкупало своей прямотой.</p><p class="bk-p">–А кто ты?– спросил я, в свою очередь, садясь рядом с ним, чтобы разглядеть его как следует.</p><p class="bk-p">Он оказался не только высок, но и широк в плечах; уши, нос и рот утопали в густых волосах, оставались лишь большие горящие глаза.</p><p class="bk-p">–Я – Большой Ястреб,– сказал он.– Это мое прозвище, а не настоящее имя. Почему меня так называют? Да потому, что боятся. Честных людей в нашей стране считают страшными, отвратительными!..</p><p class="bk-p">Небо совсем потемнело, осталось одно красное облако, которое, словно огромный цветок, стояло над самой головой Большого Ястреба. Я смотрел на облако как зачарованный и вспоминал недавнюю красную зарю.</p><p class="bk-p">–Днем я не решаюсь выходить, но вечерами иногда навещаю Маленького Скорпиона,– нарушил молчание мой собеседник.</p><p class="bk-p">–А почему не решаешься днем?..</p><p class="bk-p">–Кроме Маленького Скорпиона, все мне враги. Я живу в горах, всю прошлую ночь я шел, потом скрывался весь день. Дай мне что-нибудь пожевать –ничего не ел целые сутки.</p><p class="bk-p">–Вот дурманные листья.</p><p class="bk-p">–Нет, уж лучше с голоду помереть, чем это!</p><p class="bk-p">Такого решительного человека я видел в Кошачьем государстве впервые. Я позвал Дурман, чтобы достать еды; девушка была дома, но выйти к нам не захотела.</p><p class="bk-p">–Оставь ее. Женщины тоже боятся меня. Все равно смерть уже близко – можно и поголодать.</p><p class="bk-p">–Иностранцы вторглись?– вспомнил я.</p><p class="bk-p">–Да, поэтому я и пришел к Маленькому Скорпиону.</p><p class="bk-p">–Он излишне пессимистичен и в то же время чересчур легкомыслен.– Откровенность несколько скрашивала мой укор.</p><p class="bk-p">–Он умен, поэтому и пессимист. А что ты сказал дальше? Я не совсем понял. Если мне нужно решить что-нибудь серьезное, я всегда иду к нему. Пессимисты боятся жизни, но не смерти. А наши соотечественники чересчур веселы, даже когда еле на ногах держатся от голода. Они с самого рождения не умеют горевать, вернее – думать. Только Маленький Скорпион умеет, его можно считать вторым честным человеком после меня.</p><p class="bk-p">–Ты тоже пессимист?– спросил я, не сомневаясь в его достоинствах, но затрудняясь отнести к ним самоуверенность.</p><p class="bk-p">–Я? Нет. Поэтому все и боятся меня. Если бы я горевал, как Маленький Скорпион, меня бы не прогнали в горы. В этом наше различие. Он ненавидит этих безголовых и жестоких людей, однако не осмеливается тронуть их. А у меня нет к ним ненависти. Я хочу прочистить им мозги, показать, что они не очень-то похожи на людей, поэтому я задеваю их. Но когда надвигается опасность, мы с Маленьким Скорпионом заодно – мы не боимся.</p><p class="bk-p">–Ты, наверное, занимался политикой?</p><p class="bk-p">–Да. В свое время я выступал против дурманных листьев, проституции, многоженства, убеждал, чтобы и другие выступали. А в результате и старые, и новые деятели объявили меня закоренелым преступником. Ты должен знать, что человек, в чем-то отказывающий себе или стремящийся к наукам, считается у нас лицемером. Если ты вздумаешь ходить пешком, окружающие не поймут, что тебе противно ездить на чужих головах, не станут подражать тебе, а ославят лицемером. Наши государственные деятели и студенты все время твердят об экономике, политике, разных «измах» и «аниях», но стоит тебе спросить, что это такое, как они возмущенно закатят глаза. А простолюдины?! Предложи им монету – они поднимут тебя на смех, посоветуй меньше есть дурманных листьев – скажут, что ты ханжа. От императора до простого люда – все считают дурные поступки естественными, а хорошие – лицемерными. Поэтому они и занимаются убийствами, искореняя, как они считают, лицемерие.</p><p class="bk-p">По-моему, каких бы политических взглядов ты ни придерживался, всякое преобразование нужно начинать с экономики и проводить его честно. А среди наших деятелей нет ни одного честного человека, и в экономике они ничего не смыслят. Власть для них – только средство угнетать да притеснять. Между тем сельское хозяйство и промышленность в полном развале. Когда находится человек вроде меня, который хочет построить политику на научных и гуманных принципах, его объявляют лжецом, потому что иначе деятелям пришлось бы признать собственную неправоту. Кстати, даже если бы они решились ее признать, их все равно бы не поняли.</p><p class="bk-p">В свое время бесчестная политика родилась как результат экономического развала. Сейчас об экономике вообще никто не беспокоится; восстановить ее не легче, чем воскресить мертвеца. Мы пережили слишком много политических потрясений, и с каждым из этих потрясений все человеческое обесценивалось, а злодеи побеждали. Теперь они ждут последней победы, и тогда выяснится, кто же из них злее всех. Стоит мне заговорить о человечности, как меня оплевывают с ног до головы. Любая теория, которая успешно применяется за границей, попадая к нам, становится отвратительной; лучшие дары природы превращаются у нас в дурманные листья! Однако я не отчаиваюсь: человеческая совесть сильнее меня, она ярче солнца. Я не боюсь протестовать и делаю это при каждом удобном случае. Знаю, что не увижу плоды своих трудов, но ведь моя совесть долговечнее моей жизни!</p><p class="bk-p">Большой Ястреб замолчал, слышалось только его шумное дыхание. Я невольно восхитился этим человеком: ведь он не баловень толпы, не предмет бездумного поклонения, а тысячекратно оплеванная и обруганная жертва, мессия, которому предстоит снять позор с людей-кошек.</p><p class="bk-p">Вернулся Маленький Скорпион. Он никогда не приходил так поздно.</p><p class="bk-p">–Как ты кстати!– воскликнул он, обнимая Большого Ястреба, который кинулся ему навстречу.</p><p class="bk-p">Из глаз обоих потекли слезы. Я не решался спросить, чем они так взволнованы, а Маленький Скорпион продолжал:</p><p class="bk-p">–И все же твой приход мало поможет.</p><p class="bk-p">–Я знаю. Не только не поможет, а помешает тебе. Но я не мог не прийти. Пробил мой час!</p><p class="bk-p">–Что ты задумал?</p><p class="bk-p">–Смерть в бою я предоставляю тебе. Сам я умру бесславно и все-таки не понапрасну. Сколько у тебя войска?</p><p class="bk-p">–Немного. Отцовские солдаты уже отступили, а другие собираются отступить. Только солдаты Большой Мухи могут послушаться моего приказа, но если они узнают, что ты здесь, отпадут даже они.</p><p class="bk-p">–Понимаю,– хмуро ответил Большой Ястреб.– А ты не можешь повернуть отцовских солдат на врага?</p><p class="bk-p">–Боюсь, ничего не получится…</p><p class="bk-p">–Казни для острастки парочку офицеров!..</p><p class="bk-p">–Ими командует отец…</p><p class="bk-p">–Соври им, скажи, что у меня много солдат, что ты послал меня на фронт, но я ослушался твоего приказа…</p><p class="bk-p">–Предположим. Хотя у тебя нет ни одного солдата, я могу сказать, будто их сто тысяч. А что потом?</p><p class="bk-p">–Потом убей меня и выставь мою голову на улице. Тогда солдаты подчинятся тебе – ведь они знают меня!</p><p class="bk-p">–Боюсь, что это в самом деле единственный выход… Но я еще должен сказать им, будто отец передал мне командование.</p><p class="bk-p">–Да, и поскорее, потому что враг уже подходит. Чем больше ты успеешь набрать солдат, тем лучше. А я, друг, покончу с собой, чтобы тебе не пришлось стать моим палачом.</p><p class="bk-p">–Погодите!– воскликнул я дрожащим голосом.– Погодите! Что это даст вам?</p><p class="bk-p">–Ничего,– все так же хмуро ответил Большой Ястреб.– У врага гораздо лучше и солдаты, и оружие, мы вряд ли одолеем его даже всей страной. Но если наша гибель будет замечена, она сможет повернуть ход истории Кошачьего государства. Иностранцы, по крайней мере, не будут нас так презирать. Наша гибель – не жертва и не путь к славе, а насущная необходимость. Мы не желаем быть рабами! Человеческая совесть долговечнее жизни. Вот и все. Прощай, земной господин!</p><p class="bk-p">–Постой!– окликнул его Маленький Скорпион.– Лучше съесть сорок дурманных листьев, так легче умереть.</p><p class="bk-p">–Можно,– усмехнулся Большой Ястреб.– Странно складывается жизнь! До сих пор я не ел дурманных листьев, и меня считали ханжой. Пусть теперь у них хоть доказательство будет. Дурман, неси листья! Я никуда не пойду, в минуту смерти я хочу быть с друзьями…</p><p class="bk-p">Девушка принесла охапку листьев и тотчас вышла. Большой Ястреб решительно принялся за них.</p><p class="bk-p">–А как же твой сын?– произнес Маленький Скорпион с раскаянием в голосе.– О, я не должен был об этом говорить!</p><p class="bk-p">–Но ведь гибнет страна… – тихо ответил Большой Ястреб.</p><p class="bk-p">Он продолжал жевать листья, но очень медленно – наверное, уже захмелел.</p><p class="bk-p">–Я хочу спать,– еле слышно сказал он, опускаясь на пол.</p><p class="bk-p">Я взял его за руку, он поблагодарил, и это были последние слова Большого Ястреба, хотя рука оставалась теплой и дыхание прервалось лишь в полночь.</p><p class="bk-p">24</p><p class="bk-p">Да, я не мог назвать его смерть жертвой, потому что он сам не считал себя героем. Сбудутся ли его надежды, я пока еще не знал, но видел, что его отрубленная голова торчит на шесте посреди города. Я, конечно, пришел посмотреть не на голову, а на жителей Кошачьего города, для которых подобное зрелище представляло особое удовольствие. Маленький Скорпион давно исчез и не появлялся даже у Дурман, поэтому я решил пойти» на улицу.</p><p class="bk-p">Город по-прежнему выглядел оживленным – пожалуй, еще более оживленным, чем раньше. Ведь можно было полюбоваться отрубленной головой, это гораздо интереснее, чем камешек на дороге. Говорили, что в толкотне у шеста уже задавлены три старика и две женщины, но никто не горевал, потому что смерть ради удовольствия считалась почетной. Люди-кошки еще больше толкали и бранили друг друга. Никто не спрашивал, чья это голова, за что отрублена. В толпе слышались примерно такие восклицания:</p></div>
+<footer>XinxingStudio · 一栈式 AI 文化影音创作工坊<a class="back-splash" href="index.html#splash" style="margin-left:14px;color:#6fe3ff;text-decoration:none">← 返回主站</a></footer>
+</body>
+</html>
