@@ -1,0 +1,888 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>魔方 · 立体魔方（鼠标拖动）</title>
+<style>html,body{margin:0;height:100%;background:#111;overflow:hidden}svg.fullsvg{display:block;width:100vw!important;height:100vh!important;max-width:100vw!important;max-height:100vh!important}</style></head>
+<body><svg class="fullsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100vh" style="max-width: 100vw; max-height: 100vh;">
+  <defs>
+    <style>
+      .cube-face {
+        stroke: #000;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .cube-face:hover {
+        filter: brightness(1.2);
+      }
+      
+      .white { fill: #FFFFFF; }
+      .yellow { fill: #FFD700; }
+      .red { fill: #FF0000; }
+      .orange { fill: #FF8C00; }
+      .green { fill: #00FF00; }
+      .blue { fill: #0080FF; }
+      
+      .control-btn {
+        fill: #333;
+        stroke: #000;
+        stroke-width: 2;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      
+      .control-btn:hover {
+        fill: #555;
+        transform: scale(1.05);
+      }
+      
+      .control-btn:active {
+        transform: scale(0.95);
+      }
+      
+      .btn-text {
+        fill: white;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 14px;
+        font-weight: 700;
+        pointer-events: none;
+        user-select: none;
+      }
+      
+      .timer {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 24px;
+        font-weight: 700;
+        fill: #333;
+      }
+      
+      .instructions {
+        font-family: 'Arial', sans-serif;
+        font-size: 12px;
+        fill: #555;
+      }
+      
+      .title {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 28px;
+        font-weight: 700;
+        fill: #222;
+        letter-spacing: 2px;
+      }
+      
+      @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.8; }
+        100% { opacity: 1; }
+      }
+      
+      .rotating {
+        animation: pulse 0.3s ease-in-out;
+      }
+    </style>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e0e0e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5f5f5;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="shadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.3"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  
+  <text x="400" y="40" text-anchor="middle" class="title">3D Rubik's Cube</text>
+  
+  <g id="timer-group" transform="translate(650, 80)">
+    <rect x="-60" y="-25" width="120" height="50" rx="10" fill="#222" filter="url(#shadow)"/>
+    <text id="timer" x="0" y="8" text-anchor="middle" class="timer" fill="white">00:00</text>
+  </g>
+  
+  <g id="cube-container" transform="translate(400, 300)">
+  </g>
+  
+  <g id="controls" transform="translate(100, 100)">
+    <g id="reset-btn" transform="translate(0, 0)">
+      <rect class="control-btn" x="0" y="0" width="100" height="40" rx="8"/>
+      <text class="btn-text" x="50" y="26" text-anchor="middle">RESET</text>
+    </g>
+    
+    <g id="scramble-btn" transform="translate(0, 50)">
+      <rect class="control-btn" x="0" y="0" width="100" height="40" rx="8"/>
+      <text class="btn-text" x="50" y="26" text-anchor="middle">SCRAMBLE</text>
+    </g>
+  </g>
+  
+  <g id="instructions" transform="translate(50, 430)">
+    <text class="instructions" y="0">Controls:</text>
+    <text class="instructions" y="20">Mouse: Click &amp; drag to rotate view</text>
+    <text class="instructions" y="40">Mouse: Shift+click &amp; drag continuously - direction determines rotation</text>
+    <text class="instructions" y="60">Keys: F/B/U/D/L/R - Face rotations (add Shift for reverse)</text>
+    <text class="instructions" y="80">Keys: M/E/S - Middle layers | X/Y/Z - Cube rotations</text>
+    <text class="instructions" y="100">Tip: Keep dragging in same direction for multiple rotations</text>
+  </g>
+  
+  <script type="text/javascript"><![CDATA[
+    const COLORS = {
+      W: '#FFFFFF',
+      Y: '#FFD700', 
+      R: '#FF0000',
+      O: '#FF8C00',
+      G: '#00FF00',
+      B: '#0080FF'
+    };
+    
+    class RubiksCube {
+      constructor() {
+        this.size = 3;
+        this.cubeSize = 120;
+        this.pieceSize = this.cubeSize;
+        this.rotation = { x: -25, y: 45, z: 0 };
+        this.isAnimating = false;
+        this.startTime = null;
+        this.timerInterval = null;
+        this.moveHistory = [];
+        
+        this.state = this.getSolvedState();
+        this.initCube();
+        this.scramble();
+        this.bindEvents();
+        this.startTimer();
+      }
+      
+      getSolvedState() {
+        return {
+          F: Array(9).fill('R'),
+          B: Array(9).fill('O'),
+          U: Array(9).fill('W'),
+          D: Array(9).fill('Y'),
+          L: Array(9).fill('G'),
+          R: Array(9).fill('B')
+        };
+      }
+      
+      initCube() {
+        const container = document.getElementById('cube-container');
+        container.innerHTML = '';
+        this.render();
+      }
+      
+      render() {
+        const container = document.getElementById('cube-container');
+        container.innerHTML = '';
+        
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('id', 'rotating-cube');
+        g.setAttribute('transform', `rotate(${this.rotation.x} 1 0 0) rotate(${this.rotation.y} 0 1 0) rotate(${this.rotation.z} 0 0 1)`);
+        
+        this.drawAllFaces(g);
+        
+        container.appendChild(g);
+      }
+      
+      drawAllFaces(parent) {
+        const faces = this.get3DFaceCoordinates();
+        
+        faces.sort((a, b) => b.z - a.z);
+        
+        faces.forEach(faceData => {
+          this.drawFace(parent, faceData);
+        });
+      }
+      
+      get3DFaceCoordinates() {
+        const s = this.pieceSize / 2;
+        const faces = [];
+        const gap = 2;
+        const sz = s * 2 / 3;
+        
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            const x = (j - 1) * sz;
+            const y = (i - 1) * sz;
+            
+            faces.push({
+              face: 'F', index: i * 3 + j, 
+              points: this.rotatePoints([
+                [x - sz/2 + gap/2, y - sz/2 + gap/2, s],
+                [x + sz/2 - gap/2, y - sz/2 + gap/2, s],
+                [x + sz/2 - gap/2, y + sz/2 - gap/2, s],
+                [x - sz/2 + gap/2, y + sz/2 - gap/2, s]
+              ])
+            });
+            
+            faces.push({
+              face: 'B', index: i * 3 + (2-j),
+              points: this.rotatePoints([
+                [-x + sz/2 - gap/2, y - sz/2 + gap/2, -s],
+                [-x - sz/2 + gap/2, y - sz/2 + gap/2, -s],
+                [-x - sz/2 + gap/2, y + sz/2 - gap/2, -s],
+                [-x + sz/2 - gap/2, y + sz/2 - gap/2, -s]
+              ])
+            });
+            
+            faces.push({
+              face: 'U', index: (2-i) * 3 + j,
+              points: this.rotatePoints([
+                [x - sz/2 + gap/2, -s, -y + sz/2 - gap/2],
+                [x + sz/2 - gap/2, -s, -y + sz/2 - gap/2],
+                [x + sz/2 - gap/2, -s, -y - sz/2 + gap/2],
+                [x - sz/2 + gap/2, -s, -y - sz/2 + gap/2]
+              ])
+            });
+            
+            faces.push({
+              face: 'D', index: i * 3 + j,
+              points: this.rotatePoints([
+                [x - sz/2 + gap/2, s, y - sz/2 + gap/2],
+                [x + sz/2 - gap/2, s, y - sz/2 + gap/2],
+                [x + sz/2 - gap/2, s, y + sz/2 - gap/2],
+                [x - sz/2 + gap/2, s, y + sz/2 - gap/2]
+              ])
+            });
+            
+            faces.push({
+              face: 'L', index: (2-i) * 3 + (2-j),
+              points: this.rotatePoints([
+                [-s, y - sz/2 + gap/2, -x + sz/2 - gap/2],
+                [-s, y - sz/2 + gap/2, -x - sz/2 + gap/2],
+                [-s, y + sz/2 - gap/2, -x - sz/2 + gap/2],
+                [-s, y + sz/2 - gap/2, -x + sz/2 - gap/2]
+              ])
+            });
+            
+            faces.push({
+              face: 'R', index: (2-i) * 3 + j,
+              points: this.rotatePoints([
+                [s, y - sz/2 + gap/2, x - sz/2 + gap/2],
+                [s, y - sz/2 + gap/2, x + sz/2 - gap/2],
+                [s, y + sz/2 - gap/2, x + sz/2 - gap/2],
+                [s, y + sz/2 - gap/2, x - sz/2 + gap/2]
+              ])
+            });
+          }
+        }
+        
+        return faces.map(f => ({
+          ...f,
+          z: f.points.reduce((sum, p) => sum + p[2], 0) / f.points.length
+        }));
+      }
+      
+      rotatePoints(points) {
+        const rx = this.rotation.x * Math.PI / 180;
+        const ry = this.rotation.y * Math.PI / 180;
+        const rz = this.rotation.z * Math.PI / 180;
+        
+        return points.map(([x, y, z]) => {
+          let [nx, ny, nz] = [x, y, z];
+          
+          [ny, nz] = [
+            ny * Math.cos(rx) - nz * Math.sin(rx),
+            ny * Math.sin(rx) + nz * Math.cos(rx)
+          ];
+          
+          [nx, nz] = [
+            nx * Math.cos(ry) + nz * Math.sin(ry),
+            -nx * Math.sin(ry) + nz * Math.cos(ry)
+          ];
+          
+          [nx, ny] = [
+            nx * Math.cos(rz) - ny * Math.sin(rz),
+            nx * Math.sin(rz) + ny * Math.cos(rz)
+          ];
+          
+          return [nx, ny, nz];
+        });
+      }
+      
+      drawFace(parent, faceData) {
+        const color = COLORS[this.state[faceData.face][faceData.index]];
+        const points2D = faceData.points.map(([x, y, z]) => {
+          const perspective = 500;
+          const scale = perspective / (perspective + z);
+          return [x * scale, y * scale];
+        });
+        
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', points2D.map(p => p.join(',')).join(' '));
+        poly.setAttribute('fill', color);
+        poly.setAttribute('stroke', '#000');
+        poly.setAttribute('stroke-width', '1.5');
+        poly.setAttribute('stroke-linejoin', 'miter');
+        poly.classList.add('cube-face');
+        poly.setAttribute('data-face', faceData.face);
+        poly.setAttribute('data-index', faceData.index);
+        poly.style.cursor = 'pointer';
+        
+        parent.appendChild(poly);
+      }
+      
+      renderFace(parent, face, tx, ty, tz, rotation = 0, axis = 'Z') {
+        const faceColors = this.state[face];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 3; col++) {
+            const idx = row * 3 + col;
+            const color = COLORS[faceColors[idx]];
+            
+            const x = (col - 1) * 20;
+            const y = (row - 1) * 20;
+            
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', x);
+            rect.setAttribute('y', y);
+            rect.setAttribute('width', 18);
+            rect.setAttribute('height', 18);
+            rect.setAttribute('fill', color);
+            rect.setAttribute('stroke', '#000');
+            rect.setAttribute('stroke-width', '2');
+            rect.setAttribute('rx', '3');
+            rect.classList.add('cube-face');
+            
+            const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            const points = this.getIsometricPoints(x, y, 18, face);
+            poly.setAttribute('points', points);
+            poly.setAttribute('fill', color);
+            poly.setAttribute('stroke', '#000');
+            poly.setAttribute('stroke-width', '2');
+            poly.classList.add('cube-face');
+            
+            g.appendChild(poly);
+          }
+        }
+        
+        parent.appendChild(g);
+      }
+      
+      getIsometricPoints(x, y, size, face) {
+        const offset = 20;
+        const skew = 0.866;
+        
+        switch(face) {
+          case 'F':
+            return `${x},${y} ${x+size},${y} ${x+size},${y+size} ${x},${y+size}`;
+          case 'U':
+            return `${x},${y} ${x+size*skew},${y-size/2} ${x+size*skew+size},${y-size/2} ${x+size},${y}`;
+          case 'R':
+            return `${x+size},${y} ${x+size+size*skew},${y-size/2} ${x+size+size*skew},${y+size-size/2} ${x+size},${y+size}`;
+          default:
+            return `${x},${y} ${x+size},${y} ${x+size},${y+size} ${x},${y+size}`;
+        }
+      }
+      
+      rotateFace(face, clockwise = true) {
+        if (this.isAnimating) return;
+        this.isAnimating = true;
+        
+        const faceArray = this.state[face];
+        const rotated = clockwise ? this.rotateArrayCW(faceArray) : this.rotateArrayCCW(faceArray);
+        this.state[face] = rotated;
+        
+        switch(face) {
+          case 'F':
+            this.rotateFrontEdges(clockwise);
+            break;
+          case 'B':
+            this.rotateBackEdges(clockwise);
+            break;
+          case 'U':
+            this.rotateUpEdges(clockwise);
+            break;
+          case 'D':
+            this.rotateDownEdges(clockwise);
+            break;
+          case 'L':
+            this.rotateLeftEdges(clockwise);
+            break;
+          case 'R':
+            this.rotateRightEdges(clockwise);
+            break;
+        }
+        
+        this.animateRotation(() => {
+          this.render();
+          this.checkIfSolved();
+          this.isAnimating = false;
+        });
+      }
+      
+      rotateArrayCW(arr) {
+        return [
+          arr[6], arr[3], arr[0],
+          arr[7], arr[4], arr[1],
+          arr[8], arr[5], arr[2]
+        ];
+      }
+      
+      rotateArrayCCW(arr) {
+        return [
+          arr[2], arr[5], arr[8],
+          arr[1], arr[4], arr[7],
+          arr[0], arr[3], arr[6]
+        ];
+      }
+      
+      rotateFrontEdges(clockwise) {
+        const temp = [this.state.U[6], this.state.U[7], this.state.U[8]];
+        
+        if (clockwise) {
+          [this.state.U[6], this.state.U[7], this.state.U[8]] = [this.state.L[8], this.state.L[5], this.state.L[2]];
+          [this.state.L[2], this.state.L[5], this.state.L[8]] = [this.state.D[0], this.state.D[1], this.state.D[2]];
+          [this.state.D[0], this.state.D[1], this.state.D[2]] = [this.state.R[6], this.state.R[3], this.state.R[0]];
+          [this.state.R[0], this.state.R[3], this.state.R[6]] = temp;
+        } else {
+          [this.state.U[6], this.state.U[7], this.state.U[8]] = [this.state.R[0], this.state.R[3], this.state.R[6]];
+          [this.state.R[0], this.state.R[3], this.state.R[6]] = [this.state.D[2], this.state.D[1], this.state.D[0]];
+          [this.state.D[0], this.state.D[1], this.state.D[2]] = [this.state.L[2], this.state.L[5], this.state.L[8]];
+          [this.state.L[2], this.state.L[5], this.state.L[8]] = [temp[2], temp[1], temp[0]];
+        }
+      }
+      
+      rotateBackEdges(clockwise) {
+        const temp = [this.state.U[0], this.state.U[1], this.state.U[2]];
+        
+        if (clockwise) {
+          [this.state.U[0], this.state.U[1], this.state.U[2]] = [this.state.R[2], this.state.R[5], this.state.R[8]];
+          [this.state.R[2], this.state.R[5], this.state.R[8]] = [this.state.D[8], this.state.D[7], this.state.D[6]];
+          [this.state.D[6], this.state.D[7], this.state.D[8]] = [this.state.L[0], this.state.L[3], this.state.L[6]];
+          [this.state.L[0], this.state.L[3], this.state.L[6]] = [temp[2], temp[1], temp[0]];
+        } else {
+          [this.state.U[0], this.state.U[1], this.state.U[2]] = [this.state.L[6], this.state.L[3], this.state.L[0]];
+          [this.state.L[0], this.state.L[3], this.state.L[6]] = [this.state.D[6], this.state.D[7], this.state.D[8]];
+          [this.state.D[6], this.state.D[7], this.state.D[8]] = [this.state.R[8], this.state.R[5], this.state.R[2]];
+          [this.state.R[2], this.state.R[5], this.state.R[8]] = temp;
+        }
+      }
+      
+      rotateUpEdges(clockwise) {
+        const temp = [this.state.F[0], this.state.F[1], this.state.F[2]];
+        
+        if (clockwise) {
+          [this.state.F[0], this.state.F[1], this.state.F[2]] = [this.state.R[0], this.state.R[1], this.state.R[2]];
+          [this.state.R[0], this.state.R[1], this.state.R[2]] = [this.state.B[0], this.state.B[1], this.state.B[2]];
+          [this.state.B[0], this.state.B[1], this.state.B[2]] = [this.state.L[0], this.state.L[1], this.state.L[2]];
+          [this.state.L[0], this.state.L[1], this.state.L[2]] = temp;
+        } else {
+          [this.state.F[0], this.state.F[1], this.state.F[2]] = [this.state.L[0], this.state.L[1], this.state.L[2]];
+          [this.state.L[0], this.state.L[1], this.state.L[2]] = [this.state.B[0], this.state.B[1], this.state.B[2]];
+          [this.state.B[0], this.state.B[1], this.state.B[2]] = [this.state.R[0], this.state.R[1], this.state.R[2]];
+          [this.state.R[0], this.state.R[1], this.state.R[2]] = temp;
+        }
+      }
+      
+      rotateDownEdges(clockwise) {
+        const temp = [this.state.F[6], this.state.F[7], this.state.F[8]];
+        
+        if (clockwise) {
+          [this.state.F[6], this.state.F[7], this.state.F[8]] = [this.state.L[6], this.state.L[7], this.state.L[8]];
+          [this.state.L[6], this.state.L[7], this.state.L[8]] = [this.state.B[6], this.state.B[7], this.state.B[8]];
+          [this.state.B[6], this.state.B[7], this.state.B[8]] = [this.state.R[6], this.state.R[7], this.state.R[8]];
+          [this.state.R[6], this.state.R[7], this.state.R[8]] = temp;
+        } else {
+          [this.state.F[6], this.state.F[7], this.state.F[8]] = [this.state.R[6], this.state.R[7], this.state.R[8]];
+          [this.state.R[6], this.state.R[7], this.state.R[8]] = [this.state.B[6], this.state.B[7], this.state.B[8]];
+          [this.state.B[6], this.state.B[7], this.state.B[8]] = [this.state.L[6], this.state.L[7], this.state.L[8]];
+          [this.state.L[6], this.state.L[7], this.state.L[8]] = temp;
+        }
+      }
+      
+      rotateLeftEdges(clockwise) {
+        const temp = [this.state.F[0], this.state.F[3], this.state.F[6]];
+        
+        if (clockwise) {
+          [this.state.F[0], this.state.F[3], this.state.F[6]] = [this.state.U[0], this.state.U[3], this.state.U[6]];
+          [this.state.U[0], this.state.U[3], this.state.U[6]] = [this.state.B[8], this.state.B[5], this.state.B[2]];
+          [this.state.B[2], this.state.B[5], this.state.B[8]] = [this.state.D[6], this.state.D[3], this.state.D[0]];
+          [this.state.D[0], this.state.D[3], this.state.D[6]] = temp;
+        } else {
+          [this.state.F[0], this.state.F[3], this.state.F[6]] = [this.state.D[0], this.state.D[3], this.state.D[6]];
+          [this.state.D[0], this.state.D[3], this.state.D[6]] = [this.state.B[8], this.state.B[5], this.state.B[2]];
+          [this.state.B[2], this.state.B[5], this.state.B[8]] = [this.state.U[6], this.state.U[3], this.state.U[0]];
+          [this.state.U[0], this.state.U[3], this.state.U[6]] = temp;
+        }
+      }
+      
+      rotateRightEdges(clockwise) {
+        const temp = [this.state.F[2], this.state.F[5], this.state.F[8]];
+        
+        if (clockwise) {
+          [this.state.F[2], this.state.F[5], this.state.F[8]] = [this.state.D[2], this.state.D[5], this.state.D[8]];
+          [this.state.D[2], this.state.D[5], this.state.D[8]] = [this.state.B[6], this.state.B[3], this.state.B[0]];
+          [this.state.B[0], this.state.B[3], this.state.B[6]] = [this.state.U[8], this.state.U[5], this.state.U[2]];
+          [this.state.U[2], this.state.U[5], this.state.U[8]] = temp;
+        } else {
+          [this.state.F[2], this.state.F[5], this.state.F[8]] = [this.state.U[2], this.state.U[5], this.state.U[8]];
+          [this.state.U[2], this.state.U[5], this.state.U[8]] = [this.state.B[6], this.state.B[3], this.state.B[0]];
+          [this.state.B[0], this.state.B[3], this.state.B[6]] = [this.state.D[8], this.state.D[5], this.state.D[2]];
+          [this.state.D[2], this.state.D[5], this.state.D[8]] = temp;
+        }
+      }
+      
+      rotateMiddle(axis, direction) {
+        const temp = [];
+        
+        switch(axis) {
+          case 'M':
+            temp.push(this.state.F[1], this.state.F[4], this.state.F[7]);
+            if (direction > 0) {
+              [this.state.F[1], this.state.F[4], this.state.F[7]] = [this.state.D[1], this.state.D[4], this.state.D[7]];
+              [this.state.D[1], this.state.D[4], this.state.D[7]] = [this.state.B[7], this.state.B[4], this.state.B[1]];
+              [this.state.B[1], this.state.B[4], this.state.B[7]] = [this.state.U[7], this.state.U[4], this.state.U[1]];
+              [this.state.U[1], this.state.U[4], this.state.U[7]] = temp;
+            } else {
+              [this.state.F[1], this.state.F[4], this.state.F[7]] = [this.state.U[1], this.state.U[4], this.state.U[7]];
+              [this.state.U[1], this.state.U[4], this.state.U[7]] = [this.state.B[7], this.state.B[4], this.state.B[1]];
+              [this.state.B[1], this.state.B[4], this.state.B[7]] = [this.state.D[7], this.state.D[4], this.state.D[1]];
+              [this.state.D[1], this.state.D[4], this.state.D[7]] = temp;
+            }
+            break;
+            
+          case 'E':
+            temp.push(this.state.F[3], this.state.F[4], this.state.F[5]);
+            if (direction > 0) {
+              [this.state.F[3], this.state.F[4], this.state.F[5]] = [this.state.L[3], this.state.L[4], this.state.L[5]];
+              [this.state.L[3], this.state.L[4], this.state.L[5]] = [this.state.B[3], this.state.B[4], this.state.B[5]];
+              [this.state.B[3], this.state.B[4], this.state.B[5]] = [this.state.R[3], this.state.R[4], this.state.R[5]];
+              [this.state.R[3], this.state.R[4], this.state.R[5]] = temp;
+            } else {
+              [this.state.F[3], this.state.F[4], this.state.F[5]] = [this.state.R[3], this.state.R[4], this.state.R[5]];
+              [this.state.R[3], this.state.R[4], this.state.R[5]] = [this.state.B[3], this.state.B[4], this.state.B[5]];
+              [this.state.B[3], this.state.B[4], this.state.B[5]] = [this.state.L[3], this.state.L[4], this.state.L[5]];
+              [this.state.L[3], this.state.L[4], this.state.L[5]] = temp;
+            }
+            break;
+            
+          case 'S':
+            temp.push(this.state.U[3], this.state.U[4], this.state.U[5]);
+            if (direction > 0) {
+              [this.state.U[3], this.state.U[4], this.state.U[5]] = [this.state.L[5], this.state.L[4], this.state.L[3]];
+              [this.state.L[3], this.state.L[4], this.state.L[5]] = [this.state.D[5], this.state.D[4], this.state.D[3]];
+              [this.state.D[3], this.state.D[4], this.state.D[5]] = [this.state.R[3], this.state.R[4], this.state.R[5]];
+              [this.state.R[3], this.state.R[4], this.state.R[5]] = [temp[2], temp[1], temp[0]];
+            } else {
+              [this.state.U[3], this.state.U[4], this.state.U[5]] = [this.state.R[5], this.state.R[4], this.state.R[3]];
+              [this.state.R[3], this.state.R[4], this.state.R[5]] = [this.state.D[5], this.state.D[4], this.state.D[3]];
+              [this.state.D[3], this.state.D[4], this.state.D[5]] = [this.state.L[3], this.state.L[4], this.state.L[5]];
+              [this.state.L[3], this.state.L[4], this.state.L[5]] = [temp[2], temp[1], temp[0]];
+            }
+            break;
+        }
+        
+        this.animateRotation(() => {
+          this.render();
+          this.checkIfSolved();
+        });
+      }
+      
+      rotateCube(axis, direction) {
+        switch(axis) {
+          case 'X':
+            this.rotation.x += direction * 90;
+            break;
+          case 'Y':
+            this.rotation.y += direction * 90;
+            break;
+          case 'Z':
+            this.rotation.z += direction * 90;
+            break;
+        }
+        this.render();
+      }
+      
+      animateRotation(callback) {
+        if (callback) callback();
+      }
+      
+      scramble() {
+        const moves = ['F', 'B', 'U', 'D', 'L', 'R'];
+        const allMoves = [];
+        
+        // Generate all possible moves with modifiers
+        moves.forEach(move => {
+          allMoves.push(move);
+          allMoves.push(move + "'");
+          allMoves.push(move + '2');
+        });
+        
+        // Also add middle layer moves for more complexity
+        allMoves.push('M', "M'", 'E', "E'", 'S', "S'");
+        
+        const numMoves = 25 + Math.floor(Math.random() * 15); // 25-40 moves
+        let lastMove = '';
+        let lastFace = '';
+        
+        for (let i = 0; i < numMoves; i++) {
+          let move;
+          // Avoid repeating the same face twice in a row
+          do {
+            move = allMoves[Math.floor(Math.random() * allMoves.length)];
+          } while (move[0] === lastFace || (lastMove === move));
+          
+          lastFace = move[0];
+          lastMove = move;
+          
+          // Execute the move
+          if (move.includes("'")) {
+            const face = move[0];
+            if (['M', 'E', 'S'].includes(face)) {
+              this.rotateMiddle(face, -1);
+            } else {
+              this.rotateFace(face, false);
+            }
+          } else if (move.includes('2')) {
+            const face = move[0];
+            this.rotateFace(face, true);
+            this.rotateFace(face, true);
+          } else if (['M', 'E', 'S'].includes(move)) {
+            this.rotateMiddle(move, 1);
+          } else {
+            this.rotateFace(move, true);
+          }
+        }
+        
+        this.render();
+      }
+      
+      checkIfSolved() {
+        const solved = this.getSolvedState();
+        
+        for (let face in solved) {
+          for (let i = 0; i < 9; i++) {
+            if (this.state[face][i] !== solved[face][i]) {
+              return false;
+            }
+          }
+        }
+        
+        // Cube is solved!
+        this.onSolved();
+        return true;
+      }
+      
+      onSolved() {
+        clearInterval(this.timerInterval);
+        const elapsed = Date.now() - this.startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        
+        // Create celebration effect
+        const container = document.getElementById('cube-container');
+        const currentTransform = container.querySelector('g').getAttribute('transform');
+        container.style.animation = 'pulse 1s ease-in-out';
+        
+        // Display congratulations message
+        const congrats = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        congrats.setAttribute('x', '0');
+        congrats.setAttribute('y', '-100');
+        congrats.setAttribute('text-anchor', 'middle');
+        congrats.setAttribute('class', 'title');
+        congrats.setAttribute('fill', '#00FF00');
+        congrats.textContent = `SOLVED! Time: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        container.appendChild(congrats);
+        
+        setTimeout(() => {
+          container.style.animation = '';
+          if (congrats.parentNode) {
+            congrats.parentNode.removeChild(congrats);
+          }
+        }, 3000);
+      }
+      
+      reset() {
+        this.state = this.getSolvedState();
+        this.rotation = { x: -25, y: 45, z: 0 };
+        this.scramble();
+        this.resetTimer();
+        this.render();
+      }
+      
+      startTimer() {
+        this.startTime = Date.now();
+        this.timerInterval = setInterval(() => this.updateTimer(), 100);
+      }
+      
+      resetTimer() {
+        this.startTime = Date.now();
+        this.updateTimer();
+      }
+      
+      updateTimer() {
+        const elapsed = Date.now() - this.startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        
+        const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        document.getElementById('timer').textContent = display;
+      }
+      
+      performLayerRotation(face, index, deltaX, deltaY) {
+        const row = Math.floor(index / 3);
+        const col = index % 3;
+        const absX = Math.abs(deltaX);
+        const absY = Math.abs(deltaY);
+        
+        // Determine which layer this piece belongs to and rotate accordingly
+        
+        if (face === 'F' || face === 'B') {
+          if (absX > absY) {
+            if (row === 0) this.rotateFace('U', deltaX > 0);
+            else if (row === 1) this.rotateMiddle('E', deltaX > 0 ? -1 : 1);
+            else if (row === 2) this.rotateFace('D', deltaX < 0);
+          } else {
+            if (col === 0) this.rotateFace('L', deltaY > 0);
+            else if (col === 1) this.rotateMiddle('M', deltaY > 0 ? 1 : -1);
+            else if (col === 2) this.rotateFace('R', deltaY < 0);
+          }
+        } else if (face === 'U' || face === 'D') {
+          if (absX > absY) {
+            const adjustedRow = face === 'U' ? 2 - row : row;
+            if (adjustedRow === 0) this.rotateFace('F', deltaX > 0);
+            else if (adjustedRow === 1) this.rotateMiddle('S', deltaX > 0 ? 1 : -1);
+            else if (adjustedRow === 2) this.rotateFace('B', deltaX < 0);
+          } else {
+            if (col === 0) this.rotateFace('L', face === 'U' ? deltaY < 0 : deltaY > 0);
+            else if (col === 1) this.rotateMiddle('M', face === 'U' ? (deltaY < 0 ? -1 : 1) : (deltaY > 0 ? 1 : -1));
+            else if (col === 2) this.rotateFace('R', face === 'U' ? deltaY > 0 : deltaY < 0);
+          }
+        } else if (face === 'L' || face === 'R') {
+          if (absY > absX) {
+            if (row === 0) this.rotateFace('U', face === 'L' ? deltaY < 0 : deltaY > 0);
+            else if (row === 1) this.rotateMiddle('E', face === 'L' ? (deltaY < 0 ? 1 : -1) : (deltaY > 0 ? 1 : -1));
+            else if (row === 2) this.rotateFace('D', face === 'L' ? deltaY > 0 : deltaY < 0);
+          } else {
+            const adjustedCol = face === 'L' ? 2 - col : col;
+            if (adjustedCol === 0) this.rotateFace('F', face === 'L' ? deltaX < 0 : deltaX > 0);
+            else if (adjustedCol === 1) this.rotateMiddle('S', face === 'L' ? (deltaX < 0 ? -1 : 1) : (deltaX > 0 ? 1 : -1));
+            else if (adjustedCol === 2) this.rotateFace('B', face === 'L' ? deltaX > 0 : deltaX < 0);
+          }
+        }
+      }
+      
+      bindEvents() {
+        document.getElementById('reset-btn').addEventListener('click', () => this.reset());
+        document.getElementById('scramble-btn').addEventListener('click', () => this.scramble());
+        
+        document.addEventListener('keydown', (e) => {
+          if (this.isAnimating) return;
+          
+          const shift = e.shiftKey;
+          const key = e.key.toUpperCase();
+          
+          switch(key) {
+            case 'F':
+              this.rotateFace('F', !shift);
+              break;
+            case 'B':
+              this.rotateFace('B', !shift);
+              break;
+            case 'U':
+              this.rotateFace('U', !shift);
+              break;
+            case 'D':
+              this.rotateFace('D', !shift);
+              break;
+            case 'L':
+              this.rotateFace('L', !shift);
+              break;
+            case 'R':
+              this.rotateFace('R', !shift);
+              break;
+            case 'M':
+              this.rotateMiddle('M', shift ? -1 : 1);
+              break;
+            case 'E':
+              this.rotateMiddle('E', shift ? -1 : 1);
+              break;
+            case 'S':
+              this.rotateMiddle('S', shift ? -1 : 1);
+              break;
+            case 'X':
+              this.rotateCube('X', shift ? -1 : 1);
+              break;
+            case 'Y':
+              this.rotateCube('Y', shift ? -1 : 1);
+              break;
+            case 'Z':
+              this.rotateCube('Z', shift ? -1 : 1);
+              break;
+          }
+        });
+        
+        let isDragging = false;
+        let isRotatingLayer = false;
+        let lastX, lastY;
+        let dragStartX, dragStartY;
+        let selectedFace = null;
+        let selectedIndex = null;
+        
+        const svg = document.querySelector('svg');
+        svg.addEventListener('mousedown', (e) => {
+          if (e.target.classList.contains('cube-face') && e.shiftKey) {
+            isRotatingLayer = true;
+            selectedFace = e.target.getAttribute('data-face');
+            selectedIndex = parseInt(e.target.getAttribute('data-index'));
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+          } else {
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+          e.preventDefault();
+        });
+        
+        svg.addEventListener('mousemove', (e) => {
+          if (isRotatingLayer) {
+            const deltaX = e.clientX - dragStartX;
+            const deltaY = e.clientY - dragStartY;
+            const threshold = 80;
+            
+            if (Math.abs(deltaX) > threshold || Math.abs(deltaY) > threshold) {
+              this.performLayerRotation(selectedFace, selectedIndex, deltaX, deltaY);
+              // Reset the start position to allow continuous rotation
+              dragStartX = e.clientX;
+              dragStartY = e.clientY;
+            }
+          } else if (isDragging) {
+            const deltaX = e.clientX - lastX;
+            const deltaY = e.clientY - lastY;
+            
+            this.rotation.y += deltaX * 0.5;
+            this.rotation.x -= deltaY * 0.5;
+            
+            this.render();
+            
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+        });
+        
+        svg.addEventListener('mouseup', () => {
+          isDragging = false;
+          isRotatingLayer = false;
+          selectedFace = null;
+          selectedIndex = null;
+        });
+        
+        svg.addEventListener('mouseleave', () => {
+          isDragging = false;
+          isRotatingLayer = false;
+          selectedFace = null;
+          selectedIndex = null;
+        });
+      }
+    }
+    
+    const cube = new RubiksCube();
+  ]]></script>
+</svg><div style="position:fixed;left:8px;bottom:5px;z-index:99999;font:10px/1.4 'Microsoft YaHei',sans-serif;color:rgba(128,128,128,.55);pointer-events:none;letter-spacing:.2px">单文件 SVG 互动 · 原创作者见文件名署名 · 仅作离线单文件整理 · 全屏即开</div></body></html>
