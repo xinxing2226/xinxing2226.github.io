@@ -55,6 +55,8 @@
     }
   }
 
+  var IDLE = '听朗读', STOP = '停止朗读';
+
   function setBtn(text, on){
     if(!btn) return;
     btn.textContent = text;
@@ -66,7 +68,7 @@
     if(keep){ clearInterval(keep); keep = null; }
     if(curEl) curEl.classList.remove('tts-on');
     curEl = null;
-    setBtn('🔊 朗读', false);
+    setBtn(IDLE, false);
   }
 
   function stop(){
@@ -94,12 +96,12 @@
     chunks = collect();
     if(!chunks.length){
       setBtn('本页没有可朗读的正文', false);
-      setTimeout(function(){ setBtn('🔊 朗读', false); }, 1800);
+      setTimeout(function(){ setBtn(IDLE, false); }, 1800);
       return;
     }
     state = 'speaking';
     try{ synth.cancel(); }catch(e){}
-    setBtn('⏹ 停止朗读', true);
+    setBtn(STOP, true);
     speak(0);
     if(keep) clearInterval(keep);
     /* Chrome 长文朗读 15 秒自动断：定时 resume 续命 */
@@ -113,12 +115,25 @@
     btn.id = 'ttsBtn';
     btn.type = 'button';
     btn.title = '点击朗读本页全文，再点停止';
-    btn.textContent = '🔊 朗读';
-    btn.style.cssText = 'position:fixed;right:18px;bottom:24px;z-index:70;background:#155e86;color:#eaf7ff;border:1px solid #3d8bff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5);font-family:"Microsoft YaHei",system-ui,sans-serif';
+    btn.textContent = IDLE;
+    btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#155e86;color:#eaf7ff;border:1px solid #3d8bff;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;line-height:1.4;cursor:pointer;font-family:"Microsoft YaHei",system-ui,sans-serif;white-space:nowrap';
     btn.addEventListener('click', function(){ if(state === 'speaking') stop(); else start(); });
-    document.body.appendChild(btn);
+    var nav = document.querySelector('.read-nav');
+    if(nav){
+      nav.appendChild(btn);
+    } else {
+      var box = document.querySelector('.read-box');
+      if(box && box.parentNode){
+        var bar = document.createElement('div');
+        bar.style.cssText = 'display:flex;justify-content:flex-end;max-width:760px;margin:0 auto';
+        bar.appendChild(btn);
+        box.parentNode.insertBefore(bar, box);
+      } else {
+        document.body.appendChild(btn);
+      }
+    }
     var st = document.createElement('style');
-    st.textContent = '.bk-p.tts-on{background:rgba(111,227,255,.10);border-radius:6px;box-shadow:inset 3px 0 0 #6fe3ff;transition:background .2s}';
+    st.textContent = '.bk-p.tts-on{background:rgba(111,227,255,.10);border-radius:6px;box-shadow:inset 3px 0 0 #6fe3ff;transition:background .2s}#ttsBtn:hover{background:#1b6d9c!important}';
     document.head.appendChild(st);
     window.addEventListener('beforeunload', function(){ try{ synth.cancel(); }catch(e){} });
   }
